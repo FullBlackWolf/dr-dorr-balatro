@@ -78,6 +78,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline-color: va
 .love-button:hover { background: #653831; border-color: #f0c0a0; }
 .love-button svg { fill: #e8a29c; stroke: #f4c2b1; }
 .love-stats-trigger { color: var(--mint); }
+.download-love { margin-top: 18px; }
+.download-love .love-button { width: 100%; justify-content: flex-start; }
+.download-love .love-status:empty { display: none; }
 .release-strip {
   color: var(--ink);
   background: linear-gradient(105deg, #e5c999, #f0d9ac 55%, #dbbb83);

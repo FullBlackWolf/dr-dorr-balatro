@@ -8,19 +8,43 @@ const suitNames=['红心','梅花','方片','黑桃'];
 document.querySelectorAll('[data-suit]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-suit]').forEach(b=>{const active=b===button;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});document.querySelectorAll('.face-cards .playing-card').forEach(c=>c.style.setProperty('--row',button.dataset.suit));document.querySelector('.face-cards').setAttribute('aria-label','JezzLatro '+suitNames[Number(button.dataset.suit)]+' J、Q、K 卡面');}));
 fetch('release.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(r=>{document.querySelector('#installer-size').textContent=(r.installer_bytes/1000000).toFixed(2)+' MB';}).catch(()=>{});
 
-const modHeartEndpoint='https://dr-dorr-balatro-hearts.yklab2014.chatgpt.site/api/hearts';
+const modHeartEndpoint='https://dorr-hearts-counter.snowfox-8392.chatgpt.site/api/balatro-hearts';
 const homeHeartEndpoint='https://countapi.mileshilliard.com/api/v1/get/fullblackwolf_dr_dorr_home_love_20261128_9b8e21';
 const formatHearts=new Intl.NumberFormat('zh-CN');
 const validHeartCount=value=>Number.isSafeInteger(value)&&value>=0;
 
 // A separate cloud counter for this release page. A retry keeps the same ID.
 (()=>{
- const button=document.querySelector('#love-button'),output=document.querySelector('#love-count'),status=document.querySelector('#love-status');
+ const buttons=[document.querySelector('#love-button'),document.querySelector('#download-love-button')];
+ const outputs=[document.querySelector('#love-count'),document.querySelector('#download-love-count')];
+ const statuses=[document.querySelector('#love-status'),document.querySelector('#download-love-status')];
  let total=-1,pending=0;
- function show(count){if(!validHeartCount(count))throw Error('Invalid count');total=Math.max(total,count);output.value=formatHearts.format(total);}
+ function show(count){
+  if(!validHeartCount(count))throw Error('Invalid count');
+  total=Math.max(total,count);
+  outputs.forEach(output=>{output.value=formatHearts.format(total);});
+ }
+ const setStatus=message=>statuses.forEach(status=>{status.textContent=message;});
  async function request(method,requestId){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);try{const response=await fetch(modHeartEndpoint,{method,mode:'cors',credentials:'omit',cache:'no-store',signal:controller.signal,...(method==='POST'?{headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId})}:{})});if(!response.ok)throw Error('Counter unavailable');const data=await response.json();show(data.count);}finally{clearTimeout(timeout);}}
  const refresh=()=>request('GET').catch(()=>{});refresh();
- button.addEventListener('click',async()=>{const requestId=crypto.randomUUID();pending++;button.setAttribute('aria-busy','true');button.classList.remove('heart-pop');void button.offsetWidth;button.classList.add('heart-pop');status.textContent='';try{try{await request('POST',requestId);}catch{await request('POST',requestId);}status.textContent='收到啦，谢谢你 ♡';}catch{status.textContent='暂时没连上，请稍后再试。';}finally{pending--;if(!pending)button.removeAttribute('aria-busy');}});
+ buttons.forEach(button=>button.addEventListener('click',async()=>{
+  const requestId=crypto.randomUUID();
+  pending++;
+  buttons.forEach(item=>item.setAttribute('aria-busy','true'));
+  button.classList.remove('heart-pop');
+  void button.offsetWidth;
+  button.classList.add('heart-pop');
+  setStatus('');
+  try {
+   try{await request('POST',requestId);}catch{await request('POST',requestId);}
+   setStatus('收到啦，谢谢你 ♡');
+  }catch{
+   setStatus('暂时没连上，请稍后再试。');
+  }finally{
+   pending--;
+   if(!pending)buttons.forEach(item=>item.removeAttribute('aria-busy'));
+  }
+ }));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});window.addEventListener('focus',refresh);setInterval(()=>{if(!document.hidden)refresh();},30000);
 })();
 

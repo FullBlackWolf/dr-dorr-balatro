@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 
 const sources = [
   ['home', 'https://countapi.mileshilliard.com/api/v1/get/fullblackwolf_dr_dorr_home_love_20261128_9b8e21', 'value'],
-  ['mod', 'https://dr-dorr-balatro-hearts.yklab2014.chatgpt.site/api/hearts', 'count'],
+  ['mod', 'https://dorr-hearts-counter.snowfox-8392.chatgpt.site/api/balatro-hearts', 'count'],
 ];
 const results = await Promise.all(sources.map(async ([name, url, field]) => {
   const response = await fetch(url, {
