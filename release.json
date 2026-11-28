@@ -3,7 +3,7 @@
   "site_title": "dr.Dorr的体验增强包",
   "version": "2026.11.28",
   "installer_bytes": 3196928,
-  "installer_sha256": "bb56fa81f8f291554684a44ad28add5998fa7be7865e42e5d7fd1e66eb4cf915",
+  "installer_sha256": "fd104aace74fac4a900584a7c931e607f969415c602eb631492d7fbe13466128",
   "public_excludes": [
     "TagManager"
   ],

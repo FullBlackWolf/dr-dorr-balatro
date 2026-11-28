@@ -132,7 +132,12 @@ public sealed class SetupForm:Form {
         var browse=new Button{Text="选择…",Location=new Point(588,144),Size=new Size(108,35)};browse.Click+=(s,e)=>{using(var d=new FolderBrowserDialog()){d.Description="选择包含 Balatro.exe 的文件夹";if(Directory.Exists(gamePath.Text))d.SelectedPath=gamePath.Text;if(d.ShowDialog()==DialogResult.OK)gamePath.Text=d.SelectedPath;}};Controls.Add(browse);
         install=new Button{Text="安装",Location=new Point(24,245),Size=new Size(260,48),BackColor=Color.FromArgb(68,204,156),ForeColor=Color.FromArgb(15,30,30),FlatStyle=FlatStyle.Flat};install.Click+=(s,e)=>Run(false);Controls.Add(install);
         restore=new Button{Text="卸载并恢复",Location=new Point(300,245),Size=new Size(190,48)};restore.Click+=(s,e)=>Run(true);Controls.Add(restore);
-        var docs=new Button{Text="使用说明",Location=new Point(506,245),Size=new Size(190,48)};docs.Click+=(s,e)=>MessageBox.Show("保存并退出游戏，选好目录后安装。\n\nCtrl+F6：种子工具\nCtrl+F7：槽位面板\nCtrl+F8：槽位 +1\n收藏中 F4–F8：预约卡牌\nF3：清空预约；F9：解锁悬停卡牌\n\n卸载前如需恢复槽位，请先在游戏里重置额外槽位。\n标签管理需从作者处下载解压后导入。\n\n备份位置："+State,"使用说明");Controls.Add(docs);
+#if PUBLIC
+        const string tagHelp="\n标签管理需从作者处下载解压后导入。";
+#else
+        const string tagHelp="";
+#endif
+        var docs=new Button{Text="使用说明",Location=new Point(506,245),Size=new Size(190,48)};docs.Click+=(s,e)=>MessageBox.Show("保存并退出游戏，选好目录后安装。\n\nCtrl+F6：种子工具\nCtrl+F7：槽位面板\nCtrl+F8：槽位 +1\n收藏中 F4–F8：预约卡牌\nF3：清空预约；F9：解锁悬停卡牌\n\n卸载前如需恢复槽位，请先在游戏里重置额外槽位。"+tagHelp+"\n\n备份位置："+State,"使用说明");Controls.Add(docs);
         status=AddLabel(String.IsNullOrEmpty(gamePath.Text)?"请选择游戏目录。":"已找到游戏目录。",24,197,672,36,Color.FromArgb(117,224,190));
         FormClosing+=(s,e)=>{if(busy)e.Cancel=true;};
     }
