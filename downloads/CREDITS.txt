@@ -1,0 +1,33 @@
+dr.Dorr的小丑牌整合 · 原作者与来源
+整合、安装程序及发布页面：dr.Dorr
+
+Balatro / 小丑牌：LocalThunk / Playstack。
+https://store.steampowered.com/app/2379780/Balatro/
+本包不包含游戏本体。游戏截图与相关标识属于其权利人。
+
+Steamodded：Steamodded contributors，GPL-3.0，许可保留在 Mods/Steamodded/LICENSE。
+https://github.com/Steamodded/smods
+Lovely：Lovely contributors，MIT；Windows winmm.dll，0.10.0。
+https://github.com/ethangreen-dev/lovely-injector
+
+ForesightHUD：ohhtthatguy，0.8.1c 为本地兼容与中文修订号。
+保留作者元数据；具体变更见 ForesightHUD-CHANGES.txt。
+原始版本为 0.8.1；上游为 MIT 许可，许可附在 Docs/ForesightHUD-LICENSE.txt。
+https://github.com/Smaran/ForesightHUD
+
+ManualJokerSlots：本地自制，1.0.0，源元数据作者 Local。
+Preorder Cards：asd123cqp；源文件未声明版本。
+https://www.nexusmods.com/balatro/mods/69
+Tag Manager：DemonsDecay，1.0.0。
+https://www.nexusmods.com/balatro/mods/569
+该作者发布页禁止转载，本机完整包之外的公开 EXE/ZIP 不含其文件。
+公开安装器仅允许用户从自行下载的原版文件夹导入。
+Uncap Hermit：Infarctus；源文件未声明版本。
+https://www.nexusmods.com/balatro/mods/28
+Jezz-Latro：Jezzlen，所用目录名 JezzLatro 1.0。
+https://www.moddb.com/downloads/furry-balatro-10
+
+本包按本机现有组件整理；未额外核实的来源或版本不作已确认声明。
+第三方组件及其图像的权利归各原作者，原有许可随文件保留。
+未附明确许可证的组件不能因此被视为已授予新的开源许可。
+本整合与 LocalThunk、Playstack 及各 Mod 原作者无官方关联。

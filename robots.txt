@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fullblackwolf.github.io/dr-dorr-balatro/sitemap.xml

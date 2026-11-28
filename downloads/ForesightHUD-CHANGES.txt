@@ -1,0 +1,41 @@
+Foresight HUD 0.8.1c - hover controls, native tooltips and seed tools, 2026-11-28
+
+Target: installed Balatro 1.0.1o-FULL, Lovely 0.10.0,
+Steamodded 1.0.0~BETA-1224a.
+
+Changes:
+- Accept Steamodded >=1.0.0~BETA-1224a instead of >=1.0.0 stable.
+- Boss previews call the newer reset_blind_choices API when available;
+  older loaders use get_new_boss(), matching their installed reset_blinds.
+- Local mod revision: 0.8.1c. Original author metadata retained.
+- Deck predictions show on hover instead of staying visible.
+- Display copies have native descriptions, with click/drag disabled.
+- Blank left click dismisses previews until a source is hovered again.
+- Skip reward predictions retain card recipes for a hover popup.
+- Seed Tools tab and Ctrl+F6 open supported Blueprint/Seed Advisor URLs,
+  copy the seed, or open the community seed page.
+- Chinese mod title, description, settings, prediction banners, hand tags,
+  joker badges, score verdicts and reroll-chain labels.
+- Settings use three pages of two columns instead of six overflowing columns.
+- Compact toggle rows leave room for all eight settings and the Back button.
+- Chinese UI uses game-localized card names and the current language font.
+- UTF-8 wrapping for card labels and blind strips, width limits for banners.
+
+Validation:
+- Complete Lua file compiles in the installed game's LuaJIT.
+- Version gate checked with installed Steamodded's real version comparator.
+- Boss preview tested with the installed patched get_new_boss implementation:
+  legacy/new API paths, rerolls, glyph chain, RNG/state restoration and pause gate.
+- Game restarted successfully; mod appears enabled without missing dependencies.
+- All 34 settings retain their original config keys and references.
+- Chinese wrapping preserves characters; long banners fit 1280x720, 1920x1080,
+  2560x1440 and 1024x768 in layout regression checks.
+- Final installed build restarted and all three config pages visually checked
+  at 1920x1080: all controls fit, with a clear gap above the Back button.
+- Version 0.8.1c passed interaction and seed URL regression checks.
+- The installed build showed native preview descriptions and the Seed Tools tab.
+- User tested the installed version and confirmed it works; stopped live testing.
+
+Original changed files are in original/. Installable files are in ForesightHUD/.
+The live Mods installation already contains both fixes.
+Official metadata reference: https://docs.smods.dev/API%20Documentation/Mod-Metadata/
