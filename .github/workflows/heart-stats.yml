@@ -1,0 +1,40 @@
+name: Refresh public heart statistics
+
+on:
+  schedule:
+    - cron: '13,33,53 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-heart-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read both public counters
+        run: node scripts/collect-heart-stats.mjs "$RUNNER_TEMP/heart-stats.json"
+      - name: Save a snapshot on the dedicated statistics branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref='heart-stats'
+          file='heart-stats.json'
+          if ! gh api "repos/$GH_REPO/git/ref/heads/$ref" >/dev/null 2>&1; then
+            gh api "repos/$GH_REPO/git/refs" -f ref="refs/heads/$ref" -f sha="$GITHUB_SHA" >/dev/null
+          fi
+          sha="$(gh api "repos/$GH_REPO/contents/$file?ref=$ref" --jq '.sha')"
+          content="$(base64 --wrap=0 "$RUNNER_TEMP/$file")"
+          gh api --method PUT "repos/$GH_REPO/contents/$file" \
+            -f "message=Refresh public heart statistics" -f "branch=$ref" \
+            -f "sha=$sha" -f "content=$content" >/dev/null
