@@ -8,16 +8,66 @@ const suitNames=['红心','梅花','方片','黑桃'];
 document.querySelectorAll('[data-suit]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-suit]').forEach(b=>{const active=b===button;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});document.querySelectorAll('.face-cards .playing-card').forEach(c=>c.style.setProperty('--row',button.dataset.suit));document.querySelector('.face-cards').setAttribute('aria-label','JezzLatro '+suitNames[Number(button.dataset.suit)]+' J、Q、K 卡面');}));
 fetch('release.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(r=>{document.querySelector('#installer-size').textContent=(r.installer_bytes/1000000).toFixed(2)+' MB';}).catch(()=>{});
 
+const modHeartEndpoint='https://dr-dorr-balatro-hearts.yklab2014.chatgpt.site/api/hearts';
+const homeHeartEndpoint='https://countapi.mileshilliard.com/api/v1/get/fullblackwolf_dr_dorr_home_love_20261128_9b8e21';
+const formatHearts=new Intl.NumberFormat('zh-CN');
+const validHeartCount=value=>Number.isSafeInteger(value)&&value>=0;
+
 // A separate cloud counter for this release page. A retry keeps the same ID.
 (()=>{
  const button=document.querySelector('#love-button'),output=document.querySelector('#love-count'),status=document.querySelector('#love-status');
- const endpoint='https://dr-dorr-balatro-hearts.yklab2014.chatgpt.site/api/hearts';let total=-1,pending=0;
- function show(count){if(!Number.isSafeInteger(count)||count<0)throw Error('Invalid count');total=Math.max(total,count);output.value=new Intl.NumberFormat('zh-CN').format(total);}
- async function request(method,requestId){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);try{const response=await fetch(endpoint,{method,mode:'cors',credentials:'omit',cache:'no-store',signal:controller.signal,...(method==='POST'?{headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId})}:{})});if(!response.ok)throw Error('Counter unavailable');const data=await response.json();show(data.count);}finally{clearTimeout(timeout);}}
+ let total=-1,pending=0;
+ function show(count){if(!validHeartCount(count))throw Error('Invalid count');total=Math.max(total,count);output.value=formatHearts.format(total);}
+ async function request(method,requestId){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);try{const response=await fetch(modHeartEndpoint,{method,mode:'cors',credentials:'omit',cache:'no-store',signal:controller.signal,...(method==='POST'?{headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId})}:{})});if(!response.ok)throw Error('Counter unavailable');const data=await response.json();show(data.count);}finally{clearTimeout(timeout);}}
  const refresh=()=>request('GET').catch(()=>{});refresh();
  button.addEventListener('click',async()=>{const requestId=crypto.randomUUID();pending++;button.setAttribute('aria-busy','true');button.classList.remove('heart-pop');void button.offsetWidth;button.classList.add('heart-pop');status.textContent='';try{try{await request('POST',requestId);}catch{await request('POST',requestId);}status.textContent='收到啦，谢谢你 ♡';}catch{status.textContent='暂时没连上，请稍后再试。';}finally{pending--;if(!pending)button.removeAttribute('aria-busy');}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});window.addEventListener('focus',refresh);setInterval(()=>{if(!document.hidden)refresh();},30000);
 })();
+
+const statsButton=document.querySelector('#love-stats-button');
+const statsDialog=document.querySelector('#love-stats-dialog');
+const snapshotEndpoint='https://raw.githubusercontent.com/FullBlackWolf/dr-dorr-balatro/heart-stats/heart-stats.json';
+async function readHeartData(url){
+ const response=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(6000)});
+ if(!response.ok)throw Error('Heart statistics unavailable');
+ return response.json();
+}
+let statsRequest=0;
+statsButton.addEventListener('click',async()=>{
+ const request=++statsRequest;
+ const total=document.querySelector('#love-stats-total');
+ const home=document.querySelector('#love-stats-home');
+ const mod=document.querySelector('#love-stats-mod');
+ const detail=document.querySelector('#love-stats-detail');
+ [total,home,mod].forEach(field=>{field.textContent='—';});
+ detail.textContent='正在读取两个站点的计数…';
+ statsDialog.showModal();
+ const [homeResult,modResult]=await Promise.allSettled([
+  readHeartData(homeHeartEndpoint).then(data=>data.value),
+  readHeartData(modHeartEndpoint).then(data=>data.count)
+ ]);
+ let homeCount=homeResult.value,modCount=modResult.value;
+ let timeDescription='';
+ if(!validHeartCount(homeCount)||!validHeartCount(modCount)){
+  const snapshot=await readHeartData(snapshotEndpoint).catch(()=>readHeartData('heart-stats.json')).catch(()=>null);
+  if(snapshot&&validHeartCount(snapshot.home)&&validHeartCount(snapshot.mod)&&Number.isFinite(Date.parse(snapshot.checkedAt))){
+   homeCount=snapshot.home;
+   modCount=snapshot.mod;
+   timeDescription='更新时间 '+new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short'}).format(new Date(snapshot.checkedAt))+'。';
+  }
+ }
+ if(request!==statsRequest||!statsDialog.open)return;
+ if(validHeartCount(homeCount))home.textContent=formatHearts.format(homeCount);
+ if(validHeartCount(modCount))mod.textContent=formatHearts.format(modCount);
+ if(validHeartCount(homeCount)&&validHeartCount(modCount)&&validHeartCount(homeCount+modCount)){
+  total.textContent=formatHearts.format(homeCount+modCount)+' 次';
+  detail.textContent=timeDescription||'刚刚从两个站点读取。';
+ }else{
+  detail.textContent='部分站点暂未返回数据，请稍后再试。';
+ }
+});
+statsDialog.querySelector('.dialog-close').addEventListener('click',()=>statsDialog.close());
+statsDialog.addEventListener('close',()=>statsButton.focus());
 const comic=document.querySelector('.comic-footer'),motionButton=document.querySelector('.comic-motion'),motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 let comicPaused=motionPreference.matches;
 function syncComic(){comic.classList.toggle('paused',comicPaused);motionButton.setAttribute('aria-pressed',String(comicPaused));motionButton.textContent=comicPaused?'播放动画':'暂停动画';}

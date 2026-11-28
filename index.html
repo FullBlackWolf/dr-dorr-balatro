@@ -7,7 +7,7 @@
 <meta name="description" content="冰与火之兽为小丑牌带来 52 张维特塔罗风格 Furry 卡面与四家族编年史，附下载、安装说明和 dr.Dorr 玩法增强组件。">
 <meta property="og:title" content="dr.Dorr的体验增强包"><meta property="og:description" content="52 张 Furry 塔罗扑克牌，四家族与信仰图集，附 dr.Dorr Windows 整合安装器。"><meta property="og:type" content="website"><meta property="og:image" content="https://fullblackwolf.github.io/dr-dorr-balatro/assets/beasts/spades_A.jpg">
 <link rel="canonical" href="https://fullblackwolf.github.io/dr-dorr-balatro/">
-<link rel="icon" type="image/svg+xml" href="assets/icon.svg"><link rel="stylesheet" href="styles.css?v=5"><link rel="stylesheet" href="layout-v4.css?v=5"><link rel="stylesheet" href="beasts.css?v=1"><script src="app.js?v=5" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg"><link rel="stylesheet" href="styles.css?v=5"><link rel="stylesheet" href="layout-v4.css?v=5"><link rel="stylesheet" href="beasts.css?v=2"><script src="app.js?v=6" defer></script>
 </head>
 <body class="density">
 <a class="skip" href="#main">跳至正文</a>
@@ -23,7 +23,7 @@
 <div class="wrap hero-layout"><div class="hero-copy"><p class="eyebrow">BALATRO / DR.DORR MOD COLLECTION</p>
 <h1>冰与火<em>之兽</em></h1>
 <p class="hero-subtitle">一副 52 张的 Furry 塔罗牌面。</p>
-<div class="actions"><a class="button" href="#download">下载小丑牌整合</a><button class="love-button" id="love-button" type="button" aria-label="爱你多尔博士"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-9-5.4-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.6-9 12-9 12Z"/></svg><span>爱你多尔博士<small>累计 <output id="love-count" aria-label="累计爱心总数">—</output> 次</small></span></button></div><p id="love-status" class="love-status" role="status" aria-live="polite"></p><div class="hero-extra-links"><a class="hero-details-link" href="#chronicle">读四家族编年史</a><button class="hero-contact" data-contact type="button">联系多尔博士</button></div>
+<div class="actions"><a class="button" href="#download">下载小丑牌整合</a><button class="love-button" id="love-button" type="button" aria-label="爱你多尔博士"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-9-5.4-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.6-9 12-9 12Z"/></svg><span>爱你多尔博士<small>累计 <output id="love-count" aria-label="累计爱心总数">—</output> 次</small></span></button></div><p id="love-status" class="love-status" role="status" aria-live="polite"></p><div class="hero-extra-links"><button id="love-stats-button" class="hero-contact love-stats-trigger" type="button" aria-haspopup="dialog">爱你多尔博士 · 全网统计</button><a class="hero-details-link" href="#chronicle">读四家族编年史</a><button class="hero-contact" data-contact type="button">联系多尔博士</button></div>
 <p class="hero-meta">WINDOWS x64 <span>社区 MOD 整合</span><span>2026.11.28</span></p>
 </div>
 <div class="beasts-hero" aria-label="四家族的塔罗 A 牌"><a href="cards.html#diamonds"><img src="assets/beasts/diamonds_A.jpg" alt="♦ 方块 金狮家 星币 A" decoding="async"></a><a href="cards.html#spades"><img src="assets/beasts/spades_A.jpg" alt="♠ 黑桃 寒狼家 宝剑 A" decoding="async"></a><a href="cards.html#clubs"><img src="assets/beasts/clubs_A.jpg" alt="♣ 梅花 焰冠家 权杖 A" decoding="async"></a><a href="cards.html#hearts"><img src="assets/beasts/hearts_A.jpg" alt="♥ 红桃 熊与联合家 圣杯 A" decoding="async"></a></div>
@@ -57,9 +57,23 @@
       <p>盟誓并非同一血脉。鹿角领主守桥，水獭家守渡，熊族在林地建仓。塔斯支系的白熊骑士佩金日与弯月，在海岬的圣堂向七神祈祷。熊岛传统的长辈守着旧神。铁民使者只在自己的海水与浮木前祭淹神。船上那位浣熊领航员供奉七神，哪怕雇主的营帐已经升起红神的火。</p>
       <p>白熊骑士把最后一杯清水递给金狮人质。受伤的人质却先递给守门的孤儿喝。之后三家来信，各要她归还一个不同的人。白熊把三封信并排钉在渡口，让过桥的每条船都能看见。至于那孩子姓什么，没人问过他。</p></article>
   </div>
-  <div class="beasts-faith"><h3>各家的信仰如何入画</h3>
+  <figure class="beasts-alliance" id="bear-alliance">
+    <button class="lore-image image-open" type="button" data-image="assets/beasts-lore/bear-alliance.jpg" data-caption="熊堡的余烬。战败后，熊家与陆地诸族缔结新盟。" aria-label="放大熊家结盟插画">
+      <img src="assets/beasts-lore/bear-alliance.jpg" alt="残破的熊旗挂在硝烟中的城堡上。棕熊家主放下断冠，与鹿、猪、獾和水獭代表同看盟约。" width="1536" height="1024" loading="lazy" decoding="async">
+    </button>
+    <figcaption><strong>熊堡的余烬</strong> 熊堡曾以一面旗号令林地。战后，那面旗还挂在残墙上，鹿、獾、水獭和野猪却各自带着自家的印来到石桌边。熊家把断冠放到盟书旁，诸族以盟约共守山道与粮仓。</figcaption>
+  </figure>
+  <div class="beasts-faith" id="faith"><h3>各家的信仰如何入画</h3>
     <p>旧神由神木林中的心树、刻面与静默誓言见证。七神是一位神的七个面相，父亲司判断，母亲护佑生命，战士护卫，铁匠掌手艺，少女、老妪与陌客各有其象征。方块 A 画铁匠的锤与砧，梅花 A 画圣母护幼龙，红桃 A 由海岬的白熊圣母祝福圣杯。黑桃 A 的王冠与剑留在心树前。</p>
+    <div class="beasts-faith-grid">
+      <figure><button class="lore-image image-open" type="button" data-image="assets/beasts-lore/old-gods.jpg" data-caption="旧神 · 心树之前" aria-label="放大旧神插画"><img src="assets/beasts-lore/old-gods.jpg" alt="雪地中的狼与狐在白干红叶的心树前默立，树上有刻面。" width="1536" height="1024" loading="lazy" decoding="async"></button><figcaption><strong>旧神 · 心树之前</strong> 白干上的刻面见证北境的静默誓言。</figcaption></figure>
+      <figure><button class="lore-image image-open" type="button" data-image="assets/beasts-lore/seven.jpg" data-caption="七神 · 水晶下的七个面相" aria-label="放大七神插画"><img src="assets/beasts-lore/seven.jpg" alt="圣堂内七座独立龛位陈列七个兽形面相，水晶把虹光投在跪拜的狮族信徒身前。" width="1536" height="1024" loading="lazy" decoding="async"></button><figcaption><strong>七神 · 水晶下的七个面相</strong> 从父亲的天平到陌客的兜帽，七种面相同列一座圣堂。</figcaption></figure>
+    </div>
     <p>光之王的信徒以火照见生命与长夜的冲突，铁民的淹神则与海水、死亡与重生相连。盟誓诸支的习俗随出身和立场而不同。画中的兽形神像与圣物是牌包的改绘。</p>
+    <div class="beasts-faith-grid">
+      <figure><button class="lore-image image-open" type="button" data-image="assets/beasts-lore/lord-of-light.jpg" data-caption="光之王 · 长夜中的祭火" aria-label="放大光之王插画"><img src="assets/beasts-lore/lord-of-light.jpg" alt="红袍狐狸祭司面向炽热火盆，石拱门外是寒冷的长夜。" width="1536" height="1024" loading="lazy" decoding="async"></button><figcaption><strong>光之王 · 长夜中的祭火</strong> 红袍祭司凝视火焰，石门外一片幽蓝。</figcaption></figure>
+      <figure><button class="lore-image image-open" type="button" data-image="assets/beasts-lore/drowned-god.jpg" data-caption="淹神 · 铁岛的盐水祝福" aria-label="放大淹神插画"><img src="assets/beasts-lore/drowned-god.jpg" alt="海豹祭司在铁岛黑礁上举起盛有海水的石碗，身旁铁民迎着海风，远处有长船。" width="1536" height="1024" loading="lazy" decoding="async"></button><figcaption><strong>淹神 · 铁岛的盐水祝福</strong> 浮木、黑礁与海水承载铁民的信仰。</figcaption></figure>
+    </div>
   </div>
 </div></section>
 
@@ -91,5 +105,13 @@
 </main>
 <footer class="footer wrap"><div class="footer-top"><a class="brand" href="#home"><span class="brand-mark">D<span>.</span></span><span>DR.DORR<small>dr.Dorr的体验增强包</small></span></a><p>Balatro © LocalThunk / Playstack。各 Mod 与美术归其原作者。先知预览截图来自 ohhtthatguy 的上游英文版；新卡面参考维特塔罗；JezzLatro 基础美术由 Jezzlen 绘制。</p></div><div class="footer-bottom"><span>2026.11.28 / BALATRO COMMUNITY MODPACK</span><div><button class="footer-contact" type="button" data-contact>联系多尔博士</button><a href="downloads/CREDITS.txt">作者与来源</a><a href="https://github.com/FullBlackWolf/dr-dorr-balatro">GitHub</a><a href="https://github.com/Steamodded/smods">Steamodded</a><a href="https://github.com/ethangreen-dev/lovely-injector">Lovely</a></div></div></footer>
 <section class="comic-footer" aria-labelledby="comic-title"><div class="wrap comic-inner"><div class="mascot-stage"><div class="mascot-sprite" role="img" aria-label="黑色金毛犬造型的多尔博士，戴着眼镜，穿白大褂，眨眼、挥爪，最后露出 QAQ 表情"></div><span class="comic-doodle doodle-one" aria-hidden="true">♡</span><span class="comic-doodle doodle-two" aria-hidden="true">✧</span></div><div class="comic-bubble"><h2 id="comic-title">为什么觉得文案一股 AI 味？</h2><p class="comic-line comic-discovered">没错！被你发现了！</p><p class="comic-line comic-excuse">因为工作太忙了 <strong>QAQ</strong></p></div><button class="comic-motion" type="button" aria-pressed="false">暂停动画</button></div></section>
+<dialog id="love-stats-dialog" class="contact-dialog love-stats-dialog" aria-labelledby="love-stats-title">
+ <button class="dialog-close" type="button" aria-label="关闭爱心统计">×</button>
+ <h2 id="love-stats-title">爱你多尔博士 · 全网统计</h2>
+ <p class="contact-description">统计多尔博士个人主页与小丑牌 MOD 站的爱心。主页的镜像共用一份计数。</p>
+ <p id="love-stats-total" class="love-stats-total" aria-label="两个站点爱心合计" aria-live="polite">—</p>
+ <dl class="love-stats-list"><div><dt><a href="https://furryscience.net/">多尔博士个人主页</a></dt><dd id="love-stats-home">—</dd></div><div><dt>小丑牌 MOD 站</dt><dd id="love-stats-mod">—</dd></div></dl>
+ <p class="love-stats-detail" id="love-stats-detail" role="status"></p>
+</dialog>
 <dialog id="contact-dialog" class="contact-dialog" aria-labelledby="contact-title"><button class="dialog-close" type="button" aria-label="关闭联系窗口">×</button><p class="eyebrow dark">CONTACT DR.DORR</p><h2 id="contact-title">联系多尔博士</h2><p class="contact-description">发现问题或想提建议，可以直接发邮件。反馈问题时，带上截图和出错前的操作会更好找。</p><label for="contact-email">邮箱</label><input id="contact-email" type="email" value="drchenjunpeng@hotmail.com" readonly spellcheck="false"><div class="contact-actions"><button id="copy-email" class="button" type="button">复制邮箱</button><a id="compose-email" class="button mail-button" href="mailto:drchenjunpeng@hotmail.com?subject=%E5%B0%8F%E4%B8%91%E7%89%8C%E6%95%B4%E5%90%88%E5%8F%8D%E9%A6%88">写邮件</a></div><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p></dialog><dialog id="image-dialog" class="image-dialog" aria-labelledby="image-caption"><button class="image-close" type="button" aria-label="关闭图片">×</button><img id="zoom-image" alt=""><p id="image-caption"></p></dialog>
 </body></html>
