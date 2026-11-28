@@ -98,7 +98,8 @@ public sealed class BundleEngine {
     public static string DetectGame() {
         var roots=new List<string>();
         foreach(var key in new[]{@"HKEY_CURRENT_USER\Software\Valve\Steam",@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam"}) {
-            var value=Microsoft.Win32.Registry.GetValue(key,"SteamPath",null)??Microsoft.Win32.Registry.GetValue(key,"InstallPath",null);if(value!=null)roots.Add(value.ToString());
+            try {var value=Microsoft.Win32.Registry.GetValue(key,"SteamPath",null)??Microsoft.Win32.Registry.GetValue(key,"InstallPath",null);if(value!=null)roots.Add(value.ToString());}
+            catch(System.Security.SecurityException){} catch(UnauthorizedAccessException){}
         }
         foreach(var drive in DriveInfo.GetDrives().Where(d=>d.IsReady)) {
             roots.Add(Path.Combine(drive.RootDirectory.FullName,"Program Files (x86)","Steam"));roots.Add(Path.Combine(drive.RootDirectory.FullName,"SteamLibrary"));
@@ -117,29 +118,22 @@ public sealed class SetupForm:Form {
     string Mods { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),"Balatro","Mods"); } }
     string State { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),"Balatro","drDorr-bundle"); } }
     public SetupForm() {
-        Text="dr.Dorr的小丑牌整合 · 安装程序";ClientSize=new Size(790,610);Font=new Font("Microsoft YaHei UI",10);AutoScaleMode=AutoScaleMode.Dpi;FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;BackColor=Color.FromArgb(18,31,34);ForeColor=Color.White;
+        Text="dr.Dorr的小丑牌整合";ClientSize=new Size(720,330);Font=new Font("Microsoft YaHei UI",10);AutoScaleMode=AutoScaleMode.Dpi;FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;BackColor=Color.FromArgb(18,31,34);ForeColor=Color.White;
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-        var title=new Label{Text="dr.Dorr的小丑牌整合",Font=new Font(Font.FontFamily,24,FontStyle.Bold),Location=new Point(30,24),AutoSize=true};Controls.Add(title);
-        AddLabel("完整 Mod 安装器  /  Windows x64  /  "+BundleEngine.Version,30,78,730,25,Color.FromArgb(117,224,190));
+        var title=new Label{Text="dr.Dorr的小丑牌整合",Font=new Font(Font.FontFamily,22,FontStyle.Bold),Location=new Point(24,21),AutoSize=true};Controls.Add(title);
+        AddLabel(BundleEngine.Version,24,69,400,23,Color.FromArgb(117,224,190));
 #if PUBLIC
-        AddLabel("几款常用 Mod，一起装好。\n先知预览、槽位面板、卡牌预约、隐士解限和 JezzLatro 牌面，\n加载器也一并附上。标签管理可从作者原版导入。",30,120,730,86,Color.White);
-#else
-        AddLabel("几款常用 Mod，一起装好。\n先知预览、槽位面板、卡牌预约、标签管理、隐士解限和\nJezzLatro 牌面，加载器也一并附上。",30,120,730,86,Color.White);
-#endif
-#if PUBLIC
-        var tagButton=new Button{Text="导入标签管理（可选）",Location=new Point(490,205),Size=new Size(269,36)};
-        tagButton.Click+=(s,e)=>{using(var d=new FolderBrowserDialog()){d.Description="选择从原作者下载并解压的 TagManager 文件夹（含 mod.lua 和 manifest.json）";if(d.ShowDialog()==DialogResult.OK){if(!File.Exists(Path.Combine(d.SelectedPath,"mod.lua"))||!File.Exists(Path.Combine(d.SelectedPath,"manifest.json"))||!File.ReadAllText(Path.Combine(d.SelectedPath,"manifest.json")).Contains("TagManager")){MessageBox.Show("请选择有效的 TagManager 文件夹。");return;}tagImport=d.SelectedPath;status.Text="已选择标签管理原版，安装时一并导入。";}}};
+        var tagButton=new Button{Text="导入标签管理（可选）",Location=new Point(460,104),Size=new Size(236,32)};
+        tagButton.Click+=(s,e)=>{using(var d=new FolderBrowserDialog()){d.Description="选择解压后的 TagManager 文件夹";if(d.ShowDialog()==DialogResult.OK){if(!File.Exists(Path.Combine(d.SelectedPath,"mod.lua"))||!File.Exists(Path.Combine(d.SelectedPath,"manifest.json"))||!File.ReadAllText(Path.Combine(d.SelectedPath,"manifest.json")).Contains("TagManager")){MessageBox.Show("请选择有效的 TagManager 文件夹。");return;}tagImport=d.SelectedPath;status.Text="已选择标签管理。";}}};
         Controls.Add(tagButton);
 #endif
-        AddLabel("游戏目录（包含 Balatro.exe）",30,224,430,25,Color.White);
-        gamePath=new TextBox{Text=BundleEngine.DetectGame(),Location=new Point(30,257),Size=new Size(620,31)};Controls.Add(gamePath);
-        var browse=new Button{Text="浏览…",Location=new Point(665,254),Size=new Size(94,36)};browse.Click+=(s,e)=>{using(var d=new FolderBrowserDialog()){d.Description="选择小丑牌游戏目录";if(Directory.Exists(gamePath.Text))d.SelectedPath=gamePath.Text;if(d.ShowDialog()==DialogResult.OK)gamePath.Text=d.SelectedPath;}};Controls.Add(browse);
-        AddLabel("安装到当前 Windows 用户的 %APPDATA%\\Balatro\\Mods。\n安装前请保存并退出游戏。现有同名 Mod 和加载器会先备份。\n不包含游戏本体、个人存档或全解锁存档。会明显改变原版平衡。",30,309,730,85,Color.FromArgb(197,211,211));
-        install=new Button{Text="安装完整整合包",Location=new Point(30,414),Size=new Size(335,49),BackColor=Color.FromArgb(68,204,156),ForeColor=Color.FromArgb(15,30,30),FlatStyle=FlatStyle.Flat};install.Click+=(s,e)=>Run(false);Controls.Add(install);
-        restore=new Button{Text="卸载并恢复",Location=new Point(385,414),Size=new Size(181,49)};restore.Click+=(s,e)=>Run(true);Controls.Add(restore);
-        var docs=new Button{Text="安装说明",Location=new Point(585,414),Size=new Size(174,49)};docs.Click+=(s,e)=>MessageBox.Show("1. 保存并退出小丑牌。\n2. 选择游戏目录并安装。\n3. 正常启动游戏，在 Mods 菜单检查组件。\n\nCtrl+F6：种子工具\nCtrl+F7：槽位面板\nCtrl+F8：槽位 +1\n收藏中悬停卡牌，F4–F8：预约卡牌\nF3：清空预约队列；F9：解锁悬停卡牌\n\n完整说明位于发布页。卸载会保存当前 Mod 文件，再恢复原文件。\n备份目录："+State,"安装说明");Controls.Add(docs);
-        status=AddLabel("已准备就绪。请确认游戏目录。",30,486,730,76,Color.FromArgb(117,224,190));
-        AddLabel("dr.Dorr · 社区整合  |  各 Mod 版权与署名归原作者",30,566,730,24,Color.FromArgb(154,173,176));
+        AddLabel("游戏目录",24,110,400,24,Color.White);
+        gamePath=new TextBox{Text=BundleEngine.DetectGame(),Location=new Point(24,147),Size=new Size(550,31)};Controls.Add(gamePath);
+        var browse=new Button{Text="选择…",Location=new Point(588,144),Size=new Size(108,35)};browse.Click+=(s,e)=>{using(var d=new FolderBrowserDialog()){d.Description="选择包含 Balatro.exe 的文件夹";if(Directory.Exists(gamePath.Text))d.SelectedPath=gamePath.Text;if(d.ShowDialog()==DialogResult.OK)gamePath.Text=d.SelectedPath;}};Controls.Add(browse);
+        install=new Button{Text="安装",Location=new Point(24,245),Size=new Size(260,48),BackColor=Color.FromArgb(68,204,156),ForeColor=Color.FromArgb(15,30,30),FlatStyle=FlatStyle.Flat};install.Click+=(s,e)=>Run(false);Controls.Add(install);
+        restore=new Button{Text="卸载并恢复",Location=new Point(300,245),Size=new Size(190,48)};restore.Click+=(s,e)=>Run(true);Controls.Add(restore);
+        var docs=new Button{Text="使用说明",Location=new Point(506,245),Size=new Size(190,48)};docs.Click+=(s,e)=>MessageBox.Show("保存并退出游戏，选好目录后安装。\n\nCtrl+F6：种子工具\nCtrl+F7：槽位面板\nCtrl+F8：槽位 +1\n收藏中 F4–F8：预约卡牌\nF3：清空预约；F9：解锁悬停卡牌\n\n卸载前如需恢复槽位，请先在游戏里重置额外槽位。\n标签管理需从作者处下载解压后导入。\n\n备份位置："+State,"使用说明");Controls.Add(docs);
+        status=AddLabel(String.IsNullOrEmpty(gamePath.Text)?"请选择游戏目录。":"已找到游戏目录。",24,197,672,36,Color.FromArgb(117,224,190));
         FormClosing+=(s,e)=>{if(busy)e.Cancel=true;};
     }
     Label AddLabel(string text,int x,int y,int w,int h,Color color) {var l=new Label{Text=text,Location=new Point(x,y),Size=new Size(w,h),ForeColor=color};Controls.Add(l);return l;}
@@ -147,7 +141,7 @@ public sealed class SetupForm:Form {
         if(busy)return;
         if(Process.GetProcessesByName("Balatro").Length>0){MessageBox.Show("请先保存并退出小丑牌，再执行安装或恢复。","游戏仍在运行");return;}
         if(String.IsNullOrWhiteSpace(gamePath.Text)){MessageBox.Show("请先选择游戏目录。");return;}
-        busy=true;install.Enabled=restore.Enabled=false;status.Text=undo?"正在保存当前文件并恢复原文件…":"正在校验、备份与安装，请稍候…";Application.DoEvents();
+        busy=true;install.Enabled=restore.Enabled=false;status.Text=undo?"正在恢复…":"正在安装…";Application.DoEvents();
         string staging=Path.Combine(Path.GetTempPath(),"drDorr-Balatro-"+Guid.NewGuid().ToString("N"));
         try {
             var engine=new BundleEngine(gamePath.Text,Mods,State);
@@ -163,8 +157,8 @@ public sealed class SetupForm:Form {
                 }
                 engine.Install(staging);
             }
-            status.Text=undo?"已卸载整合包并恢复原文件。备份继续保留。":"安装完成！正常启动小丑牌，在 Mods 菜单检查组件。";
-            MessageBox.Show(status.Text+"\n\n备份目录："+State,"dr.Dorr的小丑牌整合");
+            status.Text=undo?"已卸载并恢复。":"安装完成。";
+            MessageBox.Show(status.Text,"dr.Dorr的小丑牌整合");
         }catch(Exception ex){status.Text="未完成："+ex.Message;MessageBox.Show(ex.Message,"操作未完成",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
         finally{if(Directory.Exists(staging))try{Directory.Delete(staging,true);}catch{}busy=false;install.Enabled=restore.Enabled=true;}
     }
