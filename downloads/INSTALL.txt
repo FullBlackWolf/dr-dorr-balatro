@@ -61,8 +61,12 @@ Uncap Hermit（Infarctus；源文件未声明版本）
 - 没有替其他收益或所有经济规则解限。
 
 Jezz-Latro / JezzLatro 1.0（Jezzlen）
-- 替换普通/高对比牌面图集与塔罗图集，使用作者的拟人动物 OC 美术。
-- 主要是美术替换，不增加新的牌型、小丑技能或额外剧情。
+- 提供塔罗消耗牌美术和普通牌图集注册，供冰与火之兽接管普通牌图集。
+
+冰与火之兽 / BeastsIceFire 0.1.1（dr.Dorr）
+整合包包含全部 52 张普通扑克牌改绘。Joker 使用默认卡面。
+独立包 BeastsIceFire-0.1.1.zip 需要已安装 Lovely、Steamodded 与 JezzLatro。
+退出游戏后，将旧版 BeastsIceFire 文件夹移出 Mods，再将新版同名文件夹放入 %APPDATA%\Balatro\Mods。
 
 底层加载组件
 Lovely 0.10.0 / Steamodded 1.0.0~BETA-1224a。

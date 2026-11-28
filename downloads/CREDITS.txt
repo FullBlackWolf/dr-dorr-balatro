@@ -25,6 +25,8 @@ https://www.nexusmods.com/balatro/mods/569
 Uncap Hermit：Infarctus；源文件未声明版本。
 https://www.nexusmods.com/balatro/mods/28
 Jezz-Latro：Jezzlen，所用目录名 JezzLatro 1.0。
+冰与火之兽 / BeastsIceFire：dr.Dorr 的设定，Codex 内置 ImageGen 改绘。人头牌服饰与气质参考 Jezz-Latro。
+塔罗构图参考 A. E. Waite 和 Pamela Colman Smith。四家族编年史与 Furry 神像为独立同人创作。
 https://www.moddb.com/downloads/furry-balatro-10
 
 本包按本机现有组件整理；未额外核实的来源或版本不作已确认声明。

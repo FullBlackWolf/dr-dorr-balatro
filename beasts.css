@@ -1,0 +1,77 @@
+.beasts-hero {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  padding: 16px 5px;
+  min-width: 0;
+}
+.beasts-hero img, .beasts-overview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 12px 25px #07130c70;
+}
+.beasts-hero a:first-child { transform: translateY(10px) rotate(-5deg); }
+.beasts-hero a:last-child { transform: translateY(10px) rotate(5deg); }
+.beasts-hero img { border: 1px solid #d4a85e; }
+.beasts-overview { padding: 14px 10%; }
+.beasts-overview img { width: 27%; }
+.beasts-houses {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.beasts-house {
+  color: #f2e5cc;
+  background: #172e29;
+  border: 1px solid #b18d506a;
+  padding: 16px;
+  border-radius: 8px;
+}
+.beasts-house h3 { color: #ffdf9b; font-size: 1.15rem; line-height: 1.45; margin: 14px 0 7px; }
+.beasts-house p { font-size: .9rem; line-height: 1.65; margin: 0; }
+.beasts-house button { display: block; width: 100%; padding: 0; border: 0; background: transparent; border-radius: 6px; overflow: hidden; }
+.beasts-house img { display: block; width: 100%; height: auto; }
+.beasts-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 25px; margin-top: 25px; }
+.beasts-actions .text-link { color: #f9d58a; }
+.beasts-story {
+  color: #2e2a22;
+  background: #f1e7ce;
+  border-block: 1px solid #d7c298;
+}
+.beasts-story .section-heading { display: block; }
+.beasts-story .section-heading > p { margin-top: 10px; }
+.beasts-story blockquote {
+  margin: 0 0 30px;
+  padding: 8px 0 8px 20px;
+  border-left: 3px solid #a07438;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 1.15rem;
+  line-height: 1.85;
+  max-width: 58ch;
+}
+.beasts-chapters { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.beasts-chapters article { padding: 19px 23px; background: #fff8e8; border: 1px solid #d0bc91; border-radius: 6px; }
+.beasts-chapters h3, .beasts-faith h3 { font-size: 1.15rem; margin: 0 0 12px; color: #713827; }
+.beasts-chapters p, .beasts-faith p { margin: 10px 0 0; line-height: 1.75; }
+.beasts-faith { margin-top: 29px; max-width: 78ch; }
+.beasts-gallery { background: #f1e7ce; color: #292721; min-height: 100vh; }
+.beasts-gallery header { background: #132e27; color: #f8e8c3; padding: 32px 0; }
+.beasts-gallery h1 { margin: 8px 0; font-size: clamp(2rem, 6vw, 4rem); }
+.beasts-gallery .gallery-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px; }
+.beasts-gallery .gallery-suit { padding: 22px 0; scroll-margin-top: 12px; }
+.beasts-gallery .gallery-suit h2 { font-size: 1.4rem; margin: 0 0 13px; }
+.beasts-gallery .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(113px,1fr)); gap: 13px; }
+.beasts-gallery figure { margin: 0; }
+.beasts-gallery img { width: 100%; height: auto; border-radius: 5px; border: 1px solid #c5aa77; display: block; }
+.beasts-gallery figcaption { margin: 6px 0; font-size: .79rem; line-height: 1.35; }
+.beasts-gallery a:hover img { outline: 2px solid #884d36; }
+.beasts-gallery footer { padding: 25px 0; }
+@media(max-width:800px) {
+  .beasts-houses { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
+  .beasts-house { padding: 11px; }
+  .beasts-chapters { grid-template-columns: 1fr; }
+  .beasts-hero { align-self: stretch; padding: 14px 2px 20px; }
+}

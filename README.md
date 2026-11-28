@@ -2,11 +2,13 @@
 
 “dr.Dorr的小丑牌整合”的社区发布页，面向 Windows x64 与已有的 Balatro 游戏本体。
 
-页面包含先知预览、手动小丑槽位、卡牌预约、JezzLatro 卡面、隐士解限和标签管理导入的详细介绍、配图、快捷键及安装恢复说明。
+主打「冰与火之兽」的 [52 张维特塔罗风格 Furry 卡面](cards.html)和四家族编年史。页面也包含先知预览、手动小丑槽位、卡牌预约、隐士解限和标签管理导入说明。
 
 ## 下载与安装
 
 下载 `downloads/dr-Dorr-Balatro-Modpack-Setup-2026.11.28.exe`，保存并退出游戏，选择包含 `Balatro.exe` 的目录，执行安装。再次运行可卸载并恢复原文件。
+
+已装好 Lovely、Steamodded 和 JezzLatro 的玩家可下载[独立卡面包](downloads/BeastsIceFire-0.1.1.zip)。Joker 使用默认卡面。
 
 完整安装说明：[INSTALL.txt](downloads/INSTALL.txt)。作者与来源：[CREDITS.txt](downloads/CREDITS.txt)。安装器源码：[Installer.cs](downloads/Installer.cs)。发布文件校验：[SHA256SUMS.txt](downloads/SHA256SUMS.txt)。
 
@@ -16,9 +18,9 @@ Tag Manager 的原作者禁止镜像分发，公开 EXE/ZIP 均不包含其文�
 
 - 在独立测试目录中验证资源校验、安装、备份、重复安装拦截、卸载恢复、失败回滚、配置修改副本及不相关文件保留。
 - 公开版与本机完整构建分别完成安装器核心集成检查。
-- 全部 86 个 Lua 文件在本机 LuaJIT 中完成语法检查，不等同于执行完整游戏。
+- 全部 87 个 Lua 文件在本机 LuaJIT 中完成语法检查。
 - 验证公开 ZIP 不含 TagManager、游戏本体、个人存档和运行日志。
-- 桌面与手机页面排版、卡面花色切换、内容标签切换及站内文件链接检查。
+- 检查 52 张牌对应图集和下载文件的链接与校验。
 
 按本机 Balatro 1.0.1o-FULL / Lovely 0.10.0 / Steamodded BETA-1224a 整理。其他版本、全牌池与全部第三方 Mod 组合未逐一实测。
 

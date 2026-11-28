@@ -2,8 +2,8 @@
   "name": "dr.Dorr的小丑牌整合",
   "site_title": "dr.Dorr的体验增强包",
   "version": "2026.11.28",
-  "installer_bytes": 3196928,
-  "installer_sha256": "fd104aace74fac4a900584a7c931e607f969415c602eb631492d7fbe13466128",
+  "installer_bytes": 14417408,
+  "installer_sha256": "fa3d6fb4da0a91bc20a0e489b042c8a57c320a5f3454aee7e62db088336fe2ad",
   "public_excludes": [
     "TagManager"
   ],

@@ -17,7 +17,7 @@ using System.Collections.Generic;
 
 public sealed class BundleEngine {
     public const string Version = "2026.11.28";
-    public static readonly string[] ModNames = {"Steamodded","ForesightHUD","ManualJokerSlots","TagManager","PreorderCards","UncapHermit","JezzLatro 1.0"};
+    public static readonly string[] ModNames = {"Steamodded","ForesightHUD","ManualJokerSlots","TagManager","PreorderCards","UncapHermit","JezzLatro 1.0","BeastsIceFire"};
     public readonly string GameDir, ModsDir, StateDir;
     string StateFile { get { return Path.Combine(StateDir,"active.xml"); } }
     public BundleEngine(string game, string mods, string state) {
