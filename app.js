@@ -7,3 +7,18 @@ tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>selectTab(tab));tab.addE
 const suitNames=['红心','梅花','方片','黑桃'];
 document.querySelectorAll('[data-suit]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-suit]').forEach(b=>{const active=b===button;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});document.querySelectorAll('.face-cards .playing-card').forEach(c=>c.style.setProperty('--row',button.dataset.suit));document.querySelector('.face-cards').setAttribute('aria-label','JezzLatro '+suitNames[Number(button.dataset.suit)]+' J、Q、K 卡面');}));
 fetch('release.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(r=>{document.querySelector('#installer-size').textContent=(r.installer_bytes/1000000).toFixed(2)+' MB';}).catch(()=>{});
+
+// A separate cloud counter for this release page. A retry keeps the same ID.
+(()=>{
+ const button=document.querySelector('#love-button'),output=document.querySelector('#love-count'),status=document.querySelector('#love-status');
+ const endpoint='https://dr-dorr-balatro-hearts.yklab2014.chatgpt.site/api/hearts';let total=-1,pending=0;
+ function show(count){if(!Number.isSafeInteger(count)||count<0)throw Error('Invalid count');total=Math.max(total,count);output.value=new Intl.NumberFormat('zh-CN').format(total);}
+ async function request(method,requestId){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);try{const response=await fetch(endpoint,{method,mode:'cors',credentials:'omit',cache:'no-store',signal:controller.signal,...(method==='POST'?{headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId})}:{})});if(!response.ok)throw Error('Counter unavailable');const data=await response.json();show(data.count);}finally{clearTimeout(timeout);}}
+ const refresh=()=>request('GET').catch(()=>{});refresh();
+ button.addEventListener('click',async()=>{const requestId=crypto.randomUUID();pending++;button.setAttribute('aria-busy','true');button.classList.remove('heart-pop');void button.offsetWidth;button.classList.add('heart-pop');status.textContent='';try{try{await request('POST',requestId);}catch{await request('POST',requestId);}status.textContent='收到啦，谢谢你 ♡';}catch{status.textContent='暂时没连上，请稍后再试。';}finally{pending--;if(!pending)button.removeAttribute('aria-busy');}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});window.addEventListener('focus',refresh);setInterval(()=>{if(!document.hidden)refresh();},30000);
+})();
+const comic=document.querySelector('.comic-footer'),motionButton=document.querySelector('.comic-motion'),motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let comicPaused=motionPreference.matches;
+function syncComic(){comic.classList.toggle('paused',comicPaused);motionButton.setAttribute('aria-pressed',String(comicPaused));motionButton.textContent=comicPaused?'播放动画':'暂停动画';}
+motionButton.addEventListener('click',()=>{comicPaused=!comicPaused;syncComic();});motionPreference.addEventListener('change',e=>{comicPaused=e.matches;syncComic();});syncComic();
