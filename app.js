@@ -22,3 +22,15 @@ const comic=document.querySelector('.comic-footer'),motionButton=document.queryS
 let comicPaused=motionPreference.matches;
 function syncComic(){comic.classList.toggle('paused',comicPaused);motionButton.setAttribute('aria-pressed',String(comicPaused));motionButton.textContent=comicPaused?'播放动画':'暂停动画';}
 motionButton.addEventListener('click',()=>{comicPaused=!comicPaused;syncComic();});motionPreference.addEventListener('change',e=>{comicPaused=e.matches;syncComic();});syncComic();
+
+const contactDialog=document.querySelector('#contact-dialog');let contactOpener;
+document.querySelectorAll('[data-contact]').forEach(button=>button.addEventListener('click',()=>{contactOpener=button;document.querySelector('#copy-status').textContent='';document.querySelector('#copy-email').textContent='复制邮箱';contactDialog.showModal();}));
+contactDialog.querySelector('.dialog-close').addEventListener('click',()=>contactDialog.close());
+contactDialog.addEventListener('click',event=>{if(event.target===contactDialog){const r=contactDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)contactDialog.close();}});
+contactDialog.addEventListener('close',()=>contactOpener?.focus());
+document.querySelector('#copy-email').addEventListener('click',async()=>{const email=document.querySelector('#contact-email');try{await navigator.clipboard.writeText(email.value);document.querySelector('#copy-email').textContent='已复制';document.querySelector('#copy-status').textContent='邮箱已复制。';}catch{email.focus();email.select();document.querySelector('#copy-status').textContent='请手动复制已选中的邮箱。';}});
+const imageDialog=document.querySelector('#image-dialog'),zoomImage=document.querySelector('#zoom-image');let imageOpener;
+document.querySelectorAll('[data-image]').forEach(button=>button.addEventListener('click',()=>{imageOpener=button;zoomImage.src=button.dataset.image;zoomImage.alt=button.dataset.caption;document.querySelector('#image-caption').textContent=button.dataset.caption;imageDialog.showModal();}));
+imageDialog.querySelector('.image-close').addEventListener('click',()=>imageDialog.close());
+imageDialog.addEventListener('click',event=>{if(event.target===imageDialog){const r=imageDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)imageDialog.close();}});
+imageDialog.addEventListener('close',()=>imageOpener?.focus());

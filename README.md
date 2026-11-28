@@ -28,6 +28,10 @@ Tag Manager 的原作者禁止镜像分发，公开 EXE/ZIP 均不包含其文�
 
 页面配图来自实际游戏截图、JezzLatro 原始卡面和自行绘制且标注的功能示意。
 
+先知预览的六张功能演示图来自 [ForesightHUD 原作者仓库](https://github.com/Smaran/ForesightHUD/tree/main/screenshots)，代表上游版本，页面已注明与本地中文修订版的区别；来源清单在 [media-sources.json](assets/media-sources.json)。图片可点击放大。
+
+“联系多尔博士”按钮展示邮箱 `drchenjunpeng@hotmail.com`，支持复制地址和打开邮件客户端。
+
 页首“爱你多尔博士”使用此页面独立的云端累计计数，可重复点击，刷新后仍保留；请求重试按同一随机编号去重。服务只保存随机点击编号与时间，不保存访客账号或 IP。
 
 页尾多尔博士是黑色金毛犬造型，使用 image_gen 制作四帧透明图集，CSS 播放挥爪、眨眼、脸红和 QAQ 表情；支持暂停和系统减少动态效果设置。页尾对白按发布者指定文案保留。

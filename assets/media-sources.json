@@ -1,0 +1,38 @@
+[
+  {
+    "file": "assets/foresight-shop.jpg",
+    "source": "https://raw.githubusercontent.com/Smaran/ForesightHUD/main/screenshots/01_Next-reroll-beside-the-shop.jpg",
+    "credit": "ForesightHUD / Smaran (ohhtthatguy)",
+    "context": "原作者上游版本演示图，非本地中文修订版实拍"
+  },
+  {
+    "file": "assets/foresight-pack.jpg",
+    "source": "https://raw.githubusercontent.com/Smaran/ForesightHUD/main/screenshots/02_Pack-contents-and-Hallucination-on-hover.jpg",
+    "credit": "ForesightHUD / Smaran (ohhtthatguy)",
+    "context": "原作者上游版本演示图，非本地中文修订版实拍"
+  },
+  {
+    "file": "assets/foresight-rerolls.jpg",
+    "source": "https://raw.githubusercontent.com/Smaran/ForesightHUD/main/screenshots/03_Reroll-window-press-R-next-10-rerolls-with-prices.jpg",
+    "credit": "ForesightHUD / Smaran (ohhtthatguy)",
+    "context": "原作者上游版本演示图，非本地中文修订版实拍"
+  },
+  {
+    "file": "assets/foresight-score.jpg",
+    "source": "https://raw.githubusercontent.com/Smaran/ForesightHUD/main/screenshots/04_Hand-tags-joker-badges-and-score-preview.jpg",
+    "credit": "ForesightHUD / Smaran (ohhtthatguy)",
+    "context": "原作者上游版本演示图，非本地中文修订版实拍"
+  },
+  {
+    "file": "assets/foresight-wheel.jpg",
+    "source": "https://raw.githubusercontent.com/Smaran/ForesightHUD/main/screenshots/05_Wheel-of-Fortune-preview.jpg",
+    "credit": "ForesightHUD / Smaran (ohhtthatguy)",
+    "context": "原作者上游版本演示图，非本地中文修订版实拍"
+  },
+  {
+    "file": "assets/foresight-boss.jpg",
+    "source": "https://raw.githubusercontent.com/Smaran/ForesightHUD/main/screenshots/06_Blind-select-bosses-skip-tags-and-joker-badges.jpg",
+    "credit": "ForesightHUD / Smaran (ohhtthatguy)",
+    "context": "原作者上游版本演示图，非本地中文修订版实拍"
+  }
+]
