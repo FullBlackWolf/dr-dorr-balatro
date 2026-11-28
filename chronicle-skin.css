@@ -1,0 +1,222 @@
+/* Visual skin. Column widths, spacing, typography sizes and breakpoints
+   live in styles.css, layout-v4.css and beasts.css. */
+:root {
+  --ink: #2d2019;
+  --deep: #241a17;
+  --paper: #efe1c5;
+  --mint: #edcf94;
+  --green: #78332d;
+  --muted: #695247;
+  --line: #baa37d;
+  --gold: #e0bb78;
+  --vellum: #f9eed8;
+  --manuscript: #e7d3ad;
+  --leather: #30211d;
+  --wine: #5e302d;
+  --light-ink: #f8edd8;
+  --light-muted: #dbc6a7;
+  --dark-line: #98724c;
+  --serif: Georgia, "Noto Serif SC", "Songti SC", STSong, SimSun, serif;
+  --paper-wash:
+    radial-gradient(ellipse at 8% 25%, #9f642a17, transparent 57%),
+    radial-gradient(ellipse at 86% 42%, #fff6df7a, transparent 62%),
+    repeating-linear-gradient(92deg, #71461705 0 1px, transparent 1px 4px);
+}
+
+body {
+  background: var(--paper-wash), var(--paper);
+  color: var(--ink);
+}
+h1, h2, h3 { font-family: var(--serif); letter-spacing: 0; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline-color: var(--green); }
+
+.header {
+  background: linear-gradient(105deg, #221916, #33201c 70%, #3f2522);
+  color: var(--light-ink);
+  border-bottom-color: var(--dark-line);
+  box-shadow: 0 2px 0 #140d0a;
+}
+.brand-mark { color: var(--light-ink); text-shadow: 0 1px 2px #110c0b; }
+.brand small, .nav-links { color: var(--light-muted); }
+.menu-button { border-color: var(--dark-line); color: var(--light-ink); }
+#mobile-nav a { border-color: #c5905955; }
+.header :focus-visible, .hero :focus-visible, .dark-section :focus-visible,
+.art-section :focus-visible, .closing :focus-visible, .download-card :focus-visible {
+  outline-color: var(--mint);
+}
+
+.hero {
+  background: #231916;
+  color: var(--light-ink);
+}
+.density .hero-bg {
+  background:
+    linear-gradient(90deg, #211613 5%, #221714f5 25%, #291e18a8 65%, #2419177a),
+    url("assets/beasts-lore/old-gods.jpg") center 43% / cover;
+  opacity: .79;
+}
+.hero .grain {
+  background:
+    radial-gradient(ellipse at 75% 45%, #d29e5618, transparent 52%),
+    linear-gradient(0deg, #1e1414a0, transparent 35%, transparent 78%, #21151477);
+}
+.hero h1 { color: #fff1d4; text-shadow: 0 3px 18px #1b100c; }
+.hero h1 em { color: var(--gold); }
+.hero-meta, .hero-description, .hero-bottom, .hero-contact, .hero-details-link,
+.hero-bottom a, .love-button small, .love-status { color: var(--light-muted); }
+.hero-contact:hover, .hero-details-link:hover { color: var(--mint); }
+.hero-bottom { border-color: #b8906180; }
+.beasts-hero img {
+  border-color: #ca9b61;
+  box-shadow: 0 1px 0 #f1dabb, 0 15px 30px #180e0dc2;
+}
+.love-button {
+  color: var(--light-ink);
+  border-color: #bf9165;
+  background: #55312b80;
+}
+.love-button:hover { background: #653831; border-color: #f0c0a0; }
+.love-button svg { fill: #e8a29c; stroke: #f4c2b1; }
+.love-stats-trigger { color: var(--mint); }
+.release-strip {
+  color: var(--ink);
+  background: linear-gradient(105deg, #e5c999, #f0d9ac 55%, #dbbb83);
+  box-shadow: inset 0 1px #faeacb, inset 0 -1px #b69868;
+}
+.release-strip p { color: #5d4332; }
+
+.button, .button.light {
+  color: #2b1b14;
+  background: linear-gradient(180deg, #eed5a5, #d8ac6f);
+  border-color: #bd955e;
+  box-shadow: inset 0 0 0 1px #f8e2b76b, 0 2px 4px #3321142b;
+}
+.button:hover, .button.light:hover {
+  color: #2b1b14;
+  background: #f7e4bd;
+}
+.button.outline, .contact-cta {
+  color: var(--light-ink);
+  border-color: #bf9969;
+  background: #f6ddaf0b;
+  box-shadow: none;
+}
+.button.outline:hover, .contact-cta:hover { color: var(--light-ink); background: #f6ddaf25; }
+
+.art-section, .dark-section {
+  color: var(--light-ink);
+  background: radial-gradient(ellipse at 80% 0, #55312c, transparent 72%), #2b1e1b;
+  box-shadow: inset 0 1px #a6815580, inset 0 -1px #a6815580;
+}
+.dark-section { background: radial-gradient(ellipse at 8% 0, #46302a, transparent 66%), #241c1a; }
+.art-section .section-heading > p, .dark-section .section-heading > p,
+.feature-list li span, .dark-section .muted, .improvement-strip p,
+.screenshot-card figcaption, .media-credit { color: var(--light-muted); }
+.beasts-house, .screenshot-card {
+  color: var(--light-ink);
+  background: linear-gradient(138deg, #46302a, #30211f);
+  border-color: #9b7555;
+  box-shadow: inset 0 0 0 1px #e1b9821a, 0 5px 12px #1f13114a;
+}
+.beasts-house h3, .screenshot-card figcaption strong { color: #f4d8a9; }
+.image-open { background: #271c19; }
+.image-zoom { background: #2a1a16e0; }
+.improvement-strip, .feature-list li { border-color: #926a4c77; }
+.dark-section kbd {
+  background: #50382f;
+  color: var(--light-ink);
+  border-color: #a78052;
+}
+
+.beasts-story {
+  background:
+    radial-gradient(ellipse at 2% 0%, #a15f2730, transparent 57%),
+    var(--paper-wash), #eddbb8;
+  border-color: #b89967;
+}
+.beasts-story blockquote {
+  color: #523127;
+  border-color: #9c5540;
+  font-family: var(--serif);
+}
+.beasts-chapters article {
+  background: var(--paper-wash), var(--vellum);
+  border-color: #b39363;
+  box-shadow: inset 0 0 0 3px #e4c89955, 0 2px 7px #593a2012;
+}
+.beasts-alliance .lore-image img { background: #2c211e; }
+.lore-image { border-color: #a68052; box-shadow: 0 4px 11px #4f321d30; }
+
+.density .overview-grid > a, .density .overview-grid > a:first-child {
+  background: var(--vellum);
+  border-color: #bda37a;
+}
+.density .overview-grid > a:hover { box-shadow: 0 9px 22px #6e482b2e; }
+.overview-card-art { background: radial-gradient(ellipse at 50% 35%, #5a3830, #2d201b); }
+.overview-copy .text-link, .tuning-copy .text-link { color: var(--green); }
+.control-description ul, .tuning-copy p, .slot-counter > span,
+.slots-visual > p, .slots-visual .visual-label, .preorder-visual .visual-label,
+.queue-step > span { color: var(--muted); }
+.slots-visual, .preorder-visual, .tag-visual, .hermit-visual {
+  background: var(--paper-wash), #e5cda3;
+  box-shadow: inset 0 0 0 1px #ad8c60;
+}
+.slot-counter i, .hermit-visual i { color: #795836; }
+.slot-buttons span { background: var(--wine); color: var(--light-ink); box-shadow: 0 4px #432622; }
+kbd, .queue-step { background: var(--vellum); color: var(--ink); border-color: #baa37d; }
+.queue-line { border-color: #9c7550; }
+.density .game-figure, .installer-shot { background: var(--manuscript); border-color: #baa37d; }
+.density .game-figure figcaption, .installer-shot figcaption, .cash-demo > span,
+.hermit-visual p, .tag-visual > div > span { color: var(--muted); }
+.density .game-figure figcaption strong, .installer-shot figcaption strong { color: var(--ink); }
+.tag-token, .tag-visual b, .hermit-visual strong { color: var(--green); border-color: #914a39; }
+.ante-track i { background: #ba9d73; }
+.ante-track i.active { background: #8e4537; }
+
+.contents-section, .faq-section { background: var(--paper-wash), #e8d6b5; }
+th, td, details { border-color: #b99b70; }
+thead th { background: #ddc394; color: #53392c; }
+details p { color: var(--muted); }
+.download-card, .closing {
+  background: radial-gradient(ellipse at 82% 3%, #653833, transparent 68%), #392322;
+  color: var(--light-ink);
+  box-shadow: inset 0 0 0 1px #a17352, 0 12px 30px #52342126;
+}
+.download-top, .download-description, .package-list, .download-links,
+.download-note p, .download-card > .muted { color: var(--light-muted); }
+.download-note { border-color: #a37c58; }
+.closing .wrap::after { color: #e4ba8752; }
+.footer .brand-mark { color: var(--ink); text-shadow: none; }
+.footer .brand small, .footer-top > p, .footer-bottom { color: var(--muted); }
+.footer-contact:hover { color: var(--green); }
+.comic-footer {
+  background: var(--paper-wash), #e6d0a7;
+  border-color: #b89866;
+  background-size: auto;
+}
+.comic-bubble, .comic-bubble::before { background: var(--vellum); border-color: #805545; }
+.comic-bubble { box-shadow: 7px 7px #a879483d; }
+.comic-discovered, .comic-excuse, .comic-doodle, .doodle-two { color: #754133; }
+.comic-excuse strong { color: #974c4b; }
+.comic-motion { color: var(--ink); border-color: #a78560; background: var(--vellum); }
+
+.contact-dialog { background: var(--paper-wash), var(--vellum); color: var(--ink); border-color: #a67c54; }
+.contact-dialog::backdrop, .image-dialog::backdrop { background: #18100ec9; }
+.contact-description, .contact-dialog label, .dialog-close, .love-stats-detail { color: var(--muted); }
+.contact-dialog input { background: #fff2db; color: var(--ink); border-color: #ad906a; }
+.mail-button { background: var(--wine); color: var(--light-ink); }
+.mail-button:hover { background: #743d34; color: var(--light-ink); }
+.copy-status, .love-stats-total { color: var(--green); }
+.love-stats-list div { border-color: var(--line); }
+.image-dialog { background: var(--deep); border-color: var(--dark-line); }
+.image-dialog > p, .image-close { color: var(--light-ink); }
+
+.beasts-gallery { background: var(--paper-wash), var(--paper); }
+.beasts-gallery header {
+  background: radial-gradient(ellipse at 75% 5%, #5c342b, transparent 70%), var(--deep);
+  color: var(--light-ink);
+  box-shadow: inset 0 -1px var(--dark-line);
+}
+.beasts-gallery header a { color: var(--mint); }
+.beasts-gallery header a:focus-visible { outline-color: var(--mint); }
+.beasts-gallery img { border-color: #a88354; box-shadow: 0 2px 6px #6b48232c; }
