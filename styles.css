@@ -12,3 +12,6 @@
 @media(max-width:800px){.preview-cards .mini-card{flex:1;max-width:72px;min-width:0}.hero-art .playing-card{width:127.8px;height:171px}.hero-art{height:330px}}
 @media(max-width:380px){.hero-art .playing-card{width:113.6px;height:152px}.hero-art{height:300px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Keep the expanded navigation from crowding the brand and download button. */
+@media(max-width:1100px){.nav-links{display:none}.menu-button{display:block}}
