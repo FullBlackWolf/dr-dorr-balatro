@@ -1,0 +1,57 @@
+.beasts-gallery .gallery-record-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.beasts-gallery figcaption strong,
+.beasts-gallery .card-species,
+.beasts-gallery .card-story {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.beasts-gallery figcaption strong { color: var(--ink); }
+.beasts-gallery .card-species { margin-top: 4px; color: #75342c; }
+.beasts-gallery .card-story { margin-top: 3px; color: var(--muted); }
+.world-record {
+  margin: 34px 0 0;
+  padding: clamp(18px, 4vw, 42px);
+  border: 1px solid #ad8b5a;
+  border-radius: 6px;
+  background: var(--paper-wash), var(--vellum);
+  box-shadow: inset 0 0 0 4px #d2ab6f40;
+  scroll-margin-top: 12px;
+}
+.world-record .record-intro,
+.world-record .record-chapter-body {
+  max-width: 90ch;
+}
+.world-record h2 { margin-bottom: .65rem; font-size: clamp(1.7rem, 4.4vw, 2.9rem); }
+.world-record .record-intro > p { margin: .7rem 0; }
+.world-record a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.world-record .record-chapters { margin-top: 24px; }
+.world-record .record-chapter {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid #b69565;
+  scroll-margin-top: 10px;
+}
+.world-record .record-chapter:last-child { border-bottom: 1px solid #b69565; }
+.world-record summary {
+  padding: 13px 6px;
+  cursor: pointer;
+  color: #66322b;
+}
+.world-record summary:hover { background: #d4b17b30; }
+.world-record summary h3 { display: inline; margin: 0; font-size: 1.12rem; }
+.world-record .record-chapter-body { padding: 0 6px 18px; }
+.world-record .record-chapter-body h3 { margin: 1.1rem 0 .6rem; font-size: 1.06rem; color: #633b2b; }
+.world-record .record-chapter-body p { margin: .65rem 0; color: var(--ink); }
+.world-record blockquote { margin: 1rem 0; padding: .15rem 0 .15rem 1rem; border-left: 3px solid #994d3c; font-family: var(--serif); }
+.world-record .record-table { max-width: 100%; overflow-x: auto; margin: .8rem 0; }
+.world-record table { width: 100%; min-width: 30rem; border-collapse: collapse; }
+.world-record th, .world-record td { padding: .45rem .6rem; text-align: left; font-size: .9rem; line-height: 1.55; }
+@media(max-width:600px) {
+  .world-record { padding: 16px; }
+  .world-record .record-chapter-body { padding-inline: 2px; }
+}
