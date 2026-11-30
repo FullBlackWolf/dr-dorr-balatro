@@ -1,3 +1,5 @@
+d0c19ca2c549dd688d0c697d161f6bac131700b51ecef20dad3da50a074886b2  BeastsEpicInterface-1.0.0.zip
+804a6530e393c146f8dc34b09396c5509b7d6e408fcd1826bbe09f0a9d1b91d3  BeastsEpicJokers-1.0.0.zip
 aa0a4c138a4159ec58b4bdbe9e5de0cbfa16d92114c589cb13e0f5774c3f593c  BeastsIceFire-0.1.1.zip
 7173092874bbff6d0f600a8a8bb520f736f845a67e5fc41e314774bba1e5621d  CREDITS.txt
 fac8cf3cbfccfc833161ccd164e71eee7011dd9972c76670bd88ca1855c714e0  dr-Dorr-Balatro-Modpack-2026.11.28.zip
