@@ -9,7 +9,7 @@ diamonds_07|puma|gold|三梯田农官拒绝把种粮一次征走，在战时保�
 diamonds_08|cheetah,cat|gold|猎豹反复磨出铸模边缘，秤市掌柜同意复收新币必须以这些细处定成色。
 diamonds_09|caracal,falcon|gold|庄园女领主凭余粮自行议价，庭鹰送出散仓清单。画中鹰依猎伴意象归入跨境养鹰传统。
 diamonds_10|leopard,dog|gold|五斑庭子弟在两只白犬见证下清分家产，留下检验母系继承和盟伴义务的先例。
-diamonds_J|lion,wdragon|grain|赤褐龙骑以金狮封臣身份护送第三车。他的龙型与故乡未定；炉翼国只作驻使联络点。
+diamonds_J|lion,wdragon,sphinx|grain|赤褐龙骑以金狮封臣身份护送第三车。他的龙型与故乡未定；炉翼国是驻使联络点。战车前黑白斯芬克斯的拉扯另见两面国条目。
 diamonds_Q|cattle,lion,caracal|gold|棕斑牛科王后凭牧衡—金狮婚盟和缨耳粮契扣住军费；与狞猫女领主是两人。
 diamonds_K|lion|gold|深鬃狮奥伦将债契、红疫名册与古婚书收进铸冠堡高塔，后面才发现秘密无法取代盟友。
 spades_A|wolf|grain|心树为旧神之见证，北境的狼爪与冠剑同在其前。守关之誓随开门争议重新被询问。

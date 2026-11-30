@@ -1,5 +1,7 @@
 import {countries} from './kingdoms.mjs';
 import {routeStyles} from './campaigns.mjs';
+import {eraById, eraForCampaign, groupFor} from './eras.mjs';
+import {paintFigure, uncertainIdentities} from './peoples.mjs';
 
 export const mapWidth = 1450;
 export const mapHeight = 900;
@@ -19,6 +21,7 @@ const shores = [
  'M1212 555 L1239 534 1257 551 1290 565 1310 591 1282 613 1249 626 1217 610 1198 581 Z',
  'M1076 792 L1100 777 1124 777 1146 798 1142 820 1103 826 1077 815 Z',
  'M1191 844 L1207 822 1245 827 1272 852 1254 876 1218 885 1189 872 Z'
+ ,'M34 641 L53 633 75 642 88 664 73 681 53 686 30 671 Z'
 ];
 function texturedEdge(a,b,spacing,strength){
  const x1=Math.round(a[0]*64)/64,y1=Math.round(a[1]*64)/64;
@@ -62,7 +65,7 @@ export const sites = [
  ['信塔港',950,260,'port'],['黑礁外泊',923,347,'port'],['黑炉深港',1054,271,'port'],
  ['盐崖曲港',1258,191,'port'],['星潮港',1361,255,'port'],['羽潮外港',1379,454,'port'],
  ['月门港',1134,533,'port'],['深鳞港',1277,601,'port'],['旧圣堂废墟',562,400,'holy'],
- ['鲸声渡',1093,811,'port'],['长洲锚地',1250,868,'port']
+ ['鲸声渡',1093,811,'port'],['长洲锚地',1250,868,'port'],['石翼小泊',51,675,'port']
 ];
 const seas = [['北白海',204,109],['西湾',62,721],['雾鸥海峡',991,421],['沉钟海',1154,688],['南渡洋',674,829],['旧帝外海',1345,109]];
 const rivers = [
@@ -99,11 +102,21 @@ function trimCell(cell, center, rival) {
  }
  return output;
 }
-const domains = new Map(countries.map(country=>{
+const rawDomains = new Map(countries.map(country=>{
  let shape=[[0,0],[mapWidth,0],[mapWidth,mapHeight],[0,mapHeight]];
  for(const rival of countries) if(rival!==country) shape=trimCell(shape,country,rival);
- return [country.id,shape.flatMap((point,i)=>texturedEdge(point,shape[(i+1)%shape.length],19,10))];
+ return [country.id,shape];
 }));
+const domains=new Map([...rawDomains].map(([id,shape])=>[id,shape.flatMap((point,i)=>texturedEdge(point,shape[(i+1)%shape.length],19,10))]));
+const borders=new Map();
+for(const [id,shape] of rawDomains){
+ for(let i=0;i<shape.length;i++){
+  const a=shape[i],b=shape[(i+1)%shape.length];
+  const key=[a,b].map(point=>point.map(n=>n.toFixed(4)).join(',')).sort().join('|');
+  if(!borders.has(key))borders.set(key,{points:[...texturedEdge(a,b,19,10),b],owners:[]});
+  borders.get(key).owners.push(id);
+ }
+}
 const domainPaths = new Map([...domains].map(([id, points])=>{
  const path=new Path2D();
  points.forEach(([x,y],i)=>i?path.lineTo(x,y):path.moveTo(x,y));
@@ -160,26 +173,31 @@ function hydrology(ctx) {
 }
 function ocean(ctx){
  const color=ctx.createLinearGradient(0,0,mapWidth,mapHeight);
- color.addColorStop(0,'#223946');color.addColorStop(.55,'#254346');color.addColorStop(1,'#17313e');
+ color.addColorStop(0,'#dfc899');color.addColorStop(.32,'#f1dfb8');color.addColorStop(.65,'#ead1a1');color.addColorStop(1,'#c9ab77');
  ctx.fillStyle=color;ctx.fillRect(0,0,mapWidth,mapHeight);
  ctx.save();ctx.lineWidth=.8;
+ const grit=seededNumbers(918273);
+ for(let i=0;i<25500;i++){
+  ctx.fillStyle=i%5===0?'#65452818':'#fff1cf48';
+  ctx.fillRect(grit()*mapWidth,grit()*mapHeight,1+grit()*3,1+grit());
+ }
  for(let y=24;y<mapHeight;y+=37){
   for(let x=11+((y*7)%39);x<mapWidth;x+=75){
-   ctx.strokeStyle='rgba(153,183,170,.2)';
+   ctx.strokeStyle='#755f473e';
    ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+5,y-4,x+10,y);
    ctx.quadraticCurveTo(x+15,y-4,x+20,y);ctx.stroke();
   }
  }
- ctx.strokeStyle='#d4bd8e34';
+ ctx.strokeStyle='#8f6c4331';
  for(let x=50;x<mapWidth;x+=100){line(ctx,[[x,0],[x,mapHeight]]);ctx.stroke();}
  for(let y=50;y<mapHeight;y+=100){line(ctx,[[0,y],[mapWidth,y]]);ctx.stroke();}
- ctx.font='17px "Songti SC","SimSun",serif';ctx.textAlign='center';ctx.fillStyle='#bed1c1b5';
+ ctx.font='17px "Songti SC","SimSun",serif';ctx.textAlign='center';ctx.fillStyle='#694e3d';
  for(const [name,x,y] of seas) ctx.fillText(name,x,y);
  ctx.restore();
 }
 function compass(ctx){
  ctx.save();ctx.translate(75,95);
- ctx.strokeStyle='#dbbf87';ctx.fillStyle='#dbbf87';ctx.lineWidth=1;
+ ctx.strokeStyle='#5e3e2c';ctx.fillStyle='#5e3e2c';ctx.lineWidth=1;
  ctx.beginPath();ctx.arc(0,0,25,0,Math.PI*2);ctx.stroke();
  for(let angle=0;angle<Math.PI*2-0.005;angle+=Math.PI/4){
   ctx.save();ctx.rotate(angle);
@@ -192,32 +210,66 @@ function compass(ctx){
 const base = document.createElement('canvas');
 base.width=mapWidth; base.height=mapHeight;
 const baseCtx=base.getContext('2d');
-const palette={west:'#c59b65',north:'#adc1bf',east:'#b88f7c',south:'#a6b092',free:'#b3a896'};
-function paintBase(ctx){
+export const modernPalette={west:'#c69257',north:'#9eb6b5',east:'#bc8b78',south:'#a6ac7e',free:'#c2b295'};
+const modern=eraById.get('modern');
+const baseCache=new Map([['modern',base]]);
+function paintBase(ctx,era){
  ocean(ctx);
- ctx.save();ctx.shadowColor='#0b151bcc';ctx.shadowBlur=20;ctx.fillStyle='#a99365';ctx.fill(land);ctx.restore();
+ ctx.save();ctx.shadowColor='#623c255c';ctx.shadowBlur=12;ctx.fillStyle='#ac8a59';ctx.fill(land);ctx.restore();
  ctx.save();ctx.clip(land);
+ const owners=new Map();
  for(const country of countries){
   line(ctx,domains.get(country.id),true);
-  ctx.fillStyle=palette[country.region];ctx.fill();
-  ctx.strokeStyle='#514c40';ctx.lineWidth=.85;ctx.stroke();
+  const group=groupFor(era,country);
+  owners.set(country.id,group?.key??country.id);
+  ctx.fillStyle=group?.color??modernPalette[country.region];ctx.fill();
+  ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.8;ctx.stroke();
+ }
+ for(const {points,owners:members} of borders.values()){
+  if(members.length!==2||owners.get(members[0])===owners.get(members[1]))continue;
+  line(ctx,points);ctx.strokeStyle='#644d3f';ctx.lineWidth=era.groups.length?1.1:.9;ctx.stroke();
  }
  terrain(ctx);hydrology(ctx);
+ for(const occupied of era.occupied??[]){
+  line(ctx,occupied,true);ctx.fillStyle='#b66a46ba';ctx.fill();
+  ctx.save();ctx.clip();
+  for(let x=455;x<620;x+=8){
+   line(ctx,[[x,250],[x-65,324]]);ctx.strokeStyle='#633721a0';ctx.lineWidth=1;ctx.stroke();
+  }
+  ctx.restore();
+  line(ctx,occupied,true);ctx.lineWidth=1.6;ctx.strokeStyle='#75402a';ctx.stroke();
+ }
  ctx.restore();
- ctx.strokeStyle='#e6ce9b';ctx.lineWidth=2.15;ctx.stroke(land);
- ctx.strokeStyle='#dfcd9a';ctx.lineWidth=1;ctx.strokeRect(5,5,mapWidth-10,mapHeight-10);
+ ctx.strokeStyle='#755540';ctx.lineWidth=1.7;ctx.stroke(land);
+ for(const points of era.outlines??[]){
+  ctx.save();ctx.setLineDash([9,5]);line(ctx,points);ctx.strokeStyle='#7b4730';ctx.lineWidth=2;ctx.stroke();ctx.restore();
+ }
+ ctx.strokeStyle='#75533c';ctx.lineWidth=1;ctx.strokeRect(5,5,mapWidth-10,mapHeight-10);
+ ctx.strokeStyle='#9b754a';ctx.strokeRect(9,9,mapWidth-18,mapHeight-18);
  compass(ctx);
- ctx.fillStyle='#e7d4a8';ctx.font='13px "SimSun",serif';ctx.textAlign='left';
- const names=[['west','金狮诸国'],['north','北境'],['east','焰脊'],['south','熊与联盟'],['free','外围诸国']];
- names.forEach(([id,name],index)=>{
-  const x=25+index*100;
-  ctx.fillStyle=palette[id];ctx.fillRect(x,836,11,9);
-  ctx.fillStyle='#e7d4a8';ctx.fillText(name,x+16,845);
- });
- ctx.fillText('四冠五十三年 · 国界与主要交通',25,866);
- ctx.fillText('蓝点 港埠　方点 关卡　红点 圣所',25,884);
+ ctx.fillStyle='#51352a';ctx.font='13px "SimSun",serif';ctx.textAlign='left';
+ const names=era.groups.length
+  ? era.groups.map(([,label,color])=>[label,color])
+  : [['west','金狮诸国'],['north','北境'],['east','焰脊'],['south','熊与联盟'],['free','外围诸国']].map(([id,name])=>[name,modernPalette[id]]);
+ let x=25;
+ for(const [name,color] of names){
+  ctx.fillStyle=color;ctx.fillRect(x,836,11,9);
+  ctx.fillStyle='#51352a';ctx.fillText(name,x+16,845);
+  x+=ctx.measureText(name).width+27;
+ }
+ ctx.fillText(era.label+' · 诸国图志',25,866);
+ ctx.fillText('圆点 国都　蓝点 港埠　方点 关卡　红点 圣所',25,884);
 }
-paintBase(baseCtx);
+paintBase(baseCtx,modern);
+function mapFor(era){
+ if(!baseCache.has(era.id)){
+  const drawing=document.createElement('canvas');
+  drawing.width=mapWidth;drawing.height=mapHeight;
+  paintBase(drawing.getContext('2d'),era);
+  baseCache.set(era.id,drawing);
+ }
+ return baseCache.get(era.id);
+}
 
 function drawRoute(ctx,[,type,points],mini=false) {
  const style=routeStyles[type];
@@ -231,7 +283,7 @@ function drawRoute(ctx,[,type,points],mini=false) {
  line(ctx,[[3,0],[-9,-5],[-6,0],[-9,5]],true);ctx.fillStyle=style.color;ctx.fill();
  ctx.restore();
 }
-function plates(ctx,{selected,sitesVisible=true,compact=false,campaign}={}){
+function plates(ctx,{selected,sitesVisible=true,compact=false,campaign,portraitsVisible=false,era=modern}={}){
  for(const country of countries){
   const isCurrent=selected===country.id;
   if(isCurrent){
@@ -247,6 +299,7 @@ function plates(ctx,{selected,sitesVisible=true,compact=false,campaign}={}){
   ctx.strokeStyle='#ebd9af';ctx.fillStyle='#2d2924';ctx.lineWidth=3.7;ctx.lineJoin='round';
   ctx.strokeText(country.short,country.x,country.y-12);
   ctx.fillText(country.short,country.x,country.y-12);
+  if(portraitsVisible&&!compact)paintFigure(ctx,country.id,country.x-13,country.y+10,29);
  }
  if(sitesVisible){
   ctx.font='11px "Microsoft YaHei",sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
@@ -261,11 +314,21 @@ function plates(ctx,{selected,sitesVisible=true,compact=false,campaign}={}){
    ctx.strokeText(name,x+6,y+8);ctx.fillText(name,x+6,y+8);
   }
  }
+ if(portraitsVisible&&era.id==='modern'){
+  for(const clue of uncertainIdentities){
+   const [x,y]=clue.point;
+   paintFigure(ctx,clue.id,x,y,25);
+   ctx.font='11px "Microsoft YaHei",sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
+   ctx.strokeStyle='#efdab5';ctx.fillStyle='#703a36';ctx.lineWidth=3;
+   ctx.strokeText(clue.label+'⁕',x+9,y+1);ctx.fillText(clue.label+'⁕',x+9,y+1);
+  }
+ }
 }
 export function renderAtlas(canvas,options={}){
  const ctx=canvas.getContext('2d');
+ const era=options.era??modern;
  ctx.save();ctx.setTransform(canvas.width/mapWidth,0,0,canvas.height/mapHeight,0,0);
- ctx.drawImage(base,0,0);
+ ctx.drawImage(mapFor(era),0,0);
  if(options.campaign) options.campaign.routes.forEach(route=>drawRoute(ctx,route));
  plates(ctx,options);
  ctx.restore();
@@ -277,9 +340,9 @@ export function renderStrategy(canvas,campaign){
  const minY=Math.min(...points.map(p=>p[1])),maxY=Math.max(...points.map(p=>p[1]));
  const scale=Math.min(width/Math.max(365,maxX-minX+116),height/Math.max(270,maxY-minY+106));
  const cx=(minX+maxX)/2,cy=(minY+maxY)/2;
- ctx.save();ctx.fillStyle='#223d45';ctx.fillRect(0,0,width,height);
+ ctx.save();ctx.fillStyle='#e5cfa3';ctx.fillRect(0,0,width,height);
  ctx.translate(width/2,height/2);ctx.scale(scale,scale);ctx.translate(-cx,-cy);
- ctx.drawImage(base,0,0);
+ ctx.drawImage(mapFor(eraForCampaign(campaign.id)),0,0);
  campaign.routes.forEach(route=>drawRoute(ctx,route,true));
  plates(ctx,{campaign,compact:true});
  ctx.restore();

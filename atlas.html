@@ -7,15 +7,15 @@
   <title>冰与火之兽 · 四冠诸国地图</title>
   <meta name="description" content="四冠五十三年诸国地图。查阅各国地理、港口、服饰、语言与信仰，沿八段战事和故事追溯冰与火之兽的全部 52 张牌。">
   <link rel="icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="assets/atlas/atlas.css?v=1">
-  <script type="module" src="assets/atlas/atlas.mjs?v=1"></script>
+  <link rel="stylesheet" href="assets/atlas/atlas.css?v=3">
+  <script type="module" src="assets/atlas/atlas.mjs?v=3"></script>
 </head>
-<body>
+<body class="beasts-atlas">
   <header class="top">
     <div class="wrap top-inner">
       <a class="site-title" href="index.html">冰与火之兽</a>
       <nav aria-label="图志目录"><a href="https://furryscience.net/">博士主页</a>
-        <a href="#map">诸国地图</a><a href="#countries">王国档案</a><a href="#campaigns">战事与故事</a><a href="#cards">52 张牌</a><a href="cards.html#world-record">编年史</a>
+        <a href="#map">诸国地图</a><a href="#countries">王国档案</a><a href="#cities">首府与城市</a><a href="#campaigns">战事与故事</a><a href="#faith-illustrations">信仰插画</a><a href="#cards">52 张牌</a><a href="cards.html#world-record">编年史</a>
       </nav>
     </div>
   </header>
@@ -26,12 +26,14 @@
       <p class="lead">从北境霜河关到焰脊海峡，从金狮的铸炉到白鸽海岬。沿粮道、海路和边界，追溯每一张牌在四冠编年中的来处。</p>
     </div>
     <section id="map" class="map-section wrap" aria-labelledby="map-heading">
-      <div class="section-line map-title"><h2 id="map-heading">诸国与要道</h2><a id="download-map" class="btn" href="assets/atlas/four-crowns-map.png" download>下载全图 PNG</a></div>
+      <div class="section-line map-title"><h2 id="map-heading">羊皮卷世界地图</h2><a id="download-map" class="btn" href="assets/atlas/four-crowns-map.png" download>下载当前地图 PNG</a></div>
       <div class="map-shell">
         <div class="map-bar">
+          <label for="map-era">年代</label><select id="map-era"></select>
           <label for="campaign-layer">地图图层</label>
           <select id="campaign-layer"><option value="">国界与地理</option></select>
           <label class="check"><input id="show-sites" type="checkbox" checked> 显示港口与关卡</label>
+          <label class="check"><input id="show-peoples" type="checkbox" checked> 显示种族立绘</label>
           <div class="zoom" aria-label="地图缩放"><button type="button" id="zoom-out" aria-label="缩小地图">−</button><button type="button" id="zoom-home" aria-label="查看地图全图">全图</button><button type="button" id="zoom-in" aria-label="放大地图">＋</button></div>
         </div>
         <div class="map-scroll" id="map-scroll" tabindex="0" aria-label="可滚动地图，亦可在下方王国档案按名称选择">
@@ -39,9 +41,11 @@
         </div>
         <div class="map-key" id="map-key" aria-label="地图图例"></div>
       </div>
+      <aside id="era-summary" class="era-summary" aria-live="polite"></aside>
       <article id="map-preview" class="map-preview" aria-live="polite">
         <p>点击地图上的国名或领土，查看该国的首府、资源、港口和历史。</p>
       </article>
+      <details id="identity-clues" class="identity-clues"><summary>五位族籍未定者的立绘和活动地点</summary><div id="identity-list" class="identity-list"></div></details>
     </section>
     <section id="countries" class="wrap reading-section" aria-labelledby="countries-heading">
       <div class="section-line"><div><span class="eyebrow">疆界、风俗与港埠</span><h2 id="countries-heading">王国档案</h2></div><span class="count" id="country-count"></span></div>
@@ -51,15 +55,37 @@
       <p id="no-countries" hidden>没有找到符合条件的王国。</p>
       <figure class="story-art" id="costume-plate"></figure>
     </section>
+    <section id="cities" class="wrap reading-section" aria-labelledby="cities-heading">
+      <div class="section-line"><div><span class="eyebrow">街道、建筑与居民</span><h2 id="cities-heading">诸国首府图志</h2></div><span class="count" id="city-count"></span></div>
+      <p class="section-copy">每个入图种族均有一座首府及一幅城市图。人口为四冠五十三年的设定估算，城史另记迁徙与战前规模。可按城市、种族、建筑或物产查阅。</p>
+      <div class="filter-row"><label for="city-search">查找城市</label><input id="city-search" type="search" placeholder="例如：覆顶街巷、雪豹、潮汐" autocomplete="off"></div>
+      <div id="city-list" class="city-list"></div>
+      <p id="no-cities" hidden>没有找到符合条件的城市。</p>
+    </section>
     <section id="campaigns" class="wrap reading-section" aria-labelledby="campaigns-heading">
       <div class="section-line"><div><span class="eyebrow">关隘、仓钥与航线</span><h2 id="campaigns-heading">战事与故事</h2></div></div>
       <nav id="campaign-nav" class="jump-links" aria-label="战事章节"></nav>
-      <p class="section-copy campaign-note">各场旧战的路线统一绘在四冠五十三年的国界底图上。</p>
+      <p class="section-copy campaign-note">战略图采用对应时期的势力底图。全图可另选年代，比较同一路线在不同历史时期的位置。</p>
       <div id="campaign-list" class="campaign-list"></div>
     </section>
     <section id="portraits" class="wrap reading-section" aria-labelledby="portraits-heading">
       <div class="section-line"><h2 id="portraits-heading">三位关键人物</h2></div>
       <div id="portrait-list" class="portrait-list"></div>
+    </section>
+    <section id="faith-illustrations" class="wrap reading-section" aria-labelledby="faith-illustrations-heading">
+      <div class="section-line"><h2 id="faith-illustrations-heading">信仰与历史插画</h2></div>
+      <div class="faith-origins">
+        <article><h3>寒狼立家与旧神消失</h3><p>旧神自寒狼家诞生时便曾在北境出现，后来消失。心树的刻面留在原地，寒狼及少数经通婚、收养或早期海盟入教的家系继续在树前起誓。</p></article>
+        <article><h3>焰冠的至高之龙与七神</h3><p>焰冠家最早建立七神信仰，至高之龙居于七神之上，统领其祭典。龙家内斗削弱了供奉至高之龙的共祭。各族沿港口、工坊与婚路传唱七神的七个面相，至高之龙逐渐淡出通行礼仪。</p></article>
+      </div>
+      <figure class="story-art"><a href="assets/atlas/high-dragon.jpg"><img src="assets/atlas/high-dragon.jpg" width="1536" height="1024" loading="lazy" alt="焰脊海崖的废弃圣堂门楣上，留有单独一尊至高之龙巨幅浮雕"></a><figcaption><strong>焰冠旧圣堂 · 至高之龙</strong> 旧庙门楣仍有龙形统帅的刻像，传往海外的通行祷词后来只留下七神诸相。</figcaption></figure>
+      <div class="faith-plates">
+        <figure><a href="assets/beasts-lore/old-gods.jpg"><img src="assets/beasts-lore/old-gods.jpg" width="1536" height="1024" loading="lazy" alt="雪地中的狼与狐在白干红叶的心树前默立"></a><figcaption><strong>旧神 · 心树之前</strong> 北境在神木林的刻面前立下静默誓言。</figcaption></figure>
+        <figure><a href="assets/beasts-lore/seven.jpg"><img src="assets/beasts-lore/seven.jpg" width="1536" height="1024" loading="lazy" alt="七座龛位陈列七神的兽形面相，水晶将光投向跪拜的狮族"></a><figcaption><strong>七神 · 流传后的七龛</strong> 从父亲的天平到陌客的兜帽，七相已经按金狮圣堂样式塑成。</figcaption></figure>
+        <figure><a href="assets/beasts-lore/lord-of-light.jpg"><img src="assets/beasts-lore/lord-of-light.jpg" width="1536" height="1024" loading="lazy" alt="红袍狐狸祭司面向火盆，石门之外是长夜"></a><figcaption><strong>光之王 · 长夜中的祭火</strong> 信徒借火光讲述生命与长夜之争。</figcaption></figure>
+        <figure><a href="assets/beasts-lore/drowned-god.jpg"><img src="assets/beasts-lore/drowned-god.jpg" width="1536" height="1024" loading="lazy" alt="海豹祭司在铁岛黑礁举起石碗，周围是盐水、浮木和铁民"></a><figcaption><strong>淹神 · 铁岛的盐水祝福</strong> 铁民在盐水旁记取死亡与重生。</figcaption></figure>
+      </div>
+      <figure class="story-art"><a href="assets/beasts-lore/bear-alliance.jpg"><img src="assets/beasts-lore/bear-alliance.jpg" width="1536" height="1024" loading="lazy" alt="硝烟中的棕熊家主将断冠放在石桌上，与鹿、野猪、獾和水獭代表共议"></a><figcaption><strong>熊堡的余烬 · 城下之盟</strong> 熊堡陷落后，棕熊家主折断祖冠，各国带着自己的印来到石桌前。</figcaption></figure>
     </section>
     <section id="cards" class="wrap reading-section" aria-labelledby="cards-heading">
       <div class="section-line"><div><span class="eyebrow">由牌入史</span><h2 id="cards-heading">52 张牌的地图索引</h2></div><a href="cards.html">打开原牌图集</a></div>
