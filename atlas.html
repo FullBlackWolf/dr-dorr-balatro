@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#231912">
+  <title>冰与火之兽 · 四冠诸国地图</title>
+  <meta name="description" content="四冠五十三年诸国地图。查阅各国地理、港口、服饰、语言与信仰，沿八段战事和故事追溯冰与火之兽的全部 52 张牌。">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="assets/atlas/atlas.css?v=1">
+  <script type="module" src="assets/atlas/atlas.mjs?v=1"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="site-title" href="index.html">冰与火之兽</a>
+      <nav aria-label="图志目录">
+        <a href="#map">诸国地图</a><a href="#countries">王国档案</a><a href="#campaigns">战事与故事</a><a href="#cards">52 张牌</a><a href="cards.html#world-record">编年史</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="masthead wrap">
+      <p class="eyebrow">四冠五十三年 · 四境与外海</p>
+      <h1>四冠诸国地图</h1>
+      <p class="lead">从北境霜河关到焰脊海峡，从金狮的铸炉到白鸽海岬。沿粮道、海路和边界，追溯每一张牌在四冠编年中的来处。</p>
+    </div>
+    <section id="map" class="map-section wrap" aria-labelledby="map-heading">
+      <div class="section-line map-title"><h2 id="map-heading">诸国与要道</h2><a id="download-map" class="btn" href="assets/atlas/four-crowns-map.png" download>下载全图 PNG</a></div>
+      <div class="map-shell">
+        <div class="map-bar">
+          <label for="campaign-layer">地图图层</label>
+          <select id="campaign-layer"><option value="">国界与地理</option></select>
+          <label class="check"><input id="show-sites" type="checkbox" checked> 显示港口与关卡</label>
+          <div class="zoom" aria-label="地图缩放"><button type="button" id="zoom-out" aria-label="缩小地图">−</button><button type="button" id="zoom-home" aria-label="查看地图全图">全图</button><button type="button" id="zoom-in" aria-label="放大地图">＋</button></div>
+        </div>
+        <div class="map-scroll" id="map-scroll" tabindex="0" aria-label="可滚动地图，亦可在下方王国档案按名称选择">
+          <canvas id="atlas-map" width="1450" height="900" role="img" aria-label="四冠五十三年诸国地图，含海岸、河流、山地、国界、要港和关隘。点击地块可打开王国档案。"></canvas>
+        </div>
+        <div class="map-key" id="map-key" aria-label="地图图例"></div>
+      </div>
+      <article id="map-preview" class="map-preview" aria-live="polite">
+        <p>点击地图上的国名或领土，查看该国的首府、资源、港口和历史。</p>
+      </article>
+    </section>
+    <section id="countries" class="wrap reading-section" aria-labelledby="countries-heading">
+      <div class="section-line"><div><span class="eyebrow">疆界、风俗与港埠</span><h2 id="countries-heading">王国档案</h2></div><span class="count" id="country-count"></span></div>
+      <p class="section-copy">以物种家园为地图单位。王庭效忠可跨越国界，灰狼和黑狼同属寒狼国。未确认祖籍的角色以任职、驻使或联络点入图。旧神仍主要留在寒狼国，其他信众多来自早期海盟、通婚或收养。</p>
+      <div class="filter-row"><label for="country-search">查国名、物种、资源或信仰</label><input id="country-search" type="search" placeholder="例如：七神、海港、赤狐" autocomplete="off"><label for="country-region" class="sr-only">按地区筛选</label><select id="country-region"><option value="">所有地区</option></select></div>
+      <div id="country-list" class="country-list"></div>
+      <p id="no-countries" hidden>没有找到符合条件的王国。</p>
+      <figure class="story-art" id="costume-plate"></figure>
+    </section>
+    <section id="campaigns" class="wrap reading-section" aria-labelledby="campaigns-heading">
+      <div class="section-line"><div><span class="eyebrow">关隘、仓钥与航线</span><h2 id="campaigns-heading">战事与故事</h2></div></div>
+      <nav id="campaign-nav" class="jump-links" aria-label="战事章节"></nav>
+      <p class="section-copy campaign-note">各场旧战的路线统一绘在四冠五十三年的国界底图上。</p>
+      <div id="campaign-list" class="campaign-list"></div>
+    </section>
+    <section id="portraits" class="wrap reading-section" aria-labelledby="portraits-heading">
+      <div class="section-line"><h2 id="portraits-heading">三位关键人物</h2></div>
+      <div id="portrait-list" class="portrait-list"></div>
+    </section>
+    <section id="cards" class="wrap reading-section" aria-labelledby="cards-heading">
+      <div class="section-line"><div><span class="eyebrow">由牌入史</span><h2 id="cards-heading">52 张牌的地图索引</h2></div><a href="cards.html">打开原牌图集</a></div>
+      <div class="filter-row"><label for="suit-filter">花色</label><select id="suit-filter"><option value="">全部花色</option><option value="diamonds">方块 · 金狮</option><option value="spades">黑桃 · 寒狼</option><option value="clubs">梅花 · 焰冠</option><option value="hearts">红桃 · 熊与联盟</option></select><label for="card-search" class="sr-only">查找牌位、物种或事件</label><input id="card-search" type="search" placeholder="例如：梅花 Q、凤凰、霜河" autocomplete="off"></div>
+      <div id="card-list" class="card-list"></div>
+      <p id="no-cards" hidden>没有找到符合条件的卡牌。</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="cards.html#world-record">《断冠之约》全文</a> · <a href="cards.html">原牌图集</a> · <a href="#map">回到地图</a></footer>
+  <noscript><p class="wrap">地图交互需要 JavaScript。<a href="assets/atlas/four-crowns-map.png">查看地图全图</a>，或<a href="cards.html#world-record">阅读完整编年史</a>。</p></noscript>
+</body>
+</html>
