@@ -7,8 +7,8 @@
   <title>冰与火之兽 · 四冠诸国地图</title>
   <meta name="description" content="四冠五十三年诸国地图。查阅各国地理、港口、服饰、语言与信仰，沿八段战事和故事追溯冰与火之兽的全部 52 张牌。">
   <link rel="icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="assets/atlas/atlas.css?v=4">
-  <script type="module" src="assets/atlas/atlas.mjs?v=4"></script>
+  <link rel="stylesheet" href="assets/atlas/atlas.css?v=5">
+  <script type="module" src="assets/atlas/atlas.mjs?v=5"></script>
   <link rel="stylesheet" href="atlas-theme.css?v=1">
 <link rel="stylesheet" href="responsive-layout.css?v=1"></head>
 <body class="beasts-atlas">
@@ -32,13 +32,14 @@
         <div class="map-bar">
           <label for="map-era">年代</label><select id="map-era"></select>
           <label for="campaign-layer">地图图层</label>
-          <select id="campaign-layer"><option value="">国界与地理</option></select>
+          <select id="campaign-layer"><option value="">国界与地理</option><option value="relief">山川地形</option></select>
           <label class="check"><input id="show-sites" type="checkbox" checked> 显示港口与关卡</label>
           <label class="check"><input id="show-peoples" type="checkbox" checked> 显示种族立绘</label>
+          <label class="check"><input id="show-routes" type="checkbox" checked> 显示商道与航线</label>
           <div class="zoom" aria-label="地图缩放"><button type="button" id="zoom-out" aria-label="缩小地图">−</button><button type="button" id="zoom-home" aria-label="查看地图全图">全图</button><button type="button" id="zoom-in" aria-label="放大地图">＋</button></div>
         </div>
         <div class="map-scroll" id="map-scroll" tabindex="0" aria-label="可滚动地图，亦可在下方王国档案按名称选择">
-          <canvas id="atlas-map" width="1450" height="900" role="img" aria-label="四冠五十三年诸国地图，含海岸、河流、山地、国界、要港和关隘。点击地块可打开王国档案。"></canvas>
+          <canvas id="atlas-map" width="2900" height="1800" role="img" aria-label="四冠诸国羊皮卷地图，含山脉、林地、河谷、航线、国界与各地立绘。点击地块可打开王国档案。"></canvas>
         </div>
         <div class="map-key" id="map-key" aria-label="地图图例"></div>
       </div>

@@ -2,7 +2,7 @@ import {countries,regions,countryById} from './kingdoms.mjs';
 import {campaigns,campaignById,illustrations,portraits,costumePlate,routeStyles} from './campaigns.mjs';
 import {cards} from './cards-data.mjs';
 import {cardNarratives} from './card-narratives.mjs';
-import {findCountry,renderAtlas,renderStrategy,mapWidth,mapHeight,countriesOffLand,modernPalette,loadCourtMiniatures} from './cartography.mjs';
+import {findCountry,renderAtlas,renderStrategy,mapWidth,mapHeight,countriesOffLand,modernPalette,loadAtlasMiniatures,renderSpeciesDetail} from './cartography.mjs?v=5';
 import {cities,urbanSources} from './cities.mjs';
 import {eras,eraById,eraForCampaign,groupFor} from './eras.mjs';
 import {courtProfiles} from './court-portraits.mjs';
@@ -12,9 +12,10 @@ const embedded = Boolean(byId('kingdom-atlas'));
 const campaignHeading = embedded ? 'h4' : 'h3';
 const escape = value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const cardById = new Map(cards.map(card=>[card.id,card]));
-const selected = {country:null,campaign:null,era:eras.at(-1),sites:true,peoples:true,zoom:1};
+const selected = {country:null,campaign:null,era:eras.at(-1),sites:true,peoples:true,routes:true,physical:false,zoom:1};
 const map=byId('atlas-map'), scrollBox=byId('map-scroll'), preview=byId('map-preview');
 const layer=byId('campaign-layer'), sitesBox=byId('show-sites'), key=byId('map-key');
+const routesBox=byId('show-routes');
 const eraControl=byId('map-era'), peopleControl=byId('show-peoples'), eraSummary=byId('era-summary');
 const countryEntries=byId('country-list'), region=byId('country-region'), countrySearch=byId('country-search');
 const cardEntries=byId('card-list'), suit=byId('suit-filter'), cardSearch=byId('card-search');
@@ -30,16 +31,18 @@ const lineTag=([,type])=>{
  return `<span class="line-swatch" aria-hidden="true" style="color:${style.color};border-top-style:${style.dash.length?'dashed':'solid'}"></span>`;
 };
 function mapOptions() {
- return {selected:selected.country?.id,campaign:selected.campaign,era:selected.era,sitesVisible:selected.sites,portraitsVisible:selected.peoples};
+ return {selected:selected.country?.id,campaign:selected.campaign,era:selected.era,sitesVisible:selected.sites,portraitsVisible:selected.peoples,routesVisible:selected.routes,physical:selected.physical};
 }
 function redraw() {
  renderAtlas(map,mapOptions());
- const colors=selected.era.groups.length
+ const colors=selected.physical ? [['山脊与高原','#9f8a6b'],['林地与湿地','#7f965f'],['河道与浅海','#739b99']] : selected.era.groups.length
   ? [...selected.era.groups.map(([,name,color])=>[name,color]),['其余诸国沿用区域底色','#c2b295']]
   : Object.entries(regions).map(([id,{name}])=>[name,modernPalette[id]]);
  const colorKey=colors.map(([name,color])=>`<span><i aria-hidden="true" class="swatch" style="background:${color}"></i>${escape(name)}</span>`).join('');
- const routeKey=selected.campaign?[...new Set(selected.campaign.routes.map(([,type])=>type))].map(type=>`<span>${lineTag(['',type])}${routeStyles[type].label}</span>`).join(''):'<span>蓝点 港埠　方点 关卡　红点 圣所</span>';
- key.innerHTML=colorKey+routeKey+(selected.era.occupied?'<span>斜线 霜河暂时控制区</span>':'')+(selected.peoples&&selected.era.id==='modern'?'<a href="#identity-clues" class="identity-link">圆形肖像 王庭人物</a>':'');
+ const routeKey=selected.campaign?[...new Set(selected.campaign.routes.map(([,type])=>type))].map(type=>`<span>${lineTag(['',type])}${routeStyles[type].label}</span>`).join(''):'<span>城旗 国都　蓝锚 港埠　方塔 关卡　赤纹 圣所</span>';
+ const routeNote=selected.routes?'<span>棕色虚线 商道　蓝灰虚线 航路</span>':'';
+ const occupiedNote=selected.era.occupied&&!selected.physical?'<span>斜线 霜河暂时控制区</span>':'';
+ key.innerHTML=colorKey+routeKey+routeNote+occupiedNote+(selected.peoples&&selected.era.id==='modern'?'<a href="#identity-clues" class="identity-link">圆形肖像 王庭人物</a>':'');
  eraSummary.innerHTML=`<h4>${escape(selected.era.title)}</h4><p>${escape(selected.era.description)}</p><ul>${selected.era.changes.map(change=>`<li>${escape(change)}</li>`).join('')}</ul>`;
 }
 function focusMap(x,mapY) {
@@ -50,22 +53,26 @@ function chooseCountry(country,fromList=false){
  selected.country=country;
  redraw();
  const historic=groupFor(selected.era,country);
- preview.innerHTML=`<p><strong>${escape(country.name)}</strong>${escape(country.species)} · ${escape(regions[country.region].name)}</p>
+ preview.innerHTML=`<div class="map-species"><canvas width="144" height="168" role="img" aria-label="${escape(country.species+'立绘')}"></canvas><div><p><strong>${escape(country.name)}</strong>${escape(country.species)} · ${escape(regions[country.region].name)}</p>
    <p>首府 ${escape(country.seat)} · 港埠与关隘 ${escape(country.port)}</p>
    ${historic?`<p>本年代归属 ${escape(historic.label)}</p>`:''}
-   <p class="preview-links"><a href="#${countryAnchor(country)}">读该国完整档案</a><a href="#${cityAnchor(country)}">查看首府与城市配图</a></p>`;
+   <p class="preview-links"><a href="#${countryAnchor(country)}">读该国完整档案</a><a href="#${cityAnchor(country)}">查看首府与城市配图</a></p></div></div>`;
+ renderSpeciesDetail(preview.querySelector('canvas'),country.id);
  if(fromList){
   if(scrollBox.clientWidth<620&&selected.zoom<2.25)zoomTo(2.25);
   focusMap(country.x,country.y);
  }
 }
 function chooseCampaign(id,scroll=false){
+ selected.physical=id==='relief';
  selected.campaign=campaignById.get(id)??null;
- layer.value=selected.campaign?.id??'';
+ layer.value=selected.physical?'relief':selected.campaign?.id??'';
  if(selected.campaign&&scroll){
   selected.era=eraForCampaign(selected.campaign.id);
   eraControl.value=selected.era.id;
  }
+ selected.routes=selected.era.id==='modern'&&!selected.campaign;
+ routesBox.checked=selected.routes;
  redraw();
  if(selected.campaign){
   const campaign=selected.campaign;
@@ -222,10 +229,13 @@ map.addEventListener('click',event=>{
 layer.addEventListener('change',()=>chooseCampaign(layer.value,true));
 eraControl.addEventListener('change',()=>{
  selected.era=eraById.get(eraControl.value);
+ selected.routes=selected.era.id==='modern'&&!selected.campaign;
+ routesBox.checked=selected.routes;
  if(selected.country)chooseCountry(selected.country);
  else redraw();
 });
 sitesBox.addEventListener('change',()=>{selected.sites=sitesBox.checked;redraw();});
+routesBox.addEventListener('change',()=>{selected.routes=routesBox.checked;redraw();});
 peopleControl.addEventListener('change',()=>{selected.peoples=peopleControl.checked;redraw();});
 byId('download-map').addEventListener('click',event=>{
  event.preventDefault();
@@ -260,7 +270,7 @@ document.addEventListener('click',event=>{
  byId('map').scrollIntoView({block:'start'});
 });
 window.addEventListener('hashchange',openHash);
-await loadCourtMiniatures();
+document.documentElement.dataset.atlasFigureCount=String(await loadAtlasMiniatures());
 redraw();
 drawCountries();
 drawCards();

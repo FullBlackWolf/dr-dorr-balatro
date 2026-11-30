@@ -48,6 +48,8 @@
 .beasts-atlas .map-preview {margin-top:14px;padding:13px 16px;border:1px solid var(--line);background:#f7ecd1}
 .beasts-atlas .map-preview strong {font-size:1.1rem;margin-right:8px}
 .beasts-atlas .map-preview .preview-links {margin-top:5px;display:flex;gap:10px 15px;flex-wrap:wrap}
+.beasts-atlas .map-species {display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:center}
+.beasts-atlas .map-species canvas {display:block;width:70px;height:auto;border-right:1px solid #b2966a7a}
 .beasts-atlas .reading-section {margin-top:clamp(48px,8vw,110px);padding-top:22px;border-top:1px solid var(--line)}
 .beasts-atlas .count, .beasts-atlas .section-copy, .beasts-atlas .card-meta, .beasts-atlas .campaign-date {color:var(--muted)}
 .beasts-atlas .filter-row {margin:15px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
