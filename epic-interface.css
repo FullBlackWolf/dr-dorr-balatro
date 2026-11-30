@@ -1,0 +1,56 @@
+/* New showcase; all rules are confined to this section and its download link. */
+.epic-table {
+  color: var(--light-ink);
+  background: radial-gradient(ellipse at 10% 0, #79452c44, transparent 62%),
+    repeating-linear-gradient(93deg, #f0c28103 0 1px, transparent 1px 5px), #291d19;
+  border-block: 1px solid var(--dark-line);
+  box-shadow: inset 0 7px 0 #160f0d, inset 0 -7px 0 #160f0d;
+  scroll-margin-top: 6rem;
+}
+#game-ui .section { padding-block: clamp(3rem, 5vw, 5.5rem); }
+#game-ui .epic-table-heading { align-items: end; gap: 2rem; margin-bottom: 2.25rem; }
+#game-ui .epic-table-heading h2 { color: var(--light-ink); font-size: clamp(2rem, 3.7vw, 3.5rem); line-height: 1.45; }
+#game-ui .eyebrow { color: var(--gold); font-size: .875rem; letter-spacing: .08em; }
+#game-ui .epic-table-heading > p { color: var(--light-muted); font-size: 1rem; line-height: 1.9; }
+#game-ui .epic-table-shot {
+  padding: .6rem .6rem 0;
+  border: 4px double #b68e55;
+  border-radius: 2px;
+  background: linear-gradient(120deg, #543326, #2a1c17 70%);
+  box-shadow: 0 8px 22px #10090666, inset 0 0 0 1px #170e09;
+}
+#game-ui .image-open { background: #21130d; border: 1px solid #b58a50; }
+#game-ui .image-open img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+#game-ui .image-zoom { color: #fff1d4; background: #2a1b14dd; border: 1px solid #c6a268; font-size: .875rem; }
+#game-ui .epic-table-shot figcaption { padding: 1rem .6rem 1.1rem; font-size: 1rem; color: var(--light-muted); line-height: 1.8; }
+#game-ui .epic-table-shot figcaption strong { color: var(--gold); font-family: var(--serif); font-size: 1.25rem; margin-bottom: .2rem; }
+#game-ui .epic-table-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+#game-ui .epic-table-score { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 5rem); padding-block: 2.75rem 1.75rem; margin-top: 2.75rem; border-block: 1px solid #9f7950; }
+#game-ui .epic-table-listening h3 { font-family: var(--serif); font-size: clamp(1.75rem, 2.7vw, 2.5rem); line-height: 1.45; color: var(--light-ink); margin-bottom: 1rem; }
+#game-ui .epic-table-listening > p:not(.eyebrow) { color: var(--light-muted); font-size: 1rem; line-height: 1.9; }
+#game-ui .epic-table-listening label { display: block; color: var(--gold); font-size: .875rem; line-height: 1.8; margin-block: 1.5rem .75rem; }
+#game-ui audio { display: block; width: 100%; max-width: 31rem; height: 3.375rem; color-scheme: dark; accent-color: #d6b16d; }
+#game-ui .epic-table-listening .epic-table-audio-note { font-size: .875rem; margin-top: .75rem; }
+#game-ui .epic-table-tracklist { margin: 0; min-width: 0; }
+#game-ui .epic-table-tracklist > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 1rem 0; border-top: 1px solid #98734c66; }
+#game-ui .epic-table-tracklist > div:first-child { border-top: 0; padding-top: 0; }
+#game-ui .epic-table-tracklist dt { font-family: var(--serif); font-size: 1.125rem; color: var(--light-ink); line-height: 1.6; }
+#game-ui .epic-table-tracklist dt span { display: block; font-family: Georgia, serif; font-size: .875rem; color: #cbb08b; }
+#game-ui .epic-table-tracklist dd { margin: 0; color: var(--light-muted); font-size: .875rem; text-align: right; line-height: 1.7; }
+#game-ui .epic-table-foot { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding-top: 1.75rem; }
+#game-ui .epic-table-foot p { color: var(--light-muted); font-size: 1rem; line-height: 1.9; max-width: 47rem; }
+#game-ui .epic-table-foot .button { flex-shrink: 0; font-size: 1rem; font-family: var(--serif); color: #352519; background: linear-gradient(110deg, #c19a5e, #eed29b, #c9a66c); border: 1px solid #d1b17e; border-radius: 2px; box-shadow: inset 0 0 0 2px #7c542b33; }
+#game-ui :focus-visible { outline: 3px solid #edcf94; outline-offset: 4px; }
+#download .epic-ui-jump { display: inline-block; margin-top: 1rem; font-size: 1rem; line-height: 1.7; }
+@media (max-width: 800px) {
+  #game-ui .epic-table-pair, #game-ui .epic-table-score { grid-template-columns: 1fr; }
+  #game-ui .epic-table-score { gap: 2rem; margin-top: 2rem; padding-top: 2rem; }
+  #game-ui .epic-table-heading > p { margin-top: 1rem; }
+  #game-ui .epic-table-foot { flex-direction: column; align-items: start; gap: 1.25rem; }
+}
+@media (max-width: 450px) {
+  #game-ui .epic-table-shot { padding: .3rem .3rem 0; }
+  #game-ui .epic-table-shot figcaption { padding: .8rem .5rem; }
+  #game-ui .epic-table-tracklist > div { grid-template-columns: 1fr; gap: .35rem; }
+  #game-ui .epic-table-tracklist dd { text-align: left; }
+}
