@@ -1,0 +1,28 @@
+body.book-reader-on{background:radial-gradient(ellipse at 46% 16%,#c7934526,transparent 64%),radial-gradient(ellipse at 50% 50%,transparent 35%,#130c0877 100%),url('assets/desk-wood.svg'),#3a291e}
+.reader-shell{--desk-book-width:min(1760px,calc(100vw - clamp(28px,18vw,400px)));position:relative;isolation:isolate;padding:clamp(12px,1.8vh,24px) 14px;gap:12px}
+.reader-shell:before{content:"";position:absolute;z-index:-1;inset:5vh 5vw;border:1px solid #94704766;border-radius:16px;background:radial-gradient(ellipse at 50% 40%,#b8883d0c,transparent),url('assets/book-leather.svg'),#40271b;box-shadow:0 8px 22px #11090677,inset 0 0 0 5px #b9914810;transform:rotate(-.25deg);pointer-events:none}
+.reader-shell .reader-book{width:var(--desk-book-width);max-width:100%;max-height:none;height:100%;z-index:2}
+.reader-shell>.reader-toolbar,.reader-shell>.reader-status{position:relative;z-index:3;width:var(--desk-book-width);max-width:100%}
+.reader-shell .reader-brand{font-size:clamp(16px,1.25vw,22px)}
+.reader-shell .reader-page{padding:clamp(23px,2.7vw,52px)}
+.reader-shell .reader-page h1{font-size:clamp(28px,2.6vw,46px)}
+.reader-shell .reader-entry-title{font-size:clamp(20px,1.6vw,29px)}
+.reader-shell .reader-flow{font-size:clamp(15px,1.08vw,18px);line-height:1.9}
+.reader-shell .reader-toc button{font-size:clamp(14px,1vw,17px);line-height:1.7;padding:9px 3px}
+.reader-shell .reader-toc-group h2{font-size:clamp(13px,.9vw,16px)}
+.reader-shell .reader-toc-intro{font-size:clamp(12px,.85vw,15px)}
+.reader-shell .reader-controls button{font-size:clamp(13px,.9vw,16px);padding:7px 14px}
+.reader-shell .reader-folio{font-size:clamp(12px,.85vw,15px)}
+.reader-shell .reader-card figcaption{font-size:clamp(12px,.85vw,15px);line-height:1.7}
+.reader-shell .reader-card figcaption strong{font-size:clamp(13px,.9vw,16px)}
+.reader-desk-scene{position:fixed;z-index:0;inset:0;overflow:hidden;pointer-events:none;user-select:none}
+.reader-desk-scene img{position:absolute;top:3vh;height:94vh;width:clamp(140px,14vw,360px);object-fit:contain;filter:drop-shadow(7px 12px 6px #10080588);pointer-events:none}
+.reader-desk-left{left:clamp(-15px,.5vw,18px);transform:rotate(-2deg)}
+.reader-desk-right{right:clamp(-15px,.5vw,18px);transform:rotate(2deg)}
+.reader-toc-pagination{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;margin-top:10px;border-top:1px solid #b08d5666;color:#906c42;font-size:12px}
+.reader-toc-pagination button{border:1px solid #b39761;background:#dec99b4d;color:#7c5935;padding:5px 10px;font:12px/1.6 var(--serif,serif);cursor:pointer}
+.reader-toc-pagination button:disabled{opacity:.35;cursor:default}
+.reader-toc-pagination output{font:11px Georgia,"Songti SC",serif;white-space:nowrap}
+@media(max-width:1100px){.reader-shell{--desk-book-width:min(100%,1050px)}.reader-desk-scene{display:none}.reader-shell:before{inset:20px}.reader-shell .reader-page{padding:clamp(20px,3vw,32px)}.reader-shell .reader-page h1{font-size:32px}.reader-shell .reader-entry-title{font-size:22px}.reader-shell .reader-toc button{font-size:15px}.reader-shell .reader-flow{font-size:16px}}
+@media(max-width:760px){.reader-shell{padding:10px;gap:9px;--desk-book-width:min(100%,680px)}.reader-shell .reader-page{padding:22px}.reader-shell .reader-page h1{font-size:28px}.reader-shell .reader-entry-title{font-size:20px}.reader-shell .reader-toc button{font-size:14px;padding-block:8px}.reader-shell .reader-flow{font-size:15px}.reader-shell .reader-controls button{font-size:13px;padding:6px 11px}.reader-shell .reader-card figcaption{font-size:12px}.reader-shell .reader-card figcaption strong{font-size:13px}.reader-shell .reader-brand{font-size:15px}.reader-shell .reader-toc-intro{font-size:12px}}
+@media(max-height:620px){.reader-shell .reader-page{padding:17px}.reader-shell .reader-page h1{font-size:26px}.reader-shell .reader-entry-title{font-size:18px}.reader-shell .reader-toc button{font-size:13px;padding-block:5px}.reader-shell .reader-flow{font-size:14px}.reader-toc-pagination{padding-top:6px;margin-top:6px}.reader-toc-pagination button{padding:3px 7px}}

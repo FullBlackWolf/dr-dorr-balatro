@@ -1,3 +1,4 @@
+import {createAtlasPagination} from './pagination.mjs?v=1';
 import {countries,regions,countryById} from './kingdoms.mjs';
 import {campaigns,campaignById,illustrations,portraits,costumePlate,routeStyles} from './campaigns.mjs';
 import {cards} from './cards-data.mjs';
@@ -8,6 +9,17 @@ import {eras,eraById,eraForCampaign,groupFor} from './eras.mjs';
 import {courtProfiles} from './court-portraits.mjs';
 
 const byId = id=>document.getElementById(id);
+const bookMode=new URLSearchParams(location.search).get('from')==='book';
+let bookSection=sectionForHash(location.hash.slice(1));
+const sectionTitles={map:'诸国地图与要道',countries:'王国档案与物产',cities:'都城与城史',campaigns:'战事与盟约记录',portraits:'王庭人物肖像',cards:'五十二张牌的族史与人物传记'};
+function sectionForHash(hash){if(hash.startsWith('country-')||hash==='costume-plate')return 'countries';if(hash.startsWith('city-'))return 'cities';if(hash.startsWith('atlas-card-'))return 'cards';if(hash.startsWith('event-'))return 'campaigns';if(hash.startsWith('court-'))return 'portraits';return ['map','countries','cities','campaigns','portraits','cards'].includes(hash)?hash:'map';}
+function sendBookPage(info){if(bookMode&&window.parent!==window)window.parent.postMessage({type:'atlas:page',...info},location.origin);}
+const pagination=createAtlasPagination({bookMode,onChange:info=>{if(bookMode&&info.section===bookSection)sendBookPage(info);}});
+function activeList(name,container){if(!bookMode||bookSection===name)return true;pagination.clear(name,container);return false;}
+let miniatureLoad;
+function ensureMiniatures(){return miniatureLoad??=loadAtlasMiniatures();}
+function showBookSection(){if(!bookMode)return;document.body.classList.add('atlas-book-frame');for(const node of document.querySelector('body>main').children)node.hidden=node.id!==bookSection;const identity=byId('identity-list');if(bookSection==='map'){if(!identity.children.length)identity.innerHTML=courtProfiles.map(courtMarkup).join('');}else identity.replaceChildren();}
+
 const embedded = Boolean(byId('kingdom-atlas'));
 const campaignHeading = embedded ? 'h4' : 'h3';
 const escape = value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -34,6 +46,7 @@ function mapOptions() {
  return {selected:selected.country?.id,campaign:selected.campaign,era:selected.era,sitesVisible:selected.sites,portraitsVisible:selected.peoples,routesVisible:selected.routes,physical:selected.physical};
 }
 function redraw() {
+ if(bookMode&&bookSection!=='map')return;
  renderAtlas(map,mapOptions());
  const colors=selected.physical ? [['山脊与高原','#9f8a6b'],['林地与湿地','#7f965f'],['河道与浅海','#739b99']] : selected.era.groups.length
   ? [...selected.era.groups.map(([,name,color])=>[name,color]),['其余诸国沿用区域底色','#c2b295']]
@@ -94,44 +107,38 @@ function zoomTo(factor) {
  focusMap(oldCenterX*mapWidth,oldCenterY*mapHeight);
 }
 function drawCountries(){
+ if(!activeList('countries',countryEntries))return;
  const q=countrySearch.value.trim().toLowerCase();
- let visible=0;
- for(const country of countries){
-   const matches=(!region.value || country.region===region.value) && (!q || Object.values(country).join(' ').toLowerCase().includes(q));
-   byId(countryAnchor(country)).hidden=!matches;
-   if(matches)visible++;
- }
- byId('country-count').textContent=visible+' 国'+(visible!==countries.length?'／共 '+countries.length+' 国':'');
- byId('no-countries').hidden=visible>0;
+ const items=countries.filter(country=>(!region.value||country.region===region.value)&&(!q||Object.values(country).join(' ').toLowerCase().includes(q)));
+ pagination.show('countries',items,{container:countryEntries,size:bookMode?1:8,render:countryMarkup,label:sectionTitles.countries});
+ byId('country-count').textContent=items.length+' 国'+(items.length!==countries.length?'／共 '+countries.length+' 国':'');byId('no-countries').hidden=items.length>0;
 }
 function drawCards(){
+ if(!activeList('cards',cardEntries))return;
  const q=cardSearch.value.trim().toLowerCase().replace(/\s+/g,'');
- let visible=0;
- for(const card of cards){
-  const campaign=campaignById.get(card.campaign);
-  const narrative=cardNarratives.get(card.id);
-  const words=[card.label,card.symbol,card.tarot,card.species,card.caption,narrative.title,...narrative.paragraphs,campaign.title,...card.places.map(id=>countryById.get(id).name)];
-  const matches=(!suit.value || suit.value===card.suit) && (!storyKind.value || storyKind.value===narrative.kind) && (!q || words.join(' ').toLowerCase().replace(/\s+/g,'').includes(q));
-  byId(cardAnchor(card)).hidden=!matches;
-  if(matches)visible++;
- }
- byId('no-cards').hidden=visible>0;
+ const items=cards.filter(card=>{const campaign=campaignById.get(card.campaign),narrative=cardNarratives.get(card.id);const words=[card.label,card.symbol,card.tarot,card.species,card.caption,narrative.title,...narrative.paragraphs,campaign.title,...card.places.map(id=>countryById.get(id).name)];return (!suit.value||suit.value===card.suit)&&(!storyKind.value||storyKind.value===narrative.kind)&&(!q||words.join(' ').toLowerCase().replace(/\s+/g,'').includes(q));});
+ pagination.show('cards',items,{container:cardEntries,size:bookMode?1:4,render:cardMarkup,label:sectionTitles.cards});byId('no-cards').hidden=items.length>0;
 }
 function drawCities(){
- const q=citySearch.value.trim().toLowerCase();
- let visible=0;
- for(const country of countries) {
-  const city=cities.get(country.id);
-  const words=[country.name,country.species,country.seat,country.port,...Object.values(city)];
-  const matches=!q||words.join(' ').toLowerCase().includes(q);
-  byId(cityAnchor(country)).hidden=!matches;
-  if(matches)visible++;
- }
- byId('no-cities').hidden=visible>0;
- byId('city-count').textContent=visible+' 座'+(visible!==cities.size?'／共 '+cities.size+' 座':'');
+ if(!activeList('cities',cityEntries))return;
+ const q=citySearch.value.trim().toLowerCase();const items=countries.filter(country=>{const city=cities.get(country.id);return !q||[country.name,country.species,country.seat,country.port,...Object.values(city)].join(' ').toLowerCase().includes(q);});
+ pagination.show('cities',items,{container:cityEntries,size:bookMode?1:4,render:cityMarkup,label:sectionTitles.cities});byId('no-cities').hidden=items.length>0;byId('city-count').textContent=items.length+' 座'+(items.length!==cities.size?'／共 '+cities.size+' 座':'');
+}
+function drawCampaignCanvases(){for(const canvas of byId('campaign-list').querySelectorAll('canvas[id^="strategy-"]')){const id=canvas.id.slice(9),campaign=campaignById.get(id);renderStrategy(canvas,campaign);document.querySelector('[data-strategy-download="'+id+'"]').href=canvas.toDataURL('image/png');}}
+function drawCampaigns(){const container=byId('campaign-list');if(!activeList('campaigns',container))return;pagination.show('campaigns',campaigns,{container,size:bookMode?1:2,render:campaignMarkup,label:sectionTitles.campaigns,afterRender:()=>{ensureMiniatures().then(drawCampaignCanvases);}});}
+function drawPortraits(){const container=byId('portrait-list');if(!activeList('portraits',container))return;const items=[...(bookMode?courtProfiles.map(value=>({id:'court-'+value.id,type:'court',value})):[]),...portraits.map(value=>({id:value.id,type:'legacy',value}))];pagination.show('portraits',items,{container,size:bookMode?1:3,render:item=>item.type==='court'?courtMarkup(item.value):portraitMarkup(item.value),label:sectionTitles.portraits});}
+function ensureHashPage(hash){
+ if(hash.startsWith('country-')){countrySearch.value='';region.value='';drawCountries();pagination.reveal('countries',hash.slice(8));}
+ else if(hash.startsWith('city-')){citySearch.value='';drawCities();pagination.reveal('cities',hash.slice(5));}
+ else if(hash.startsWith('atlas-card-')){cardSearch.value='';suit.value='';storyKind.value='';drawCards();pagination.reveal('cards',hash.slice(11));}
+ else if(hash.startsWith('event-')){drawCampaigns();pagination.reveal('campaigns',hash.slice(6));}
+ else if(bookMode&&hash.startsWith('court-')){drawPortraits();pagination.reveal('portraits',hash);}
 }
 function openHash(){
- const target=byId(location.hash.slice(1));
+ const hash=location.hash.slice(1);
+ if(bookMode){bookSection=sectionForHash(hash);showBookSection();drawCountries();drawCities();drawCards();drawCampaigns();drawPortraits();if(bookSection==='map'){ensureMiniatures().then(()=>{redraw();if(selected.country)chooseCountry(selected.country);});sendBookPage({section:'map',page:0,total:1,items:1,title:sectionTitles.map});}}
+ ensureHashPage(hash);
+ const target=byId(hash);
  if(target?.classList.contains('court-portrait')){
   byId('identity-clues').open=true;
   requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
@@ -147,17 +154,17 @@ function openHash(){
  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
 }
 const labels=[['首府','seat'],['港口与关隘','port'],['地形与物产','resources'],['语言','language'],['宗教渊源','faith'],['特色服饰','clothing'],['历史与利害','history']];
-countryEntries.innerHTML=countries.map(country=>{
+function countryMarkup(country){
  const references=cards.filter(card=>card.places.includes(country.id));
  const related=references.map(card=>`<a href="#${cardAnchor(card)}">${card.label}</a>`).join('');
  return `<details class="country" id="${countryAnchor(country)}" style="--region:${regions[country.region].color}"><summary><strong>${escape(country.name)}</strong><span>${escape(country.species)}</span></summary>
  <div class="country-body"><dl>${labels.map(([label,value])=>`<dt>${label}</dt><dd>${escape(country[value])}</dd>`).join('')}</dl>
  <div class="country-actions"><button type="button" class="btn" data-country-pin="${country.id}">在地图定位</button><a href="#${cityAnchor(country)}">首府与城市配图</a></div>${related?`<div class="country-card-links"><span>关联卡面</span>${related}</div>`:''}</div></details>`;
-}).join('');
+}
 region.insertAdjacentHTML('beforeend',Object.entries(regions).map(([id,{name}])=>`<option value="${id}">${escape(name)}</option>`).join(''));
 byId('costume-plate').innerHTML=`<a href="assets/atlas/${costumePlate.id}.jpg"><img src="assets/atlas/${costumePlate.id}.jpg" alt="${escape(costumePlate.alt)}" width="1536" height="1024" loading="lazy"></a><figcaption>${escape(costumePlate.caption)}</figcaption>`;
 const cityFields=[['地形与气候','climate'],['人口构成','population'],['街道与公共空间','streets'],['建筑特色','architecture'],['物产、矿产与输入','economy'],['城市历史','history']];
-cityEntries.innerHTML=countries.map(country=>{
+function cityMarkup(country){
  const city=cities.get(country.id);
  const [influence,reference]=urbanSources[city.source];
  const image=`assets/atlas/cities/${country.id}.jpg`;
@@ -169,20 +176,20 @@ cityEntries.innerHTML=countries.map(country=>{
   <p class="city-reference">建筑参考 <a href="${escape(reference)}">${escape(influence)}</a></p>
   <div class="country-actions"><a href="#${countryAnchor(country)}">返回王国档案</a><button type="button" class="btn" data-country-pin="${country.id}">在地图定位</button></div></div></div>
  </details>`;
-}).join('');
-byId('identity-list').innerHTML=courtProfiles.map(profile=>{
+}
+function courtMarkup(profile){
  const card=cardById.get(profile.card);
  const country=countryById.get(profile.origin);
  const image='assets/atlas/portraits/'+profile.id+'.jpg';
  return `<figure class="court-portrait" id="court-${profile.id}"><a href="${image}" aria-label="查看${escape(profile.name)}的完整立绘"><img src="${image}" width="1024" height="1536" loading="lazy" alt="${escape(profile.name+'，'+profile.species+'全身立绘')}"></a>
  <figcaption><strong>${escape(profile.name)}</strong><p>${escape(profile.species)} · <a href="#${cityAnchor(country)}">${escape(profile.where)}</a></p><p>${escape(profile.allegiance)}</p><p>${escape(profile.description)}</p><a href="#${cardAnchor(card)}">${escape(card.label)} · 读传记</a></figcaption></figure>`;
-}).join('');
+}
 
 for(const era of eras)eraControl.add(new Option(era.label,era.id));
 eraControl.value=selected.era.id;
 for(const campaign of campaigns)layer.add(new Option(campaign.title,campaign.id));
 byId('campaign-nav').innerHTML=campaigns.map(campaign=>`<a href="#${eventAnchor(campaign)}">${escape(campaign.title)}</a>`).join('');
-byId('campaign-list').innerHTML=campaigns.map(campaign=>{
+function campaignMarkup(campaign){
  const art=illustrations[campaign.art];
  return `<article id="${eventAnchor(campaign)}" class="campaign">
  <p class="campaign-date">${escape(campaign.date)}</p><${campaignHeading}>${escape(campaign.title)}</${campaignHeading}>
@@ -195,13 +202,13 @@ byId('campaign-list').innerHTML=campaigns.map(campaign=>{
  </figure></div>
  ${art?`<figure class="story-art"><a href="assets/atlas/${campaign.art}.jpg"><img src="assets/atlas/${campaign.art}.jpg" alt="${escape(art.alt)}" width="1536" height="1024" loading="lazy"></a><figcaption>${escape(art.caption)}</figcaption></figure>`:''}
  </article>`;
-}).join('');
-byId('portrait-list').innerHTML=portraits.map(portrait=>{
+}
+function portraitMarkup(portrait){
  const card=cardById.get(portrait.card);
  return `<figure class="portrait"><a href="assets/atlas/${portrait.id}.jpg"><img src="assets/atlas/${portrait.id}.jpg" alt="${escape(portrait.name)}" width="1024" height="1536" loading="lazy"></a>
  <figcaption><strong>${escape(portrait.name)}</strong><a href="#${cardAnchor(card)}">${card.label} · ${escape(card.tarot)}</a>。${escape(portrait.text)}</figcaption></figure>`;
-}).join('');
-cardEntries.innerHTML=cards.map(card=>{
+}
+function cardMarkup(card){
  const campaign=campaignById.get(card.campaign);
  const countriesList=card.places.map(id=>countryById.get(id));
  const narrative=cardNarratives.get(card.id);
@@ -213,7 +220,7 @@ cardEntries.innerHTML=cards.map(card=>{
  <div class="card-narrative"><${campaignHeading}>${escape(narrative.title)}</${campaignHeading}>${narrative.paragraphs.map(paragraph=>`<p class="narrative-paragraph">${escape(paragraph)}</p>`).join('')}
  <div class="narrative-links"><ul aria-label="故事中的城市">${places}</ul><p><a href="#${eventAnchor(campaign)}">${escape(campaign.title)}</a> · <a href="${cardGallery(card)}">原牌与简介</a></p></div></div>
  </div></details>`;
-}).join('');
+}
 
 map.addEventListener('click',event=>{
  const rect=map.getBoundingClientRect();
@@ -262,24 +269,19 @@ cardSearch.addEventListener('input',drawCards);
 citySearch.addEventListener('input',drawCities);
 suit.addEventListener('change',drawCards);
 storyKind.addEventListener('change',drawCards);
-document.addEventListener('click',event=>{
+document.addEventListener('click',async event=>{
  const control=event.target.closest('[data-country-pin],[data-campaign-layer]');
  if(!control)return;
+ if(bookMode){bookSection='map';showBookSection();drawCountries();drawCities();drawCards();drawCampaigns();drawPortraits();history.replaceState(null,'','#map');await ensureMiniatures();sendBookPage({section:'map',page:0,total:1,items:1,title:sectionTitles.map});}
  if(control.dataset.countryPin) chooseCountry(countryById.get(control.dataset.countryPin),true);
  else chooseCampaign(control.dataset.campaignLayer,true);
  byId('map').scrollIntoView({block:'start'});
 });
 window.addEventListener('hashchange',openHash);
-document.documentElement.dataset.atlasFigureCount=String(await loadAtlasMiniatures());
-redraw();
-drawCountries();
-drawCards();
-drawCities();
-openHash();
-for(const campaign of campaigns){
- const canvas=byId('strategy-'+campaign.id);
- renderStrategy(canvas,campaign);
- document.querySelector('[data-strategy-download="'+campaign.id+'"]').href=canvas.toDataURL('image/png');
-}
+showBookSection();
+if(!bookMode||bookSection==='map')document.documentElement.dataset.atlasFigureCount=String(await ensureMiniatures());
+if(!bookMode||bookSection==='map')byId('identity-list').innerHTML=courtProfiles.map(courtMarkup).join('');
+redraw();drawCountries();drawCards();drawCities();drawCampaigns();drawPortraits();openHash();
+window.addEventListener('message',event=>{if(!bookMode||event.source!==window.parent||event.origin!==location.origin||event.data?.type!=='book:set-page'||!Number.isInteger(event.data.page))return;pagination.setPage(bookSection,event.data.page);});
 document.documentElement.dataset.atlasReady='true';
 document.documentElement.dataset.offLand=countriesOffLand().join(',');

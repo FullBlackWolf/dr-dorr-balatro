@@ -1,0 +1,34 @@
+.beasts-atlas .atlas-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 4px;padding:12px 0;border-top:1px solid #ad8b574d;font-size:13px;color:#87613a}
+.atlas-pagination button{font:inherit;color:#68472b;padding:7px 13px;border:1px solid #b1945c;border-radius:2px;background:#e4cfa477;cursor:pointer}
+.atlas-pagination button:disabled{opacity:.35;cursor:default}
+.atlas-pagination output{font-size:12px;text-align:center}
+body.atlas-book-frame{padding:0;background:transparent;font-size:14px}
+body.atlas-book-frame>.top,body.atlas-book-frame .masthead,body.atlas-book-frame>footer{display:none}
+body.atlas-book-frame>main{width:100%;max-width:none;margin:0;padding:0;background:none;border:0;box-shadow:none}
+body.atlas-book-frame .wrap,body.atlas-book-frame .reading-section,body.atlas-book-frame .map-section{width:100%!important;max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+body.atlas-book-frame .section-line{margin:0 0 13px;padding:0 0 10px;border-bottom:1px solid #a98b5655}
+body.atlas-book-frame .section-line h2,body.atlas-book-frame .section-line h3{font-size:20px;line-height:1.6;color:#704c2e}
+body.atlas-book-frame .section-copy,body.atlas-book-frame .campaign-note{font-size:12px;line-height:1.8;margin:0 0 13px;color:#8a6946}
+body.atlas-book-frame .filter-row{gap:7px;margin:12px 0;font-size:12px}
+body.atlas-book-frame .filter-row input,body.atlas-book-frame .filter-row select{max-width:100%;padding:6px 9px;font-size:12px}
+body.atlas-book-frame .country-list,body.atlas-book-frame .city-list,body.atlas-book-frame .portrait-list,body.atlas-book-frame .campaign-list{display:block}
+body.atlas-book-frame .country,body.atlas-book-frame .city,body.atlas-book-frame .card-row{margin:0;border:1px solid #b4996755;box-shadow:none;background:#fff1d038}
+body.atlas-book-frame .country summary,body.atlas-book-frame .city summary,body.atlas-book-frame .card-row summary{padding:10px 12px;font-size:14px}
+body.atlas-book-frame .city-layout,body.atlas-book-frame .campaign-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+body.atlas-book-frame .city-plate img{width:auto;max-width:100%;max-height:40svh;margin:auto;object-fit:contain}
+body.atlas-book-frame .country dl,body.atlas-book-frame .city-detail dl{font-size:13px;line-height:1.8}
+body.atlas-book-frame .portrait,body.atlas-book-frame .court-portrait{display:block;margin:0;padding:12px;background:#f3e4c033;border:1px solid #ae905a66}
+body.atlas-book-frame .portrait img,body.atlas-book-frame .court-portrait img{display:block;max-height:54svh;max-width:100%;width:auto;height:auto;object-fit:contain;margin:auto}
+body.atlas-book-frame .portrait figcaption,body.atlas-book-frame .court-portrait figcaption{font-size:13px;line-height:1.8}
+body.atlas-book-frame .card-body{grid-template-columns:minmax(0,1fr)}
+body.atlas-book-frame .card-body>a img{max-height:35svh;width:auto;max-width:100%;margin:auto;display:block}
+body.atlas-book-frame .atlas-pagination{display:none}
+body.atlas-book-frame #campaigns .section-line h2,body.atlas-book-frame #campaigns .section-line h3{color:#704c2e;text-shadow:none}
+body.atlas-book-frame .campaign{padding:15px;color:#493322;box-shadow:none}
+body.atlas-book-frame .map-preview{padding:10px;margin-top:10px}
+body.atlas-book-frame .map-bar{font-size:11px;gap:7px;padding:10px}
+body.atlas-book-frame .map-bar select{font-size:12px;padding:5px 8px}
+body.atlas-book-frame section[id]{scroll-margin-top:8px}
+@media(max-width:450px){.atlas-pagination{gap:8px}.atlas-pagination button{font-size:12px;padding:6px 10px}}
+
+body.atlas-book-frame>main>[hidden]{display:none!important}
