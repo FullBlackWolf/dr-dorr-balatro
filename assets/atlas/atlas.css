@@ -92,6 +92,11 @@
 .beasts-atlas .card-body img {max-width:100%;height:auto;border:1px solid var(--line)}
 .beasts-atlas .card-body ul {display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;padding:0;margin:6px 0}
 .beasts-atlas .card-body p+p {margin-top:4px}
+.beasts-atlas .story-kind {color:#74452e;font-size:.78rem;margin-left:9px;white-space:nowrap}
+.beasts-atlas .card-narrative {min-width:0}
+.beasts-atlas .card-narrative h3,.beasts-atlas .card-narrative h4 {font-size:1.22rem;line-height:1.3;margin:0 0 8px}
+.beasts-atlas .card-narrative .narrative-paragraph {max-width:46em;line-height:1.8;margin:0 0 .75em}
+.beasts-atlas .narrative-links {font-size:.86rem;border-top:1px solid #ab8b5d83;padding-top:3px}
 .beasts-atlas section[id], .beasts-atlas details[id] {scroll-margin-top:15px}
 .beasts-atlas footer {margin-top:65px!important;padding:22px 0;border-top:1px solid var(--line);font-size:.9rem}
 .beasts-atlas [hidden] {display:none!important}
@@ -129,10 +134,12 @@
 .beasts-atlas .era-summary ul {margin:4px 0 0;padding-left:1.2em;font-size:.9rem}
 .beasts-atlas .map-key .identity-link {color:#f4deb9}
 .beasts-atlas .identity-clues {margin-top:10px;padding:8px 13px;border:1px solid #9d8058;background:#f6ecd5}
-.beasts-atlas .identity-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:5px 12px;padding:8px 0}
-.beasts-atlas .identity-list article {display:grid;grid-template-columns:62px 1fr;align-items:center;gap:4px;background:#e9d5ad;padding:5px}
-.beasts-atlas .identity-list canvas {width:100%;height:auto}
-.beasts-atlas .identity-list p {font-size:.83rem}
+.beasts-atlas .identity-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;padding:11px 0}
+.beasts-atlas .court-portrait {margin:0;min-width:0;scroll-margin-top:14px}
+.beasts-atlas .court-portrait img {display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border:1px solid var(--line)}
+.beasts-atlas .court-portrait figcaption {margin:8px 0 0;color:var(--muted)}
+.beasts-atlas .court-portrait strong {font-size:1rem;color:var(--ink)}
+.beasts-atlas .court-portrait p {font-size:.86rem;margin:4px 0}
 .beasts-atlas .country-actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px 13px;font-size:.88rem}
 .beasts-atlas .city-list {display:grid;gap:9px}
 .beasts-atlas .city-topline {display:flex;align-items:center;gap:10px}
@@ -153,4 +160,7 @@
   .beasts-atlas .faith-origins {grid-template-columns:1fr}
   .beasts-atlas .city-layout {grid-template-columns:1fr}
   .beasts-atlas .city-layout dl {grid-template-columns:5.2em 1fr}
+  .beasts-atlas .card-body {display:block}
+  .beasts-atlas .card-body>a {float:right;width:80px;margin:0 0 8px 12px}
+  .beasts-atlas .card-body::after {display:block;clear:both;content:""}
 }

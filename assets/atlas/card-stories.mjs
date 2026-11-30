@@ -9,7 +9,7 @@ diamonds_07|puma|gold|三梯田农官拒绝把种粮一次征走，在战时保�
 diamonds_08|cheetah,cat|gold|猎豹反复磨出铸模边缘，秤市掌柜同意复收新币必须以这些细处定成色。
 diamonds_09|caracal,falcon|gold|庄园女领主凭余粮自行议价，庭鹰送出散仓清单。画中鹰依猎伴意象归入跨境养鹰传统。
 diamonds_10|leopard,dog|gold|五斑庭子弟在两只白犬见证下清分家产，留下检验母系继承和盟伴义务的先例。
-diamonds_J|lion,wdragon,sphinx|grain|赤褐龙骑以金狮封臣身份护送第三车。他的龙型与故乡未定；炉翼国是驻使联络点。战车前黑白斯芬克斯的拉扯另见两面国条目。
+diamonds_J|lion,wdragon,sphinx|grain|赤褐龙骑出自炉翼国赤铜支，成年进入金狮王庭，以封臣身份护送第三辆粮车。战车前黑白斯芬克斯的拉扯另见两面国条目。
 diamonds_Q|cattle,lion,caracal|gold|棕斑牛科王后凭牧衡—金狮婚盟和缨耳粮契扣住军费；与狞猫女领主是两人。
 diamonds_K|lion|gold|深鬃狮奥伦将债契、红疫名册与古婚书收进铸冠堡高塔，后面才发现秘密无法取代盟友。
 spades_A|wolf|grain|心树为旧神之见证，北境的狼爪与冠剑同在其前。守关之誓随开门争议重新被询问。
@@ -23,7 +23,7 @@ spades_08|maned|grain|出自鬃草邮哨的战士同时签有护粮与守界之�
 spades_09|dhole|grain|夜更的亚洲野犬闭眼仍听见战鼓。赤岗亲族以短更换班维持关线，也为夜不能寐的人保留温屋。
 spades_10|coyote|grain|北境旧军制瓦解后，郊狼的烽台由曾守关的居民与流民重新议定值班和通行。
 spades_J|werewolf,dog,wolf|grain|黑色狼人由老猎犬养大，在寒狼效力。获知藏兵后，是否揭破会影响饥民能否拿到粮。
-spades_Q|wolf|grain|浅毛红膜翼的南方贵女带嫁资与七神信仰抵狼堡。她的物种与原乡未定；此处标到收婚粮和收养孤儿的狼堡。
+spades_Q|bat,wolf|grain|暮穴国的朱翼狐蝠星星以婚约嫁入寒狼，她把嫁资、七神信仰与海港曾用的收容经验带到北境。
 spades_K|wolf|grain|黑狼艾岚在开门和断粮之间裁决，严格区分于黑桃二的灰狼关守。战后仍回心树前面对盟誓。
 clubs_A|wdragon|dragon|黑炉宫以龙翼圣母盖住火种坛，祭时给幼龙旁留嫩芽。掌火与赋予开端都倚赖保护新生。
 clubs_02|wdragon|dragon|有翼西方龙铺开帝国旧海图，知道下一港在何处，却还要决定是远行还是取回失地。
@@ -35,9 +35,9 @@ clubs_07|lindworm|dragon|林德虫式蛇龙守住狭窄关口，旗帜经过时�
 clubs_08|seadragon|dragon|海龙用潮语快速传送各方战报，送诏与送避难许可使用同一条礁槽。
 clubs_09|furred|dragon|毡翼守卫带伤回到烽火台，先安好见证熄烽礼的备用火，准备又一次攻打。
 clubs_10|hydra|dragon|同身三首的龙领主同时受三套礼法约束，负担来自它真得照看这些承诺。
-clubs_J|dog,wdragon|dragon|长垂耳犬科仲裁者来自大陆，确切族籍未定；沐铃国是北方养犬诸支与他的仲裁联络点。
+clubs_J|dog,wdragon|dragon|棕白长垂耳猎犬出自沐铃国浅钟埠。他循大陆的盟誓讼法出任焰冠王庭仲裁者。
 clubs_Q|phoenix|dragon|白色凤凰瑟芮娅掌谱牒，把副本从同一港运散，首要的是为保持旧礼与婚约而留证。
-clubs_K|wdragon,edragon,wyvern|dragon|金橙头棘的绿龙渊鳞在黑炉圣堂主持礼仪；地图标任职点与争冠三国，未替他确定龙型。
+clubs_K|drake,wdragon,edragon,wyvern|dragon|地脊国金棘支的绿色无翼龙渊鳞，在黑炉圣堂主持礼仪，以统一礼约回应三龙争冠。
 hearts_A|polar,dove|letters|塔斯早以和平鸽宣示平等听讼，白熊圣母代表无条件施水；白信国保留跨海递信传统，牌中白鸽为礼仪意象。
 hearts_02|polar,brown|bearhold|塔斯骑士承旧海陆婚盟，在熊堡已陷时照旧律带走熊室与异族家眷，后收三封信。
 hearts_03|rabbit|bearhold|麦灯三个村仓战时轮番被征，首个复耕丰年共同开仓与举杯。
@@ -49,7 +49,7 @@ hearts_08|horse,donkey|roses|马族逃难者走出驰草城，盟约后来要确
 hearts_09|deer|bearhold|赤鹿取回古桥和田土，丰年首先要回答在败仗中丢了种粮的人可否一同收获。
 hearts_10|shark|bearhold|战后鲨鱼家族在青礁港安家，海面能望见一处不再随旗帜改名的家庭灯火。
 hearts_J|donkey,raccoon|bearhold|驴形使者集星币、宝剑、权杖和圣杯于一桌，管陆路翻译筹运，浣熊领航员负责行舟。
-hearts_Q|dog,polar|letters|棕色长吻犬科女皇以联盟公法保护渡口。犬科具体族籍未定；沐铃在图中是收容条文的联络邦。
+hearts_Q|dog,polar|letters|栗棕长吻牧犬出自沐铃国三铃牧堡，后进入南方盟议。她以联盟公法保护塔斯渡口的庇护。
 hearts_K|cattle,brown|bearhold|黑公牛按共议施行城下之盟，血缘无权替代盟议；祖冠仍由棕熊前家主亲手折断。
 `;
 export const cardStories = new Map(rows.trim().split('\n').map(line=>{

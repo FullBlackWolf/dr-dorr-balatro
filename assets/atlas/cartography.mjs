@@ -1,10 +1,20 @@
 import {countries} from './kingdoms.mjs';
 import {routeStyles} from './campaigns.mjs';
 import {eraById, eraForCampaign, groupFor} from './eras.mjs';
-import {paintFigure, uncertainIdentities} from './peoples.mjs';
+import {paintFigure} from './peoples.mjs';
+import {courtProfiles} from './court-portraits.mjs';
 
 export const mapWidth = 1450;
 export const mapHeight = 900;
+const courtMiniatures=new Map();
+
+export async function loadCourtMiniatures() {
+ await Promise.all(courtProfiles.map(async profile=>{
+  const image=new Image();
+  image.src=new URL('./portraits/'+profile.id+'-mark.jpg',import.meta.url);
+  try { await image.decode(); courtMiniatures.set(profile.id,image); } catch {}
+ }));
+}
 
 const shores = [
  'M89 213 L118 186 172 166 232 147 273 128 298 108 342 63 392 35 471 65 519 47 583 60 621 52 653 75 715 64 750 97 807 82 851 153 833 192 885 227 867 264 893 304 867 351 923 383 876 418 892 456 954 503 947 544 900 558 911 607 883 645 824 660 794 691 737 687 705 746 648 773 590 752 537 782 474 767 420 747 381 770 307 754 245 759 195 720 135 683 104 639 116 599 79 574 111 531 76 482 122 442 116 411 82 385 118 351 98 302 111 266 Z',
@@ -315,12 +325,18 @@ function plates(ctx,{selected,sitesVisible=true,compact=false,campaign,portraits
   }
  }
  if(portraitsVisible&&era.id==='modern'){
-  for(const clue of uncertainIdentities){
-   const [x,y]=clue.point;
-   paintFigure(ctx,clue.id,x,y,25);
+  for(const profile of courtProfiles){
+   const [x,y]=profile.point;
+   const portrait=courtMiniatures.get(profile.id);
+   ctx.save();
+   ctx.beginPath();ctx.arc(x,y,10.7,0,Math.PI*2);ctx.clip();
+   ctx.fillStyle='#8a6243';ctx.fillRect(x-11,y-11,22,22);
+   if(portrait)ctx.drawImage(portrait,x-11,y-11,22,22);
+   ctx.restore();
+   ctx.beginPath();ctx.arc(x,y,10.7,0,Math.PI*2);ctx.strokeStyle='#a66b38';ctx.lineWidth=1.6;ctx.stroke();
    ctx.font='11px "Microsoft YaHei",sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
    ctx.strokeStyle='#efdab5';ctx.fillStyle='#703a36';ctx.lineWidth=3;
-   ctx.strokeText(clue.label+'⁕',x+9,y+1);ctx.fillText(clue.label+'⁕',x+9,y+1);
+   ctx.strokeText(profile.label,x+13,y+1);ctx.fillText(profile.label,x+13,y+1);
   }
  }
 }

@@ -1,10 +1,11 @@
 import {countries,regions,countryById} from './kingdoms.mjs';
 import {campaigns,campaignById,illustrations,portraits,costumePlate,routeStyles} from './campaigns.mjs';
 import {cards} from './cards-data.mjs';
-import {findCountry,renderAtlas,renderStrategy,mapWidth,mapHeight,countriesOffLand,modernPalette} from './cartography.mjs';
+import {cardNarratives} from './card-narratives.mjs';
+import {findCountry,renderAtlas,renderStrategy,mapWidth,mapHeight,countriesOffLand,modernPalette,loadCourtMiniatures} from './cartography.mjs';
 import {cities,urbanSources} from './cities.mjs';
 import {eras,eraById,eraForCampaign,groupFor} from './eras.mjs';
-import {paintFigure,uncertainIdentities} from './peoples.mjs';
+import {courtProfiles} from './court-portraits.mjs';
 
 const byId = id=>document.getElementById(id);
 const embedded = Boolean(byId('kingdom-atlas'));
@@ -17,6 +18,7 @@ const layer=byId('campaign-layer'), sitesBox=byId('show-sites'), key=byId('map-k
 const eraControl=byId('map-era'), peopleControl=byId('show-peoples'), eraSummary=byId('era-summary');
 const countryEntries=byId('country-list'), region=byId('country-region'), countrySearch=byId('country-search');
 const cardEntries=byId('card-list'), suit=byId('suit-filter'), cardSearch=byId('card-search');
+const storyKind=byId('story-kind');
 const cityEntries=byId('city-list'), citySearch=byId('city-search');
 const countryAnchor=country=>`country-${country.id}`;
 const cityAnchor=country=>`city-${country.id}`;
@@ -37,7 +39,7 @@ function redraw() {
   : Object.entries(regions).map(([id,{name}])=>[name,modernPalette[id]]);
  const colorKey=colors.map(([name,color])=>`<span><i aria-hidden="true" class="swatch" style="background:${color}"></i>${escape(name)}</span>`).join('');
  const routeKey=selected.campaign?[...new Set(selected.campaign.routes.map(([,type])=>type))].map(type=>`<span>${lineTag(['',type])}${routeStyles[type].label}</span>`).join(''):'<span>蓝点 港埠　方点 关卡　红点 圣所</span>';
- key.innerHTML=colorKey+routeKey+(selected.era.occupied?'<span>斜线 霜河暂时控制区</span>':'')+(selected.peoples&&selected.era.id==='modern'?'<a href="#identity-clues" class="identity-link">⁕ 活动点与族籍线索</a>':'');
+ key.innerHTML=colorKey+routeKey+(selected.era.occupied?'<span>斜线 霜河暂时控制区</span>':'')+(selected.peoples&&selected.era.id==='modern'?'<a href="#identity-clues" class="identity-link">圆形肖像 王庭人物</a>':'');
  eraSummary.innerHTML=`<h4>${escape(selected.era.title)}</h4><p>${escape(selected.era.description)}</p><ul>${selected.era.changes.map(change=>`<li>${escape(change)}</li>`).join('')}</ul>`;
 }
 function focusMap(x,mapY) {
@@ -100,8 +102,9 @@ function drawCards(){
  let visible=0;
  for(const card of cards){
   const campaign=campaignById.get(card.campaign);
-  const words=[card.label,card.symbol,card.tarot,card.species,card.caption,card.story,campaign.title,...card.places.map(id=>countryById.get(id).name)];
-  const matches=(!suit.value || suit.value===card.suit) && (!q || words.join(' ').toLowerCase().replace(/\s+/g,'').includes(q));
+  const narrative=cardNarratives.get(card.id);
+  const words=[card.label,card.symbol,card.tarot,card.species,card.caption,narrative.title,...narrative.paragraphs,campaign.title,...card.places.map(id=>countryById.get(id).name)];
+  const matches=(!suit.value || suit.value===card.suit) && (!storyKind.value || storyKind.value===narrative.kind) && (!q || words.join(' ').toLowerCase().replace(/\s+/g,'').includes(q));
   byId(cardAnchor(card)).hidden=!matches;
   if(matches)visible++;
  }
@@ -122,11 +125,16 @@ function drawCities(){
 }
 function openHash(){
  const target=byId(location.hash.slice(1));
+ if(target?.classList.contains('court-portrait')){
+  byId('identity-clues').open=true;
+  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  return;
+ }
  if(!(target instanceof HTMLDetailsElement))return;
  if(target.hidden) {
   if(target.classList.contains('country')){countrySearch.value='';region.value='';drawCountries();}
   else if(target.classList.contains('city')){citySearch.value='';drawCities();}
-  else {cardSearch.value='';suit.value='';drawCards();}
+  else {cardSearch.value='';suit.value='';storyKind.value='';drawCards();}
  }
  target.open=true;
  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
@@ -155,11 +163,13 @@ cityEntries.innerHTML=countries.map(country=>{
   <div class="country-actions"><a href="#${countryAnchor(country)}">返回王国档案</a><button type="button" class="btn" data-country-pin="${country.id}">在地图定位</button></div></div></div>
  </details>`;
 }).join('');
-byId('identity-list').innerHTML=uncertainIdentities.map(clue=>{
- const card=cardById.get(clue.card);
- return `<article><canvas id="clue-${clue.id}" width="72" height="78" aria-label="${escape(clue.label)}立绘" role="img"></canvas><div><strong>${escape(clue.label)}</strong><p>${escape(clue.where)}</p><p>${escape(clue.description)} <a href="#${cardAnchor(card)}">${escape(card.label)}</a></p></div></article>`;
+byId('identity-list').innerHTML=courtProfiles.map(profile=>{
+ const card=cardById.get(profile.card);
+ const country=countryById.get(profile.origin);
+ const image='assets/atlas/portraits/'+profile.id+'.jpg';
+ return `<figure class="court-portrait" id="court-${profile.id}"><a href="${image}" aria-label="查看${escape(profile.name)}的完整立绘"><img src="${image}" width="1024" height="1536" loading="lazy" alt="${escape(profile.name+'，'+profile.species+'全身立绘')}"></a>
+ <figcaption><strong>${escape(profile.name)}</strong><p>${escape(profile.species)} · <a href="#${cityAnchor(country)}">${escape(profile.where)}</a></p><p>${escape(profile.allegiance)}</p><p>${escape(profile.description)}</p><a href="#${cardAnchor(card)}">${escape(card.label)} · 读传记</a></figcaption></figure>`;
 }).join('');
-for(const clue of uncertainIdentities)paintFigure(byId('clue-'+clue.id).getContext('2d'),clue.id,36,39,71);
 
 for(const era of eras)eraControl.add(new Option(era.label,era.id));
 eraControl.value=selected.era.id;
@@ -187,18 +197,26 @@ byId('portrait-list').innerHTML=portraits.map(portrait=>{
 cardEntries.innerHTML=cards.map(card=>{
  const campaign=campaignById.get(card.campaign);
  const countriesList=card.places.map(id=>countryById.get(id));
+ const narrative=cardNarratives.get(card.id);
+ const places=countriesList.map(country=>`<li><a href="#${cityAnchor(country)}">${escape(country.seat)}</a></li>`).join('');
  return `<details class="card-row" id="${cardAnchor(card)}">
- <summary><strong>${card.symbol} ${card.label} · ${escape(card.tarot)}</strong><span class="card-meta">${escape(card.species)}</span></summary>
+ <summary><strong>${card.symbol} ${card.label} · ${escape(card.tarot)}</strong><span class="card-meta">${escape(card.species)}</span><span class="story-kind">${narrative.kind==='传记'?'人物传记':'种族与城史'}</span></summary>
  <div class="card-body">
  <a href="${cardGallery(card)}"><img src="assets/beasts/${card.id}.jpg" alt="${escape(card.label+' '+card.tarot)}" loading="lazy" width="256" height="350"></a>
- <div><p>${escape(card.story)}</p><ul>${countriesList.map(country=>`<li><a href="#${countryAnchor(country)}">${escape(country.name)}</a></li>`).join('')}</ul>
- <p><a href="#${eventAnchor(campaign)}">${escape(campaign.title)}</a> · <a href="${cardGallery(card)}">原牌与简介</a></p></div>
+ <div class="card-narrative"><${campaignHeading}>${escape(narrative.title)}</${campaignHeading}>${narrative.paragraphs.map(paragraph=>`<p class="narrative-paragraph">${escape(paragraph)}</p>`).join('')}
+ <div class="narrative-links"><ul aria-label="故事中的城市">${places}</ul><p><a href="#${eventAnchor(campaign)}">${escape(campaign.title)}</a> · <a href="${cardGallery(card)}">原牌与简介</a></p></div></div>
  </div></details>`;
 }).join('');
 
 map.addEventListener('click',event=>{
  const rect=map.getBoundingClientRect();
- const country=findCountry((event.clientX-rect.left)*mapWidth/rect.width,(event.clientY-rect.top)*mapHeight/rect.height);
+ const x=(event.clientX-rect.left)*mapWidth/rect.width,y=(event.clientY-rect.top)*mapHeight/rect.height;
+ const profile=selected.peoples&&selected.era.id==='modern'&&courtProfiles.find(({point})=>Math.hypot(x-point[0],y-point[1])<13);
+ if(profile){
+  preview.innerHTML=`<p><strong>${escape(profile.name)}</strong>${escape(profile.species)}</p><p>${escape(profile.where)} · ${escape(profile.allegiance)}</p><p class="preview-links"><a href="#court-${profile.id}">查看全身立绘</a></p>`;
+  return;
+ }
+ const country=findCountry(x,y);
  if(country)chooseCountry(country);
 });
 layer.addEventListener('change',()=>chooseCampaign(layer.value,true));
@@ -233,6 +251,7 @@ region.addEventListener('change',drawCountries);
 cardSearch.addEventListener('input',drawCards);
 citySearch.addEventListener('input',drawCities);
 suit.addEventListener('change',drawCards);
+storyKind.addEventListener('change',drawCards);
 document.addEventListener('click',event=>{
  const control=event.target.closest('[data-country-pin],[data-campaign-layer]');
  if(!control)return;
@@ -241,6 +260,7 @@ document.addEventListener('click',event=>{
  byId('map').scrollIntoView({block:'start'});
 });
 window.addEventListener('hashchange',openHash);
+await loadCourtMiniatures();
 redraw();
 drawCountries();
 drawCards();

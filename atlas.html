@@ -7,8 +7,8 @@
   <title>冰与火之兽 · 四冠诸国地图</title>
   <meta name="description" content="四冠五十三年诸国地图。查阅各国地理、港口、服饰、语言与信仰，沿八段战事和故事追溯冰与火之兽的全部 52 张牌。">
   <link rel="icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="assets/atlas/atlas.css?v=3">
-  <script type="module" src="assets/atlas/atlas.mjs?v=3"></script>
+  <link rel="stylesheet" href="assets/atlas/atlas.css?v=4">
+  <script type="module" src="assets/atlas/atlas.mjs?v=4"></script>
   <link rel="stylesheet" href="atlas-theme.css?v=1">
 </head>
 <body class="beasts-atlas">
@@ -46,11 +46,11 @@
       <article id="map-preview" class="map-preview" aria-live="polite">
         <p>点击地图上的国名或领土，查看该国的首府、资源、港口和历史。</p>
       </article>
-      <details id="identity-clues" class="identity-clues"><summary>五位族籍未定者的立绘和活动地点</summary><div id="identity-list" class="identity-list"></div></details>
+      <details id="identity-clues" class="identity-clues"><summary>五位王庭人物的全身立绘与出身</summary><div id="identity-list" class="identity-list"></div></details>
     </section>
     <section id="countries" class="wrap reading-section" aria-labelledby="countries-heading">
       <div class="section-line"><div><span class="eyebrow">疆界、风俗与港埠</span><h2 id="countries-heading">王国档案</h2></div><span class="count" id="country-count"></span></div>
-      <p class="section-copy">以物种家园为地图单位。王庭效忠可跨越国界，灰狼和黑狼同属寒狼国。未确认祖籍的角色以任职、驻使或联络点入图。旧神仍主要留在寒狼国，其他信众多来自早期海盟、通婚或收养。</p>
+      <p class="section-copy">以物种家园为地图单位。王庭效忠可跨越国界，灰狼和黑狼同属寒狼国。人物圆形标记指活动地点，各自的家园与任职王庭见立绘图志。旧神仍主要留在寒狼国，其他信众多来自早期海盟、通婚或收养。</p>
       <div class="filter-row"><label for="country-search">查国名、物种、资源或信仰</label><input id="country-search" type="search" placeholder="例如：七神、海港、赤狐" autocomplete="off"><label for="country-region" class="sr-only">按地区筛选</label><select id="country-region"><option value="">所有地区</option></select></div>
       <div id="country-list" class="country-list"></div>
       <p id="no-countries" hidden>没有找到符合条件的王国。</p>
@@ -89,8 +89,10 @@
       <figure class="story-art"><a href="assets/beasts-lore/bear-alliance.jpg"><img src="assets/beasts-lore/bear-alliance.jpg" width="1536" height="1024" loading="lazy" alt="硝烟中的棕熊家主将断冠放在石桌上，与鹿、野猪、獾和水獭代表共议"></a><figcaption><strong>熊堡的余烬 · 城下之盟</strong> 熊堡陷落后，棕熊家主折断祖冠，各国带着自己的印来到石桌前。</figcaption></figure>
     </section>
     <section id="cards" class="wrap reading-section" aria-labelledby="cards-heading">
-      <div class="section-line"><div><span class="eyebrow">由牌入史</span><h2 id="cards-heading">52 张牌的地图索引</h2></div><a href="cards.html">打开原牌图集</a></div>
-      <div class="filter-row"><label for="suit-filter">花色</label><select id="suit-filter"><option value="">全部花色</option><option value="diamonds">方块 · 金狮</option><option value="spades">黑桃 · 寒狼</option><option value="clubs">梅花 · 焰冠</option><option value="hearts">红桃 · 熊与联盟</option></select><label for="card-search" class="sr-only">查找牌位、物种或事件</label><input id="card-search" type="search" placeholder="例如：梅花 Q、凤凰、霜河" autocomplete="off"></div>
+      <div class="section-line"><div><span class="eyebrow">五十二张原牌</span><h2 id="cards-heading">由牌入史</h2></div><a href="cards.html">打开原牌图集</a></div>
+      <div class="filter-row"><label for="suit-filter">花色</label><select id="suit-filter"><option value="">全部花色</option><option value="diamonds">方块 · 金狮</option><option value="spades">黑桃 · 寒狼</option><option value="clubs">梅花 · 焰冠</option><option value="hearts">红桃 · 熊与联盟</option></select>
+        <label for="story-kind">读什么</label><select id="story-kind"><option value="">全部篇目</option><option value="族史">种族与城史</option><option value="传记">人物传记</option></select>
+        <label for="card-search" class="sr-only">查找牌位、物种或事件</label><input id="card-search" type="search" placeholder="例如：梅花 Q、凤凰、霜河" autocomplete="off"></div>
       <div id="card-list" class="card-list"></div>
       <p id="no-cards" hidden>没有找到符合条件的卡牌。</p>
     </section>

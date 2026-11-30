@@ -153,15 +153,15 @@ export const cards = [
     "label": "方块 J",
     "symbol": "♦",
     "tarot": "VII 战车",
-    "species": "赤褐色龙族骑士",
-    "caption": "效忠金狮王庭的赤龙骑士",
+    "species": "赤褐色有翼西方龙（赤铜支）",
+    "caption": "原籍炉翼国，效忠金狮王庭的赤龙骑士",
     "places": [
       "lion",
       "wdragon",
       "sphinx"
     ],
     "campaign": "grain",
-    "story": "赤褐龙骑以金狮封臣身份护送第三车。他的龙型与故乡未定；炉翼国是驻使联络点。战车前黑白斯芬克斯的拉扯另见两面国条目。"
+    "story": "赤褐龙骑出自炉翼国赤铜支，成年进入金狮王庭，以封臣身份护送第三辆粮车。战车前黑白斯芬克斯的拉扯另见两面国条目。"
   },
   {
     "id": "diamonds_Q",
@@ -356,13 +356,14 @@ export const cards = [
     "label": "黑桃 Q",
     "symbol": "♠",
     "tarot": "XVII 星星",
-    "species": "浅色覆毛、红色膜翼、尖耳或角状轮廓，物种未定",
-    "caption": "南方贵女的北境异象",
+    "species": "朱翼狐蝠（浅毛、长红耳与红膜翼）",
+    "caption": "暮穴国贵女，麦穗婚约后入寒狼家",
     "places": [
+      "bat",
       "wolf"
     ],
     "campaign": "grain",
-    "story": "浅毛红膜翼的南方贵女带嫁资与七神信仰抵狼堡。她的物种与原乡未定；此处标到收婚粮和收养孤儿的狼堡。"
+    "story": "暮穴国的朱翼狐蝠星星以婚约嫁入寒狼，她把嫁资、七神信仰与海港曾用的收容经验带到北境。"
   },
   {
     "id": "spades_K",
@@ -524,14 +525,14 @@ export const cards = [
     "label": "梅花 J",
     "symbol": "♣",
     "tarot": "XI 正义",
-    "species": "棕白长垂耳犬科骑士",
-    "caption": "外来仲裁者",
+    "species": "棕白长垂耳家犬（猎犬支）",
+    "caption": "沐铃国出身的焰冠仲裁者",
     "places": [
       "dog",
       "wdragon"
     ],
     "campaign": "dragon",
-    "story": "长垂耳犬科仲裁者来自大陆，确切族籍未定；沐铃国是北方养犬诸支与他的仲裁联络点。"
+    "story": "棕白长垂耳猎犬出自沐铃国浅钟埠。他循大陆的盟誓讼法出任焰冠王庭仲裁者。"
   },
   {
     "id": "clubs_Q",
@@ -553,15 +554,16 @@ export const cards = [
     "label": "梅花 K",
     "symbol": "♣",
     "tarot": "V 教皇",
-    "species": "金橙头棘的绿龙，龙型支系未定",
-    "caption": "掌圣堂权柄的渊鳞",
+    "species": "金橙头棘的绿色无翼龙（金棘支）",
+    "caption": "地脊国出身，掌焰冠圣堂的渊鳞",
     "places": [
+      "drake",
       "wdragon",
       "edragon",
       "wyvern"
     ],
     "campaign": "dragon",
-    "story": "金橙头棘的绿龙渊鳞在黑炉圣堂主持礼仪；地图标任职点与争冠三国，未替他确定龙型。"
+    "story": "地脊国金棘支的绿色无翼龙渊鳞，在黑炉圣堂主持礼仪，以统一礼约回应三龙争冠。"
   },
   {
     "id": "hearts_A",
@@ -729,14 +731,14 @@ export const cards = [
     "label": "红桃 Q",
     "symbol": "♥",
     "tarot": "III 女皇",
-    "species": "棕色长吻犬科贵妇",
-    "caption": "庇护难民的犬科女皇",
+    "species": "栗棕长吻家犬（牧犬支）",
+    "caption": "沐铃国出身，掌联盟庇护公法的女皇",
     "places": [
       "dog",
       "polar"
     ],
     "campaign": "letters",
-    "story": "棕色长吻犬科女皇以联盟公法保护渡口。犬科具体族籍未定；沐铃在图中是收容条文的联络邦。"
+    "story": "栗棕长吻牧犬出自沐铃国三铃牧堡，后进入南方盟议。她以联盟公法保护塔斯渡口的庇护。"
   },
   {
     "id": "hearts_K",

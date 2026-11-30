@@ -63,24 +63,11 @@ bat,bird,#797181,#775069,bwings
 redpanda,rodent,#aa583f,#975040,mask
 dolphin,fish,#799ba8,#65858d,dolphin
 turtle,fish,#839279,#768d71,shell
-sphinx,felid,#eee0cd,#695986,sphinx
-mystery,dragon,#eee2d0,#6b637d,membrane
-redKnight,dragon,#a25540,#855148,serpent
-greenHierophant,dragon,#608363,#88704d,crest
-droop,canid,#97674d,#7b7466,flop
-longsnout,canid,#91634c,#8d514d,long`;
+sphinx,felid,#eee0cd,#695986,sphinx`;
 export const figures = new Map(colors.trim().split('\n').map(row=>{
  const [id,family,fur,coat,trait]=row.split(',');
  return [id,{family,fur,coat,trait}];
 }));
-
-export const uncertainIdentities = [
- {id:'mystery',label:'星星',point:[569,167],card:'spades_Q',where:'狼堡 · 北境祈礼处',description:'浅色覆毛与红膜翼。南方原乡及物种仍待确认。'},
- {id:'redKnight',label:'赤龙',point:[477,296],card:'diamonds_J',where:'霜河关 · 护粮驻路',description:'赤褐色龙族骑士效忠金狮；具体龙型与故乡未定。'},
- {id:'greenHierophant',label:'渊鳞',point:[1066,199],card:'clubs_K',where:'黑炉宫 · 圣堂',description:'有金橙头棘的绿龙，确切龙族支系未定。'},
- {id:'droop',label:'仲裁者',point:[1142,276],card:'clubs_J',where:'黑炉宫 · 仲裁席',description:'棕白长垂耳大陆犬科，族籍仍待确认。'},
- {id:'longsnout',label:'女皇',point:[660,546],card:'hearts_Q',where:'三水河段 · 联盟议政',description:'棕色长吻犬科，现任联盟庇护公法执掌者。'}
-];
 
 function paintPath(ctx,points,fill,stroke='#40302c',width=.68){
  ctx.beginPath();
@@ -112,8 +99,8 @@ export function paintFigure(ctx,id,x,y,size){
   paintPath(ctx,[[2,3],[6,6],[8,7],[10,4],[9,9],[5,10],[3,8]],fur);
   if(trait==='mask'||trait==='white')paintPath(ctx,[[9,4],[9.3,6.1],[8.2,7]],cream);
  }
- if(family==='bird'||/wings|wyvern|feather|fleece|membrane|sphinx/.test(trait)){
-  const wing=trait==='membrane'?'#a5554f':family==='bird'?fur:coat;
+ if(family==='bird'||/wings|wyvern|feather|fleece|sphinx/.test(trait)){
+  const wing=family==='bird'?fur:coat;
   paintPath(ctx,[[-3,-3],[-9,-8],[-12,-8],[-9,1],[-6,7],[-3,3]],wing);
   paintPath(ctx,[[2,-3],[9,-8],[12,-8],[8,2],[5,6],[3,2]],wing);
  }
