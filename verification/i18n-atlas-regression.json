@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "Book cities mount one record and no hidden lists, map art or route canvases",
+    "All 64 cities retain every original field and city image across pages",
+    "City search filters the whole dataset and resets page bounds",
+    "Country pages retain all descriptions and cross links",
+    "All 52 card narratives retain all paragraphs and image links across pages",
+    "Court and legacy portraits are all accessible one per page",
+    "Campaigns render just the current route canvas while retaining prose and illustration",
+    "Record deep links select the corresponding page before opening it",
+    "Map location action switches sections and loads map resources on demand",
+    "Standalone atlas bounds mounted lists and exposes all pages"
+  ],
+  "limits": "DOM integration with real data; map renderer and canvas raster output stubbed"
+}

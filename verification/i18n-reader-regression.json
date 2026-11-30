@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "Directory is the first view; all original cards and chronicle text stay in the document",
+    "Choose a family, turn pages, and keep the correct two cards on each page",
+    "Small pages use one card per leaf, with working direct links to an individual card",
+    "Each chronicle chapter keeps every paragraph and table cell in the readable flow",
+    "Long chapters have bounded page navigation and advance columns instead of growing the page",
+    "Images open and close in a dialog without leaving the current book page",
+    "Map chapters keep all interactions in an embedded independent atlas",
+    "Normal motion creates a page-turn leaf; reduced-motion navigation skips it",
+    "Book page buttons follow the atlas page count and send only the requested page"
+  ],
+  "geometry": "mocked for DOM interaction checks; browser rendering not verified"
+}

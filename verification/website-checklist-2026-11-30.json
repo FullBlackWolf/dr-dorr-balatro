@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-30",
+  "sourcePreservation": {
+    "index.html": {
+      "originalBodyPreserved": true,
+      "source": "d03fb22",
+      "sha256": "27f6bdcbe241794b35b5714e3a029f0fb98b698477c7b652c2af3b644ec3187f"
+    },
+    "cards.html": {
+      "originalBodyPreserved": true,
+      "source": "d03fb22",
+      "sha256": "48eebeab7d68b1df9b56c06c81cff7edf92eac4cb4da8a5855e4c0e402f5a642"
+    },
+    "atlas.html": {
+      "originalBodyPreserved": true,
+      "source": "d03fb22",
+      "sha256": "810fe7e8a5e59ef5e6c5b5e6a9b53a0400dcbf01205ebe886528a7a973abf6e4"
+    }
+  },
+  "catalogueKeys": 2824,
+  "ready": [
+    "zh-CN",
+    "zh-TW",
+    "en"
+  ],
+  "pending": 225,
+  "checklist": [
+    {
+      "item": "Original text and images retained",
+      "complete": true
+    },
+    {
+      "item": "Edited English and Traditional Chinese complete",
+      "complete": true
+    },
+    {
+      "item": "Language choice shared across all three entry points and embedded atlas",
+      "complete": true
+    },
+    {
+      "item": "Unreviewed languages visibly pending and disabled",
+      "complete": true
+    },
+    {
+      "item": "Country, city and card searches accept translated terms",
+      "complete": true
+    },
+    {
+      "item": "Existing book pagination and paper animation regressions",
+      "complete": true
+    }
+  ],
+  "visualReview": "English landing page inspected in native Edge. Browser interaction paused after user input; full cross-device visual review not claimed.",
+  "testReports": [
+    "i18n-runtime.json",
+    "i18n-reader-regression.json",
+    "i18n-atlas-regression.json"
+  ]
+}
