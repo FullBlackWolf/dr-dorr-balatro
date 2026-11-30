@@ -1,0 +1,24 @@
+.beasts-actions:has(.chronicle-book){gap:28px 38px;margin-top:40px;padding-bottom:16px}
+.chronicle-book{position:relative;display:block;flex:0 0 auto;width:236px;height:316px;margin:4px 14px 12px 0;isolation:isolate;perspective:1000px;text-decoration:none;color:#eed7a5;transform:rotate(-3deg);transition:transform .3s ease,filter .3s ease;filter:drop-shadow(8px 15px 10px #120b08aa);-webkit-tap-highlight-color:transparent}
+.book-pages{position:absolute;inset:9px -9px -5px 12px;border-radius:2px 7px 7px 3px;background:repeating-linear-gradient(0deg,#b49a6a 0 1px,#dfcda4 1px 3px,#eadbb7 3px 4px);border:1px solid #6e4b2b;box-shadow:inset -3px 0 5px #6d492b66,2px 3px 0 #25130e}
+.book-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow:hidden;padding:27px 20px 24px 35px;border:1px solid #95693f;border-radius:5px 9px 8px 5px;background:linear-gradient(90deg,#170e09b8,transparent 15%,#e1a66116 49%,transparent 90%,#180d0990),radial-gradient(ellipse at 38% 28%,#a66b3c55,transparent 66%),url('assets/book-leather.svg'),#694025;box-shadow:inset 2px 0 3px #d29b5c77,inset -3px 0 5px #1c0f0a,inset 0 2px 4px #c38c5066,inset 0 -3px 5px #1c0f0a;transform-origin:12px center;transition:transform .3s ease}
+.book-spine{position:absolute;inset:0 auto 0 0;width:20px;border-right:1px solid #1d100bbb;background:linear-gradient(90deg,#1a100c99,#93613f55 38%,#2b180dcc 84%,#c08a4866 92%,#24130b66),linear-gradient(0deg,transparent 10%,#a16b3d88 10% 10.7%,#24160f99 10.7% 12%,transparent 12% 27%,#a16b3d88 27% 27.7%,#24160f99 27.7% 29%,transparent 29% 72%,#a16b3d88 72% 72.7%,#24160f99 72.7% 74%,transparent 74% 88%,#a16b3d88 88% 88.7%,#24160f99 88.7% 90%,transparent 90%)}
+.book-border{position:absolute;inset:13px 12px 13px 28px;border:1px solid #c29555a8;outline:1px dashed #b887456b;outline-offset:-5px;border-radius:2px;box-shadow:inset 0 0 14px #1c10083d}
+.book-kicker{position:relative;font:12px/1.5 var(--serif,serif);letter-spacing:5px;padding-left:5px;color:#cfaa6c;text-shadow:0 1px 1px #1a0f09}
+.book-crest{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;width:58px;height:58px;margin:17px 0 15px;border:1px solid #ad804b;border-radius:50%;color:#cba069;font:19px/1 Georgia,serif;background:linear-gradient(90deg,transparent calc(50% - .5px),#ae824b88 50%,transparent calc(50% + .5px)),linear-gradient(0deg,transparent calc(50% - .5px),#ae824b88 50%,transparent calc(50% + .5px));box-shadow:0 0 0 3px #472913,0 0 0 4px #aa7f434f,inset 0 1px 5px #26150d;transform:rotate(-7deg)}
+.book-title{position:relative;font:700 28px/1.6 var(--serif,"Songti SC",SimSun,serif);letter-spacing:5px;padding-left:5px;text-align:center;color:#e6c792;text-shadow:0 1px 0 #29160e,0 -1px 0 #f4dbac66,1px 2px 2px #1c0f0a99}
+.book-flourish{position:relative;display:flex;align-items:center;gap:10px;margin:9px 0 10px;color:#ba8a4e;font-size:12px;line-height:1}
+.book-flourish:before,.book-flourish:after{content:"";width:35px;height:1px;background:linear-gradient(90deg,transparent,#b98a4d)}
+.book-flourish:after{transform:rotate(180deg)}
+.book-invitation{position:relative;margin-top:auto;font:11px/1.5 var(--serif,serif);letter-spacing:1px;color:#d5b581;text-shadow:0 1px 1px #1c1009}
+.book-corner{position:absolute;width:20px;height:20px;border:2px solid #b78d51;filter:drop-shadow(0 1px 1px #29150d);opacity:.8}
+.book-corner:after{content:"";position:absolute;inset:4px;border:1px solid #bd955b}
+.book-corner.top-left{top:14px;left:29px;border-right:0;border-bottom:0;border-radius:3px 0 0}
+.book-corner.top-right{top:14px;right:13px;border-left:0;border-bottom:0;border-radius:0 3px 0 0}
+.book-corner.bottom-left{bottom:14px;left:29px;border-right:0;border-top:0;border-radius:0 0 0 3px}
+.book-corner.bottom-right{bottom:14px;right:13px;border-left:0;border-top:0;border-radius:0 0 3px}
+.chronicle-book:hover{transform:translateY(-7px) rotate(-1deg);filter:drop-shadow(12px 22px 14px #120b08aa)}
+.chronicle-book:hover .book-cover{transform:rotateY(-9deg)}
+.chronicle-book:focus-visible{outline:3px solid #f0d396;outline-offset:10px;border-radius:6px;transform:translateY(-5px) rotate(-1deg)}
+@media(max-width:600px){.beasts-actions:has(.chronicle-book){justify-content:center;gap:20px 26px}.chronicle-book{margin:4px calc((100% - 236px)/2) 15px}.beasts-actions:has(.chronicle-book)>.text-link{font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){.chronicle-book,.book-cover{transition:none}.chronicle-book:hover,.chronicle-book:focus-visible{transform:rotate(-3deg)}.chronicle-book:hover .book-cover{transform:none}}
