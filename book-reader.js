@@ -1,3 +1,4 @@
+import {paperGeometry,paperEase} from './paper-geometry.mjs?v=1';
 const originalMain=document.querySelector('body>main');
 const originals={header:document.querySelector('body>header'),main:originalMain,footer:document.querySelector('body>footer')};
 const entries=[];const byId=new Map();const cardLookup=new Map();
@@ -92,12 +93,78 @@ function openEntry(id,page=0,push=false,last=false){
  if(entry.kind==='text')resizePages();if(last){pageIndex=pageCount-1;if(entry.kind==='text')resizePages();else if(entry.kind==='cards')makeCards();else if(entry.kind==='art')makeArt();}
  if(push){history.pushState({bookEntry:id,bookPage:pageIndex},'','#'+id);title.tabIndex=-1;title.focus({preventScroll:true});}updateControls();
 }
-function turn(action,direction){
- if(busy)return;if(reduced.matches){action();return;}
- const sheet=document.createElement('div');sheet.className='reader-flip-sheet'+(direction<0?' reverse':'');sheet.setAttribute('aria-hidden','true');sheet.inert=true;
- const source=window.matchMedia('(max-width:760px)').matches&&!book.classList.contains('is-reading')?tocPage:readingPage;const copy=cleanClone(source);copy.querySelectorAll('iframe').forEach(f=>{const poster=document.createElement('div');poster.style.cssText='height:100%;background:#ddc498';f.replaceWith(poster);});copy.querySelectorAll('[autofocus]').forEach(e=>e.removeAttribute('autofocus'));sheet.append(copy);book.append(sheet);busy=true;action();
- let done=false;const finish=()=>{if(done)return;done=true;sheet.remove();busy=false;};sheet.addEventListener('animationend',finish,{once:true});window.setTimeout(finish,700);
+let finishTurn=null;
+// Snapshots are temporary visual layers. The complete live page stays in the reader.
+function pageSnapshot(source){
+ const copy=cleanClone(source);
+ for(const [i,frame] of [...source.querySelectorAll('iframe')].entries()){
+  const target=copy.querySelectorAll('iframe')[i];if(!target)continue;
+  const surface=document.createElement('div');surface.className='reader-frame-snapshot';
+  try{
+   const doc=frame.contentDocument,original=doc.querySelector('body>main'),inner=cleanClone(original);
+   const from=[original,...original.querySelectorAll('*')],to=[inner,...inner.querySelectorAll('*')];
+   for(let n=0;n<from.length;n++){
+    const style=frame.contentWindow.getComputedStyle(from[n]);
+    for(const key of ['display','box-sizing','position','float','clear','width','height','min-width','min-height','max-width','max-height','margin','padding','border','border-radius','background','background-size','background-position','color','font','font-family','font-size','font-weight','line-height','letter-spacing','text-align','text-decoration','text-indent','white-space','overflow','overflow-wrap','grid-template-columns','grid-template-rows','gap','align-items','justify-content','flex','flex-direction','object-fit','opacity','box-shadow','list-style','vertical-align'])to[n].style.setProperty(key,style.getPropertyValue(key));
+    if(from[n].tagName==='CANVAS'){const img=document.createElement('img');img.src=from[n].toDataURL();img.style.cssText=to[n].style.cssText;img.width=from[n].width;img.height=from[n].height;to[n].replaceWith(img);}
+   }
+   inner.style.transform=`translateY(${-frame.contentWindow.scrollY}px)`;surface.append(inner);
+  }catch{surface.style.background='url(assets/contract-parchment.svg) #eedcb5';}
+  target.replaceWith(surface);
+ }
+ copy.querySelectorAll('script,link[rel="stylesheet"],[autofocus]').forEach(e=>{if(e.hasAttribute('autofocus'))e.removeAttribute('autofocus');else e.remove();});
+ copy.setAttribute('aria-hidden','true');copy.inert=true;return copy;
 }
+function turn(action,direction){
+ if(busy)return;if(reduced.matches||!Element.prototype.animate){action();return;}
+ const mobile=window.matchMedia('(max-width:760px)').matches;
+ const oldSource=mobile&&!book.classList.contains('is-reading')?tocPage:readingPage;
+ const before=direction<0?pageSnapshot(oldSource):null;
+ const oldRect=oldSource.getBoundingClientRect(),bookRect=book.getBoundingClientRect();
+ const oldWidth=oldRect.width||oldSource.clientWidth,oldHeight=oldRect.height||oldSource.clientHeight;
+ const outgoing=direction>0?pageSnapshot(oldSource):null;
+ busy=true;
+ try{action();}catch(error){busy=false;throw error;}
+ const source=mobile&&!book.classList.contains('is-reading')?tocPage:readingPage;
+ const rect=direction>0?oldRect:source.getBoundingClientRect();
+ const width=rect.width||oldWidth,height=rect.height||oldHeight;
+ const left=rect.left-bookRect.left-book.clientLeft,top=rect.top-bookRect.top-book.clientTop;
+ const count=mobile?12:18,duration=mobile?740:860,steps=48;
+ const sheet=document.createElement('div');sheet.className='reader-flip-sheet'+(direction<0?' reverse':'');sheet.setAttribute('aria-hidden','true');sheet.inert=true;
+ const bounds=`left:${left}px;top:${top}px;width:${width}px;height:${height}px;`;
+ sheet.style.cssText=bounds;
+ const shadow=document.createElement('div');shadow.className='reader-turn-shadow';shadow.style.cssText=bounds;shadow.setAttribute('aria-hidden','true');
+ let underlay=null;
+ if(before){underlay=document.createElement('div');underlay.className='reader-paper-underlay';underlay.style.cssText=bounds;underlay.setAttribute('aria-hidden','true');before.style.cssText=`width:${width}px;height:${height}px;`;underlay.append(before);book.append(underlay);}
+ const snapshot=outgoing||pageSnapshot(source);
+ const frames=Array.from({length:steps+1},(_,i)=>{const t=i/steps;return {t,shape:paperGeometry(direction>0?paperEase(t):1-paperEase(t),width,count)};});
+ const animations=[];
+ for(let i=0;i<count;i++){
+  const strip=document.createElement('div');strip.className='reader-paper-strip';strip.style.width=(width/count+.6)+'px';
+  const front=document.createElement('div');front.className='reader-paper-face reader-paper-front';
+  const content=snapshot.cloneNode(true);content.classList.add('reader-paper-copy');content.style.cssText=`left:${-i*width/count}px;width:${width}px;height:${height}px;`;front.append(content);
+  const back=document.createElement('div');back.className='reader-paper-face reader-paper-back';back.style.backgroundPosition=`${-i*width/count}px 0`;back.style.backgroundSize=`${width}px ${height}px,300px 300px`;
+  const shade=document.createElement('div');shade.className='reader-paper-shading';shade.style.width=(width/count)+'px';strip.append(front,back,shade);sheet.append(strip);
+  animations.push({node:strip,keyframes:frames.map(({t,shape})=>({offset:t,transform:'matrix3d('+shape.strips[i].matrix.map(n=>+n.toFixed(6)).join(',')+')'}))});
+  animations.push({node:shade,keyframes:frames.map(({t,shape})=>({offset:t,opacity:shape.strips[i].shade}))});
+  const fade=direction>0?[{opacity:1,offset:0},{opacity:1,offset:.86},{opacity:0,offset:1}]:[{opacity:0,offset:0},{opacity:1,offset:.12},{opacity:1,offset:1}];
+  animations.push({node:front,keyframes:fade},{node:back,keyframes:fade});
+ }
+ book.append(shadow,sheet);book.classList.add('is-turning');
+ let done=false,timer;const running=[];
+ const finish=()=>{if(done)return;done=true;clearTimeout(timer);for(const animation of running)animation.cancel();sheet.remove();shadow.remove();underlay?.remove();book.classList.remove('is-turning');busy=false;finishTurn=null;};finishTurn=finish;
+ try{
+  const options={duration,easing:'linear',fill:'both'};
+  for(const {node,keyframes} of animations)running.push(node.animate(keyframes,options));
+  running.push(shadow.animate(frames.map(({t,shape})=>({offset:t,opacity:Math.sin(Math.PI*t)*.42,transform:`scaleX(${.38+.62*Math.abs(shape.tip.x/width)})`})),options));
+  // A shared clock keeps adjacent pieces joined; the 3D container never fades/flattens.
+  const start=document.timeline?.currentTime;if(start!=null)for(const animation of running)animation.startTime=start;
+  Promise.all(running.map(animation=>animation.finished)).then(finish,finish);
+  timer=window.setTimeout(finish,duration+160);
+ }catch{finish();}
+}
+window.addEventListener('resize',()=>finishTurn?.());
+reduced.addEventListener('change',()=>{if(reduced.matches)finishTurn?.();});
 function advance(direction){
  if(!current){turn(()=>openEntry(entries[0].id,0,true),1);return;}
  const nextPage=pageIndex+direction;
@@ -106,6 +173,7 @@ function advance(direction){
 }
 function goToc(){if(!current)return;turn(()=>{showFrontispiece();history.pushState({bookEntry:null},'',location.pathname+location.search);const heading=tocPage.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true});},-1);}
 function route(){
+ finishTurn?.();
  const hash=decodeURIComponent(location.hash.slice(1));const card=cardLookup.get(hash);
  if(card){const per=viewport.clientWidth<340||viewport.clientHeight<330?1:2;openEntry(card.entry,Math.floor(card.index/per));return;}
  if(byId.has(hash)){openEntry(hash,history.state?.bookPage||0);return;}
