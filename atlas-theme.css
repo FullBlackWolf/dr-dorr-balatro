@@ -1,0 +1,90 @@
+/* A working map inside a leather-bound family atlas. Interaction geometry is unchanged. */
+body.beasts-atlas{--paper:#ead5ac;--light:#f4e6c8;--ink:#3c2c1e;--muted:#70583d;--line:#aa8653;--gold:#dcb977;--dark:#2c1b13;padding:clamp(8px,1.8vw,26px);background:radial-gradient(ellipse at 35% 0,#ab6c3433,transparent 65%),url('assets/book-leather.svg') repeat,#402617;color:#3c2c1e}
+body.beasts-atlas>.top{position:sticky;top:12px;z-index:40;max-width:1440px;margin:0 auto;border:1px solid #ad814b;border-radius:5px;background:linear-gradient(90deg,#170d0966,transparent 35%,#170d0944),url('assets/book-leather.svg'),#57331f;box-shadow:inset 0 0 0 4px #c4974d14,0 6px 16px #170b0866}
+body.beasts-atlas .top-inner{width:calc(100% - 42px);min-height:76px;padding-block:12px}
+body.beasts-atlas .top .site-title{font-size:19px;letter-spacing:.18em;color:#ecd098;text-shadow:0 2px 2px #1b0e08}
+body.beasts-atlas .top nav{gap:9px 22px;font-size:14px}
+body.beasts-atlas .top nav a{color:#e5c795;text-underline-offset:6px}
+body.beasts-atlas .top nav a:hover{color:#fff0cd}
+body.beasts-atlas>main{position:relative;isolation:isolate;max-width:1400px;margin:20px auto 0;padding-bottom:52px;border:1px solid #9c7b49;background:linear-gradient(90deg,#82522d29,transparent 3%,#fff3d319 47%,#a7773d26 50%,transparent 54%,transparent 97%,#82522d29),url('assets/contract-parchment.svg'),#ead6af;box-shadow:inset 5px 0 8px #72471f26,inset -5px 0 8px #72471f26,5px 3px 0 -1px #c6ab7e,8px 5px 0 -2px #332016,0 18px 30px #160c0866}
+body.beasts-atlas .wrap{width:min(1320px,calc(100% - 72px))}
+body.beasts-atlas .masthead{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:56px clamp(30px,5vw,72px) 48px;border-bottom:3px double #ae8448;background:radial-gradient(ellipse at 80% 0,#bf8b4326,transparent 70%),url('assets/book-leather.svg'),#59351f;color:#edcf95}
+body.beasts-atlas .masthead:before{content:"";position:absolute;inset:13px;z-index:-1;border:1px solid #b68a4d88;outline:1px dashed #bd94504d;outline-offset:-5px;pointer-events:none}
+body.beasts-atlas .masthead:after{content:"";position:absolute;z-index:-1;right:48px;top:35px;width:210px;height:210px;background:url('assets/atlas-compass.svg') center/contain no-repeat;opacity:.7;transform:rotate(9deg);pointer-events:none}
+body.beasts-atlas .masthead .eyebrow{font-size:12px;color:#d5af75;letter-spacing:.23em}
+body.beasts-atlas .masthead h1{max-width:calc(100% - 210px);margin:22px 0 23px;font-size:clamp(38px,5.1vw,72px);line-height:1.25;color:#ecd09a;text-shadow:0 2px 4px #1d0f09,0 -1px #fff2cc4d}
+body.beasts-atlas .masthead .lead{max-width:min(850px,calc(100% - 180px));color:#dbc29c;line-height:1.95;font-size:16px}
+body.beasts-atlas .map-section{margin-top:38px}
+body.beasts-atlas .section-line{padding-bottom:17px;margin-bottom:23px;border-bottom:3px double #a47d48}
+body.beasts-atlas .section-line h2{color:#654023;text-shadow:0 1px #fff0cc;letter-spacing:.08em}
+body.beasts-atlas .btn,body.beasts-atlas .zoom button{padding:7px 15px;border:1px solid #b49157;border-radius:2px;background:linear-gradient(#edd4a1,#d5af6e);color:#55391e;box-shadow:inset 0 0 0 2px #7e57241a;font-size:14px}
+body.beasts-atlas .btn:hover,body.beasts-atlas .zoom button:hover{background:#f5dfa7;border-color:#8f662f}
+body.beasts-atlas .map-shell{border:3px double #c19c63;border-radius:3px;background:#3b251b;box-shadow:0 8px 20px #5c391d33,inset 0 0 0 6px #c297511f}
+body.beasts-atlas .map-bar,body.beasts-atlas .map-key{padding:13px 17px;background:linear-gradient(#39271eaa,#24180fbb),url('assets/book-leather.svg');color:#ead2a6;border-color:#ab8048;gap:9px 15px}
+body.beasts-atlas .map-bar{border-bottom:1px solid #b48a514d;font-size:14px}
+body.beasts-atlas .map-bar select{padding:6px 10px;background:#5a3d29;color:#ffe9bb;border:1px solid #aa814c;border-radius:2px;max-width:100%}
+body.beasts-atlas .zoom button{padding:4px 10px;color:#efd6a3;background:#5b3a25;border-color:#a17b43}
+body.beasts-atlas .zoom button:hover{color:#3c2a1a;background:#dec18b}
+body.beasts-atlas .map-scroll{scrollbar-color:#987240 #362a1d;outline-offset:5px}
+body.beasts-atlas .map-key{border-top:1px solid #b48a514d;font-size:12px}
+body.beasts-atlas .map-preview{position:relative;margin-top:20px;padding:20px 24px;border:1px solid #ac8853;border-left:4px solid #86623a;background:url('assets/handled-pawprints.svg') right top/600px auto no-repeat,url('assets/contract-parchment.svg'),#f0dfbb;box-shadow:3px 4px 0 -1px #cfb48377;line-height:1.85}
+body.beasts-atlas .map-preview strong{color:#704b2b;letter-spacing:.05em}
+body.beasts-atlas .reading-section{position:relative;isolation:isolate;margin-top:64px;padding:32px 0 0;border-top:1px solid #a37c48}
+body.beasts-atlas .count{padding:5px 15px;border:1px solid #ad854d;color:#845936;background:#b68b4121;font-size:14px;border-radius:1px}
+body.beasts-atlas .section-copy{font-size:15px;line-height:1.9;color:#765d40}
+body.beasts-atlas .filter-row{gap:10px 13px;margin:24px 0 20px;font-size:14px;color:#6e5032}
+body.beasts-atlas input[type=search],body.beasts-atlas select{padding:8px 11px;background:#f8edcf;border-color:#ae8d58;border-radius:2px;color:#543d28;box-shadow:inset 1px 2px 4px #926e3614}
+body.beasts-atlas .country-list{gap:15px 18px}
+body.beasts-atlas .country{position:relative;border:1px solid #ac885580;border-left:4px solid var(--region);border-radius:2px;background:url('assets/contract-parchment.svg'),#f3e3c2;box-shadow:2px 3px 0 -1px #cbb17d88}
+body.beasts-atlas .country summary{padding:14px 15px;color:#654329;line-height:1.7}
+body.beasts-atlas .country summary::marker,body.beasts-atlas .card-row summary::marker{color:#a0773b}
+body.beasts-atlas .country[open]{background:url('assets/handled-pawprints.svg') right top/440px auto no-repeat,url('assets/contract-parchment.svg'),#f7eacb;box-shadow:0 5px 12px #69451f1a}
+body.beasts-atlas .country-body{padding:4px 17px 19px}
+body.beasts-atlas .country dl{gap:7px 10px;font-size:14px;line-height:1.8}
+body.beasts-atlas .country dt{color:#866038}
+body.beasts-atlas .country-card-links{padding-top:12px;border-top:1px solid #b4945c55;line-height:1.9}
+body.beasts-atlas #campaigns{width:calc(100% - 32px);padding:38px clamp(18px,3vw,42px);border:1px solid #a96d3f;border-radius:2px;background:radial-gradient(ellipse at 85% 0,#8b36242e,transparent 65%),url('assets/prophecy-embers.svg') repeat,#2d1913;color:#edd8b5;box-shadow:inset 0 0 0 5px #c48d4212,0 6px 19px #4c291c2b}
+body.beasts-atlas #campaigns>.section-line{border-color:#b17e45}
+body.beasts-atlas #campaigns>.section-line h2{color:#edcc95;text-shadow:0 2px 3px #170b08}
+body.beasts-atlas #campaigns>.eyebrow{color:#dca36e}
+body.beasts-atlas #campaigns>.campaign-note{color:#cdb190}
+body.beasts-atlas .jump-links{gap:10px 16px;padding-bottom:20px;border-bottom:1px solid #ac7a444d;line-height:1.8}
+body.beasts-atlas .jump-links a{color:#e2b980;text-underline-offset:6px;font-size:14px}
+body.beasts-atlas .campaign-list{gap:28px}
+body.beasts-atlas .campaign{position:relative;isolation:isolate;padding:clamp(20px,2.7vw,34px);border:1px solid #b3935e;border-left:5px solid #8f4934;border-radius:2px;background:url('assets/contract-parchment.svg'),#eddbb5;color:#493322;box-shadow:4px 5px 0 -2px #aa8e5888,0 7px 14px #12090644}
+body.beasts-atlas .campaign:nth-child(4n+2){border-left-color:#ac883c}
+body.beasts-atlas .campaign:nth-child(4n+3){border-left-color:#64747c}
+body.beasts-atlas .campaign:nth-child(4n){border-left-color:#73734b}
+body.beasts-atlas .campaign h3{padding-bottom:13px;margin-bottom:17px;border-bottom:1px solid #b08a5555;color:#70472a;letter-spacing:.04em}
+body.beasts-atlas .campaign-date{color:#8c613b;font-size:12px;letter-spacing:.06em}
+body.beasts-atlas .campaign-layout{gap:25px}
+body.beasts-atlas .campaign li{font-size:15px;line-height:1.85}
+body.beasts-atlas .strategy canvas,body.beasts-atlas .strategy img{border:2px solid #a58450;box-shadow:0 3px 8px #57361633}
+body.beasts-atlas .strategy figcaption{margin-top:11px;color:#7b5b3a;font-size:12px;line-height:1.85}
+body.beasts-atlas .story-art{padding:11px 11px 15px;border:1px solid #b2925c;background:#f6e9ca;box-shadow:2px 3px 0 -1px #bea06c;transform:rotate(-.3deg)}
+body.beasts-atlas .story-art img{border:1px solid #ab8e5d;background:#38251b}
+body.beasts-atlas .story-art figcaption{padding:10px 7px 0;color:#785b3c;font-size:14px;line-height:1.8}
+body.beasts-atlas #portraits{padding:32px 25px;border:1px solid #ae8f5c;background:radial-gradient(ellipse at 50% 0,#fff9df77,transparent 70%),url('assets/contract-parchment.svg'),#e9d5b0;box-shadow:inset 0 0 0 5px #aa85441a}
+body.beasts-atlas .portrait{padding:11px 11px 16px;border:1px solid #b49a6d;border-radius:3px;background:#f5e9cd;box-shadow:0 3px 8px #79512719}
+body.beasts-atlas .portrait img{border:1px solid #9c7d49;border-radius:45% 45% 2px 2px;box-shadow:0 3px 8px #79512733}
+body.beasts-atlas .portrait figcaption{padding:14px 5px 0;color:#765a3a;line-height:1.85;font-size:14px}
+body.beasts-atlas .portrait strong{margin-bottom:5px;color:#704629}
+body.beasts-atlas #cards{padding-top:35px}
+body.beasts-atlas .card-list{gap:12px}
+body.beasts-atlas .card-row{border:1px solid #b49663;border-radius:2px;background:url('assets/contract-parchment.svg'),#f2e1bf;box-shadow:2px 3px 0 -1px #c9ae7e66}
+body.beasts-atlas .card-row summary{padding:15px 18px;color:#65462a;line-height:1.8}
+body.beasts-atlas .card-meta{color:#8b6540}
+body.beasts-atlas .card-row[open]{background:#f8edcf}
+body.beasts-atlas .card-body{padding:5px 19px 20px;gap:18px}
+body.beasts-atlas .card-body img{padding:3px;border:1px solid #aa8a53;background:#e6cfa1;box-shadow:2px 3px 6px #69401e2b}
+body.beasts-atlas .card-body p{font-size:14px;line-height:1.9}
+body.beasts-atlas .card-body ul{margin-block:10px;font-size:14px}
+body.beasts-atlas .faith-plates figure{padding:12px;border:1px solid #b29a69;background:#f3e6c8}
+body.beasts-atlas .faith-plates img{border-radius:30% 30% 2px 2px}
+body.beasts-atlas section[id],body.beasts-atlas details[id]{scroll-margin-top:110px}
+body.beasts-atlas>footer.wrap{max-width:1440px;width:100%;margin:16px auto 0!important;padding:25px 32px;border:1px solid #a97e48;border-radius:3px;background:linear-gradient(#1c100744,#1c100777),url('assets/book-leather.svg'),#57331f;color:#d2b991;line-height:2;font-size:14px}
+body.beasts-atlas>footer a{color:#ead1a0}
+body.beasts-atlas :focus-visible{outline-color:#b07834}
+body.beasts-atlas .top :focus-visible,body.beasts-atlas #campaigns>.jump-links a:focus-visible{outline-color:#f0c989}
+@media(max-width:900px){body.beasts-atlas .wrap{width:calc(100% - 42px)}body.beasts-atlas .masthead{width:100%;padding:40px 31px}body.beasts-atlas .masthead:after{right:25px;top:40px;width:150px;height:150px}body.beasts-atlas .masthead h1{max-width:calc(100% - 130px);font-size:44px}body.beasts-atlas .masthead .lead{max-width:calc(100% - 100px);font-size:14px}body.beasts-atlas .top nav{gap:8px 16px;font-size:12px}body.beasts-atlas #campaigns{width:calc(100% - 20px)}}
+@media(max-width:650px){body.beasts-atlas{padding:8px}body.beasts-atlas>.top{position:static}body.beasts-atlas .top-inner{width:calc(100% - 32px);padding-block:15px}body.beasts-atlas .top nav{gap:8px 14px;line-height:1.9}body.beasts-atlas>main{margin-top:12px;padding-bottom:30px}body.beasts-atlas .wrap{width:calc(100% - 30px)}body.beasts-atlas .masthead{width:100%;padding:35px 25px 30px}body.beasts-atlas .masthead:after{top:20px;right:20px;width:85px;height:85px;opacity:.4}body.beasts-atlas .masthead h1{max-width:100%;padding-top:30px;font-size:clamp(32px,8vw,45px);line-height:1.4}body.beasts-atlas .masthead .eyebrow{font-size:10px;max-width:65%;letter-spacing:.1em}body.beasts-atlas .masthead .lead{max-width:100%;font-size:13px}body.beasts-atlas .section-line h2{font-size:24px;line-height:1.5}body.beasts-atlas .map-bar,body.beasts-atlas .map-key{padding:11px;font-size:12px}body.beasts-atlas .map-bar select{max-width:100%;width:100%}body.beasts-atlas .map-preview{padding:17px;font-size:14px}body.beasts-atlas .reading-section{margin-top:40px}body.beasts-atlas .filter-row{font-size:13px}body.beasts-atlas .country-list{grid-template-columns:1fr}body.beasts-atlas .country summary{font-size:15px;padding:13px}body.beasts-atlas #campaigns{width:calc(100% - 14px);padding:27px 13px}body.beasts-atlas .campaign{padding:19px 15px}body.beasts-atlas .campaign-layout{grid-template-columns:1fr;gap:20px}body.beasts-atlas .campaign h3{font-size:20px}body.beasts-atlas .campaign li{font-size:14px}body.beasts-atlas .jump-links{font-size:13px;gap:9px 15px}body.beasts-atlas #portraits{padding:25px 15px}body.beasts-atlas .portrait-list{grid-template-columns:1fr;gap:17px}body.beasts-atlas .portrait{display:grid;grid-template-columns:105px 1fr;gap:14px;padding:10px;align-items:center}body.beasts-atlas .portrait figcaption{padding:0;font-size:13px}body.beasts-atlas .card-row summary{padding:13px;font-size:14px}body.beasts-atlas .card-body{padding:5px 13px 18px;gap:13px}body.beasts-atlas section[id],body.beasts-atlas details[id]{scroll-margin-top:16px}body.beasts-atlas>footer.wrap{padding:22px;font-size:13px}}
