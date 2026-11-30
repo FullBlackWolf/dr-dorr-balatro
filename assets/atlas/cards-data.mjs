@@ -157,10 +157,11 @@ export const cards = [
     "caption": "效忠金狮王庭的赤龙骑士",
     "places": [
       "lion",
-      "wdragon"
+      "wdragon",
+      "sphinx"
     ],
     "campaign": "grain",
-    "story": "赤褐龙骑以金狮封臣身份护送第三车。他的龙型与故乡未定；炉翼国只作驻使联络点。"
+    "story": "赤褐龙骑以金狮封臣身份护送第三车。他的龙型与故乡未定；炉翼国是驻使联络点。战车前黑白斯芬克斯的拉扯另见两面国条目。"
   },
   {
     "id": "diamonds_Q",
