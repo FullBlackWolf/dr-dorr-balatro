@@ -1,0 +1,26 @@
+:root{--site-gutter:clamp(18px,3vw,64px);--site-width:min(1800px,calc(100% - var(--site-gutter)*2));--frame-pad:clamp(22px,3.5vw,64px)}
+.density .wrap,.density #overview,.density #download,.density #chronicle>.section{width:var(--site-width)}
+.density #overview,.density #download,.density #chronicle>.section{padding-inline:var(--frame-pad)}
+.density .feature-split>*,.density .overview-grid>*,.density .download-section>*,.density .beasts-chapters>*,.density .section-heading>*{min-width:0}
+.density main img{max-width:100%}
+.density .section-heading h2,.density .feature-copy,.density .overview-copy,.density .download-card{overflow-wrap:break-word}
+.density #chronicle .beasts-alliance{width:min(100%,calc((100svh - 10rem)*1.5 + 28px));max-width:100%;margin:30px auto;transform:none}
+.density #chronicle .beasts-alliance .lore-image{width:100%;aspect-ratio:auto;background:transparent}
+.density #chronicle .beasts-alliance .lore-image img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;background:transparent}
+.density #chronicle .beasts-alliance figcaption{max-width:80ch;margin-inline:auto}
+.density .table-wrap{max-width:100%;overflow-x:auto}
+.density .atlas-embedded .wrap{width:100%}
+.density section[id]{scroll-margin-top:104px}
+.density .image-dialog{width:min(1500px,calc(100% - 28px));max-height:calc(100svh - 24px)}
+.density .image-dialog img{max-height:calc(100svh - 9rem);height:auto}
+body.beasts-atlas{padding:0}
+body.beasts-atlas>.top,body.beasts-atlas>main,body.beasts-atlas>footer.wrap{width:var(--site-width);max-width:1800px}
+body.beasts-atlas>.top{margin:18px auto 0}
+body.beasts-atlas .wrap{width:calc(100% - var(--frame-pad)*2)}
+body.beasts-atlas .top-inner{width:calc(100% - 36px)}
+body.beasts-atlas .masthead{width:100%}
+body.beasts-atlas .campaign-layout>*{min-width:0}
+@media(min-width:801px) and (max-width:1100px){.density #overview .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.density #overview .overview-grid>a:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}}
+@media(max-width:1000px){.density .feature-split,.density .download-section{grid-template-columns:minmax(0,1fr)}.density .hero-layout{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:28px;padding-block:32px}.density .beasts-hero{width:min(100%,760px);margin-inline:auto}.density #foresight .feature-copy{width:100%}.density #download .seven-sanctuary{grid-column:1}.density #download .download-card{max-width:760px;width:100%;margin-inline:auto}}
+@media(max-width:650px){:root{--site-gutter:14px;--frame-pad:21px}.density #overview .overview-grid,.density #overview .overview-grid>a:last-child{display:grid;grid-template-columns:minmax(0,1fr)}.density #chronicle .beasts-alliance{width:100%;padding:8px 8px 13px}.density #chronicle .beasts-alliance figcaption{padding-inline:3px}.density #overview .section-heading{padding-top:88px}.density #download .seven-sanctuary{padding-inline:20px}.density .beasts-actions{max-width:100%;gap:24px}.density .nav{gap:12px}.density section[id]{scroll-margin-top:90px}body.beasts-atlas .masthead{width:100%;padding-inline:25px}body.beasts-atlas .wrap{width:calc(100% - 26px)}body.beasts-atlas .top-inner{width:calc(100% - 26px)}body.beasts-atlas>.top{margin-top:10px}body.beasts-atlas #campaigns{width:calc(100% - 14px)}}
+@media(min-width:1001px) and (max-height:760px){.density #foresight .section-heading{min-height:0;padding-block:26px}.density #download .seven-sanctuary{min-height:300px}.density #foresight .section-heading h2{font-size:clamp(32px,3.2vw,46px)}}
