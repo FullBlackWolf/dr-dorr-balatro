@@ -19,11 +19,16 @@
   },
   "catalogueKeys": 2824,
   "ready": [
+    "en",
+    "pt",
+    "es",
+    "de",
+    "fr",
+    "it",
     "zh-CN",
-    "zh-TW",
-    "en"
+    "zh-TW"
   ],
-  "pending": 225,
+  "pending": 220,
   "checklist": [
     {
       "item": "Original text and images retained",
@@ -55,5 +60,24 @@
     "i18n-runtime.json",
     "i18n-reader-regression.json",
     "i18n-atlas-regression.json"
-  ]
+  ],
+  "additionalLanguageRelease": {
+    "catalogueEntries": {
+      "fr": 2824,
+      "de": 2824,
+      "es": 2824,
+      "pt": 2824,
+      "it": 2824
+    },
+    "interface": "43 manually revised interface entries per language",
+    "narrative": "Core story passages rewritten; ambiguous religious and succession terminology retranslated in full context",
+    "tarot": "Official game terminology cross-checked; Roman numeral labels corrected",
+    "unavailable": [
+      "ja",
+      "ko"
+    ],
+    "unavailableReason": "Translation service returned HTTP 429. Incomplete drafts were not published.",
+    "runtimeReport": "additional-languages-runtime.json",
+    "visualLimit": "Native preview window closed before visual checks could complete; DOM and source preservation checks passed."
+  }
 }

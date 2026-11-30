@@ -2,7 +2,7 @@
  'use strict';
  const script=document.currentScript,base=new URL('.',script.src),storageKey='dr-dorr-balatro:locale:v1';
  const records=new WeakMap(),attributeRecords=new WeakMap(),memo=new Map();
- let registry=[],strings={},locale='zh-CN',matcher=null,observer,dialog,trigger,readyResolve;
+ let registry=[],strings={},layout={},locale='zh-CN',matcher=null,observer,dialog,trigger,readyResolve;
  const ready=new Promise(resolve=>readyResolve=resolve);
  const ignored='script,style,noscript,code,pre,[translate="no"],[data-i18n-ignore],.reader-flip-sheet,.reader-paper-underlay';
  function t(value){
@@ -55,14 +55,14 @@
   dialog.showModal();dialog.querySelector('input').focus();
  }
  async function load(){
-  try{const response=await fetch(new URL('i18n/languages.json?v=1',base));if(!response.ok)throw Error('Language catalogue unavailable');registry=(await response.json()).languages;try{const names=new Intl.DisplayNames(['zh-CN'],{type:'language'});registry.forEach(row=>row.chinese=names.of(row.code));}catch{}const requested=chosen(),row=registry.find(item=>item.code===requested&&item.status==='ready');locale=row?.code||'zh-CN';
-   if(locale!=='zh-CN'){const response=await fetch(new URL('i18n/'+encodeURIComponent(locale)+'.json?v=1',base));if(!response.ok)throw Error('Language catalogue unavailable');strings=(await response.json()).strings;const keys=Object.keys(strings).filter(key=>key.length>1&&/[\u3400-\u9fff]/u.test(key)).sort((a,b)=>b.length-a.length);matcher=keys.length?new RegExp(keys.map(key=>key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gu'):null;}
+  try{const response=await fetch(new URL('i18n/languages.json?v=2',base));if(!response.ok)throw Error('Language catalogue unavailable');registry=(await response.json()).languages;try{const names=new Intl.DisplayNames(['zh-CN'],{type:'language'});registry.forEach(row=>row.chinese=names.of(row.code));}catch{}const requested=chosen(),row=registry.find(item=>item.code===requested&&item.status==='ready');locale=row?.code||'zh-CN';
+   if(locale!=='zh-CN'){const response=await fetch(new URL('i18n/'+encodeURIComponent(locale)+'.json?v=2',base));if(!response.ok)throw Error('Language catalogue unavailable');const catalogue=await response.json();strings=catalogue.strings;layout=catalogue.layout||{};const keys=Object.keys(strings).filter(key=>key.length>1&&/[\u3400-\u9fff]/u.test(key)).sort((a,b)=>b.length-a.length);matcher=keys.length?new RegExp(keys.map(key=>key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gu'):null;}
    const current=registry.find(row=>row.code===locale);document.documentElement.lang=locale;document.documentElement.dir=current?.dir||'ltr';document.documentElement.dataset.locale=locale;
   }catch(error){locale='zh-CN';strings={};console.warn('Original language retained:',error.message);document.documentElement.lang='zh-CN';document.documentElement.dir='ltr';document.documentElement.dataset.locale='zh-CN';const notify=()=>announce('译文暂时无法载入，已保留中文原文。');if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',notify,{once:true});else notify();}
   readyResolve();
  }
  function boot(){
-  ready.then(()=>{translateTree(document.body);if(!locale.startsWith('zh'))for(const title of document.querySelectorAll('.chronicle-book .book-title'))title.textContent=t('四大家族编年史');document.title=t(document.title);for(const meta of document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]'))meta.content=t(meta.content);makePicker();
+  ready.then(()=>{translateTree(document.body);if(!locale.startsWith('zh'))for(const title of document.querySelectorAll('.chronicle-book .book-title'))title.textContent=t('四大家族编年史');const prophecy=document.getElementById('prophecy-title');if(prophecy&&Array.isArray(layout.prophecy)){prophecy.replaceChildren();for(const parts of layout.prophecy){const line=document.createElement('span');line.className='prophecy-title-line';for(const part of parts){if(typeof part==='string')line.append(document.createTextNode(part));else if(part&&typeof part.fire==='string'){const fire=document.createElement('span');fire.className='prophecy-fireword';fire.textContent=part.fire;line.append(fire);}}prophecy.append(line);}}document.title=t(document.title);for(const meta of document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]'))meta.content=t(meta.content);makePicker();
    observer=new MutationObserver(records=>{for(const record of records){if(record.type==='characterData')textNode(record.target);else if(record.type==='attributes')attributes(record.target);else for(const node of record.addedNodes)translateTree(node);}if(!trigger?.isConnected)makePicker();});observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['alt','title','aria-label','placeholder']});
   });
  }

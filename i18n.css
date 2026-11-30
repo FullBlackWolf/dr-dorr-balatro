@@ -17,3 +17,5 @@ html:not([lang^="zh"]) .artifact-name{max-width:100%;margin-top:12px;font-size:2
 html:not([lang^="zh"]) .artifact-hint{font-size:12px;line-height:1.6;letter-spacing:.025em;text-wrap:balance}
 @media(max-width:780px){html:not([lang^="zh"]) .beasts-actions:has(.artifact-link){grid-template-columns:repeat(2,minmax(0,1fr));max-width:580px;gap:28px}html:not([lang^="zh"]) .beasts-actions:has(.artifact-link)>.chronicle-book{grid-column:1/-1}html:not([lang^="zh"]) .artifact-name{font-size:19px}}
 @media(max-width:420px){html:not([lang^="zh"]) .beasts-actions:has(.artifact-link){grid-template-columns:minmax(0,1fr);max-width:280px;gap:30px}html:not([lang^="zh"]) .artifact-link{max-width:250px}}
+
+html:not([lang^="zh"]) .header .nav{flex-wrap:wrap}html:not([lang^="zh"]) .density #foresight .section-heading h2{text-wrap:balance;overflow-wrap:break-word}

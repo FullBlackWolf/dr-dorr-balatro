@@ -239,7 +239,7 @@
       "name": "português",
       "english": "Portuguese",
       "dir": "ltr",
-      "status": "pending"
+      "status": "ready"
     },
     {
       "code": "es",
@@ -273,7 +273,7 @@
       "name": "español",
       "english": "Spanish",
       "dir": "ltr",
-      "status": "pending"
+      "status": "ready"
     },
     {
       "code": "sm",
@@ -303,7 +303,7 @@
       "name": "Deutsch",
       "english": "German",
       "dir": "ltr",
-      "status": "pending"
+      "status": "ready"
     },
     {
       "code": "hr",
@@ -523,7 +523,7 @@
       "name": "français",
       "english": "French",
       "dir": "ltr",
-      "status": "pending"
+      "status": "ready"
     },
     {
       "code": "bg",
@@ -818,7 +818,7 @@
       "name": "italiano",
       "english": "Italian",
       "dir": "ltr",
-      "status": "pending"
+      "status": "ready"
     },
     {
       "code": "rm",

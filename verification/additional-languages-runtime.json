@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "fr: localized headings, artwork paths and cross-page choice",
+    "fr: every book entry translates before pagination",
+    "fr: all atlas records and translated searches remain available",
+    "de: localized headings, artwork paths and cross-page choice",
+    "de: every book entry translates before pagination",
+    "de: all atlas records and translated searches remain available",
+    "es: localized headings, artwork paths and cross-page choice",
+    "es: every book entry translates before pagination",
+    "es: all atlas records and translated searches remain available",
+    "pt: localized headings, artwork paths and cross-page choice",
+    "pt: every book entry translates before pagination",
+    "pt: all atlas records and translated searches remain available",
+    "it: localized headings, artwork paths and cross-page choice",
+    "it: every book entry translates before pagination",
+    "it: all atlas records and translated searches remain available"
+  ],
+  "residual": [],
+  "limits": "DOM integration with real data; geometry and rasterization stubbed. Native browser visual validation unavailable."
+}
