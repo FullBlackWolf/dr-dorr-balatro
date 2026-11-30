@@ -12,12 +12,12 @@ using System.Diagnostics;
 using System.Collections.Generic;
 [assembly:AssemblyTitle("dr.Dorr的小丑牌整合")]
 [assembly:AssemblyProduct("dr.Dorr的小丑牌整合")]
-[assembly:AssemblyVersion("2026.11.28.0")]
-[assembly:AssemblyFileVersion("2026.11.28.0")]
+[assembly:AssemblyVersion("2026.11.30.0")]
+[assembly:AssemblyFileVersion("2026.11.30.0")]
 
 public sealed class BundleEngine {
-    public const string Version = "2026.11.28";
-    public static readonly string[] ModNames = {"Steamodded","ForesightHUD","ManualJokerSlots","TagManager","PreorderCards","UncapHermit","JezzLatro 1.0","BeastsIceFire"};
+    public const string Version = "2026.11.30";
+    public static readonly string[] ModNames = {"Steamodded","ForesightHUD","ManualJokerSlots","TagManager","PreorderCards","UncapHermit","JezzLatro 1.0","BeastsIceFire","BeastsEpicJokers","BeastsEpicInterface"};
     public readonly string GameDir, ModsDir, StateDir;
     string StateFile { get { return Path.Combine(StateDir,"active.xml"); } }
     public BundleEngine(string game, string mods, string state) {

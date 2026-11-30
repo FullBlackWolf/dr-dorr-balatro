@@ -33,3 +33,10 @@ https://www.moddb.com/downloads/furry-balatro-10
 第三方组件及其图像的权利归各原作者，原有许可随文件保留。
 未附明确许可证的组件不能因此被视为已授予新的开源许可。
 本整合与 LocalThunk、Playstack 及各 Mod 原作者无官方关联。
+
+2026.11.30 新增内容
+BeastsEpicJokers 1.0.0：基于150张原版Joker分别改绘，图中英文取自冰与火之兽史诗，最终五张传奇使用已有信仰神祇图像。保持原牌效；基础Joker与Wee分离贴图。
+BeastsEpicInterface 1.0.0：参考用户创作的《蔷薇战争 · 如上如下》菜单与采样配器，制作游戏内羊皮纸/雕金/皮革界面与五首新的管弦乐。美术由Codex内置imagegen制作；未改变网站美术。
+新曲旋律、节奏与声部另行谱写，可编辑MIDI保存在制作项目中；未直接复用参考游戏音频或电影主题曲。
+采样音源：GeneralUser GS 2.0.3, S. Christian Collins；FluidSynth 2.6.3渲染，FFmpeg编码。
+音源许可随新增Mod的SOUND-LICENSE.txt保留，音色库与制作工具不打入游戏包。
