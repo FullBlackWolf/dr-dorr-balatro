@@ -1,0 +1,27 @@
+/* A covenant laid out on parchment, with ruled borders, signing lines and a wax seal. */
+#chronicle.beasts-story{padding:clamp(22px,3vw,44px) 0;background:linear-gradient(#160d0833,#160d0855),url('assets/book-leather.svg') repeat,#4e3020;border-block:1px solid #b68b52}
+#chronicle>.section{position:relative;isolation:isolate;width:min(1320px,calc(100% - 64px));padding:clamp(32px,5vw,76px);padding-bottom:156px;border:1px solid #b28c54;border-radius:2px;background:radial-gradient(ellipse at 0 0,#a6682c27,transparent 42%),radial-gradient(ellipse at 100% 100%,#85501f26,transparent 40%),url('assets/contract-parchment.svg'),#efdbb2;box-shadow:0 12px 36px #1d0f0977,inset 0 0 40px #a2733a38;color:#3c2b1e}
+#chronicle>.section:before,.beasts-gallery .world-record:before{content:"";position:absolute;inset:13px;z-index:-1;border:3px double #9c75488a;background:url('assets/covenant-signing.svg') no-repeat left 30px bottom 24px / min(56%,400px) auto;pointer-events:none}
+#chronicle>.section:after,.beasts-gallery .world-record:after{content:"";position:absolute;right:34px;bottom:25px;width:94px;height:120px;background:url('assets/covenant-seal.svg') center/contain no-repeat;pointer-events:none;transform:rotate(8deg)}
+#chronicle .section-heading{padding-bottom:22px;border-bottom:3px double #9f774b88}
+#chronicle .section-heading h2{font-family:var(--serif);color:#593b24;letter-spacing:.08em;text-shadow:0 1px #fff4d3}
+#chronicle .eyebrow{color:#855334}
+#chronicle blockquote{padding:12px 0 12px 22px;margin-bottom:36px;border-left:3px solid #8c4632;color:#563321;background:linear-gradient(90deg,#a77b3c12,transparent);font-family:var(--serif)}
+#chronicle .beasts-chapters{gap:22px 34px}
+#chronicle .beasts-chapters article{padding:20px 4px;border:0;border-top:1px solid #a47a4980;border-radius:0;background:none;box-shadow:none}
+#chronicle .beasts-chapters h3,#chronicle .beasts-faith h3{font-family:var(--serif);color:#723d29}
+#chronicle .beasts-chapters p,#chronicle .beasts-faith>p{color:#493622}
+#chronicle .beasts-faith{padding-top:25px;border-top:3px double #9f774b88}
+#chronicle .lore-image{border:1px solid #9e7949;border-radius:2px;box-shadow:0 3px 7px #62401833}
+#chronicle .beasts-faith-grid figcaption,#chronicle .beasts-alliance figcaption{color:#695036}
+#chronicle .beasts-faith-grid figcaption strong,#chronicle .beasts-alliance figcaption strong{color:#713b28}
+.beasts-gallery .world-record{position:relative;isolation:isolate;padding:clamp(25px,4vw,48px);padding-bottom:150px;margin-top:44px;border:1px solid #aa844e;border-radius:2px;background:radial-gradient(ellipse at 100% 0,#a66d3230,transparent 48%),url('assets/contract-parchment.svg'),#f0ddb7;box-shadow:0 5px 15px #4a2c1b26,inset 0 0 25px #a8793b24}
+.beasts-gallery .world-record h2{font-family:var(--serif);color:#654227;text-shadow:0 1px #fff6db}
+.beasts-gallery .world-record .record-chapter{border-color:#9e794d80}
+.beasts-gallery .world-record summary{padding-block:18px;color:#743f2a}
+.beasts-gallery .world-record summary:hover{background:#aa7f3c14}
+.beasts-gallery .world-record summary h3{font-family:var(--serif)}
+.beasts-gallery .world-record .record-chapter-body p{color:#3c2d20}
+.beasts-gallery .world-record table{background:#fff3d233}
+.beasts-gallery .world-record th{background:#ba955b2b;color:#613f27}
+@media(max-width:650px){#chronicle>.section{width:calc(100% - 24px);padding:30px 24px 142px}#chronicle>.section:before,.beasts-gallery .world-record:before{inset:8px;background-position:left 12px bottom 24px;background-size:52% auto}#chronicle>.section:after,.beasts-gallery .world-record:after{right:18px;bottom:18px;width:74px;height:100px}.beasts-gallery .world-record{padding:24px 17px 135px}.beasts-gallery .world-record h2{font-size:26px;line-height:1.5}#chronicle .beasts-chapters{gap:8px}}
