@@ -5,6 +5,12 @@ import {courtProfiles} from './court-portraits.mjs';
 import {createTerrainRelief, geographicLabels, paintClimates, paintRidges, paintRoutes, smoothLine} from './atlas-relief.mjs';
 import {figureFrames} from './map-figures.mjs';
 
+// Localize drawing and measurement together, without changing map coordinates or data.
+const localizedContexts=new WeakMap();
+function localizedContext(context){
+ if(!context)return context;if(localizedContexts.has(context))return localizedContexts.get(context);
+ const proxy=new Proxy(context,{get(target,key){const value=Reflect.get(target,key,target);if(typeof value!=='function')return value;if(['fillText','strokeText','measureText'].includes(key))return (text,...args)=>value.call(target,globalThis.DorrI18n?.t(text)??text,...args);return value.bind(target);},set(target,key,value){return Reflect.set(target,key,value,target);}});localizedContexts.set(context,proxy);return proxy;
+}
 export const mapWidth = 1450;
 export const mapHeight = 900;
 const courtMiniatures=new Map();
@@ -182,7 +188,7 @@ function hydrology(ctx) {
  });
  ctx.restore();
 }
-paintNaturalLinework(naturalLinework.getContext('2d'));
+paintNaturalLinework(localizedContext(naturalLinework.getContext('2d')));
 function ocean(ctx){
  const color=ctx.createLinearGradient(0,0,mapWidth,mapHeight);
  color.addColorStop(0,'#92aba5');color.addColorStop(.40,'#b0c0a9');color.addColorStop(.7,'#a8b8a0');color.addColorStop(1,'#829e99');
@@ -256,7 +262,7 @@ function mapLabels(ctx,era,physical){
 const base = document.createElement('canvas');
 const baseScale=1.5;
 base.width=mapWidth*baseScale; base.height=mapHeight*baseScale;
-const baseCtx=base.getContext('2d');
+const baseCtx=localizedContext(base.getContext('2d'));
 export const modernPalette={west:'#c69257',north:'#9eb6b5',east:'#bc8b78',south:'#a6ac7e',free:'#c2b295'};
 const modern=eraById.get('modern');
 const baseCache=new Map([['modern',base]]);
@@ -323,7 +329,7 @@ function mapFor(era,physical){
  if(!baseCache.has(key)){
   const drawing=document.createElement('canvas');
   drawing.width=base.width;drawing.height=base.height;
-  paintBase(drawing.getContext('2d'),era,physical);
+  paintBase(localizedContext(drawing.getContext('2d')),era,physical);
   if(baseCache.size>=5)baseCache.delete([...baseCache.keys()].find(id=>id!=='modern'));
   baseCache.set(key,drawing);
  }
@@ -395,7 +401,7 @@ export function renderSpeciesDetail(canvas,id){
  if(!speciesAlbum||!figureFrames[id])return;
  const [sx,sy,w,h]=figureFrames[id];
  const scale=Math.min((canvas.width-10)/w,(canvas.height-6)/h);
- const ctx=canvas.getContext('2d');
+ const ctx=localizedContext(canvas.getContext('2d'));
  ctx.drawImage(speciesAlbum,sx,sy,w,h,(canvas.width-w*scale)/2,canvas.height-h*scale-3,w*scale,h*scale);
 }
 function placeLabel(ctx,text,x,y,occupied,fontSize,kind){
@@ -464,7 +470,7 @@ function plates(ctx,{selected,sitesVisible=true,compact=false,portraitsVisible=f
  }
 }
 export function renderAtlas(canvas,options={}){
- const ctx=canvas.getContext('2d');
+ const ctx=localizedContext(canvas.getContext('2d'));
  const era=options.era??modern;
  ctx.save();ctx.setTransform(canvas.width/mapWidth,0,0,canvas.height/mapHeight,0,0);
  ctx.drawImage(mapFor(era,options.physical),0,0,mapWidth,mapHeight);
@@ -474,7 +480,7 @@ export function renderAtlas(canvas,options={}){
  ctx.restore();
 }
 export function renderStrategy(canvas,campaign){
- const ctx=canvas.getContext('2d'), width=canvas.width, height=canvas.height;
+ const ctx=localizedContext(canvas.getContext('2d')), width=canvas.width, height=canvas.height;
  const points=campaign.routes.flatMap(route=>route[2]);
  const minX=Math.min(...points.map(p=>p[0])),maxX=Math.max(...points.map(p=>p[0]));
  const minY=Math.min(...points.map(p=>p[1])),maxY=Math.max(...points.map(p=>p[1]));

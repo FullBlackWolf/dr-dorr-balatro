@@ -1,0 +1,2784 @@
+{
+  "source": "Unicode CLDR territoryInfo",
+  "scope": "Official, de facto official and regional official written-language entries; not a legal opinion or an exhaustive statute register",
+  "languages": [
+    {
+      "code": "ca",
+      "territories": [
+        "AD",
+        "ES"
+      ],
+      "national": true,
+      "name": "català",
+      "english": "Catalan",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ar",
+      "territories": [
+        "AE",
+        "BH",
+        "DJ",
+        "DZ",
+        "EG",
+        "EH",
+        "ER",
+        "IL",
+        "IQ",
+        "JO",
+        "KM",
+        "KW",
+        "LB",
+        "LY",
+        "MA",
+        "MR",
+        "OM",
+        "PS",
+        "QA",
+        "SA",
+        "SD",
+        "SO",
+        "SY",
+        "TD",
+        "TN",
+        "YE"
+      ],
+      "national": true,
+      "name": "العربية",
+      "english": "Arabic",
+      "dir": "rtl",
+      "status": "pending"
+    },
+    {
+      "code": "fa",
+      "territories": [
+        "AF",
+        "IR"
+      ],
+      "national": true,
+      "name": "فارسی",
+      "english": "Persian",
+      "dir": "rtl",
+      "status": "pending"
+    },
+    {
+      "code": "ps",
+      "territories": [
+        "AF"
+      ],
+      "national": true,
+      "name": "پښتو",
+      "english": "Pashto",
+      "dir": "rtl",
+      "status": "pending"
+    },
+    {
+      "code": "tk",
+      "territories": [
+        "AF",
+        "TM"
+      ],
+      "national": true,
+      "name": "türkmen dili",
+      "english": "Turkmen",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "uz-Arab",
+      "territories": [
+        "AF"
+      ],
+      "national": false,
+      "name": "اوزبیک (عربی)",
+      "english": "Uzbek (Arabic)",
+      "dir": "rtl",
+      "status": "pending"
+    },
+    {
+      "code": "en",
+      "territories": [
+        "AG",
+        "AI",
+        "AS",
+        "AU",
+        "BB",
+        "BI",
+        "BM",
+        "BS",
+        "BW",
+        "BZ",
+        "CA",
+        "CC",
+        "CK",
+        "CM",
+        "CQ",
+        "CX",
+        "DG",
+        "DM",
+        "ER",
+        "FJ",
+        "FK",
+        "FM",
+        "GB",
+        "GD",
+        "GG",
+        "GH",
+        "GI",
+        "GM",
+        "GS",
+        "GU",
+        "GY",
+        "HK",
+        "IE",
+        "IM",
+        "IN",
+        "IO",
+        "JE",
+        "JM",
+        "KE",
+        "KI",
+        "KN",
+        "KY",
+        "LC",
+        "LR",
+        "LS",
+        "MG",
+        "MH",
+        "MP",
+        "MS",
+        "MT",
+        "MU",
+        "MW",
+        "NA",
+        "NF",
+        "NG",
+        "NR",
+        "NU",
+        "NZ",
+        "PG",
+        "PH",
+        "PK",
+        "PN",
+        "PR",
+        "PW",
+        "RW",
+        "SB",
+        "SC",
+        "SD",
+        "SG",
+        "SH",
+        "SL",
+        "SS",
+        "SX",
+        "SZ",
+        "TC",
+        "TK",
+        "TO",
+        "TT",
+        "TV",
+        "TZ",
+        "UG",
+        "UM",
+        "US",
+        "VC",
+        "VG",
+        "VI",
+        "VU",
+        "WS",
+        "ZA",
+        "ZM",
+        "ZW"
+      ],
+      "national": true,
+      "name": "English",
+      "english": "English",
+      "dir": "ltr",
+      "status": "ready"
+    },
+    {
+      "code": "sq",
+      "territories": [
+        "AL",
+        "MK",
+        "XK"
+      ],
+      "national": true,
+      "name": "shqip",
+      "english": "Albanian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "hy",
+      "territories": [
+        "AM"
+      ],
+      "national": true,
+      "name": "հայերեն",
+      "english": "Armenian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "pt",
+      "territories": [
+        "AO",
+        "BR",
+        "CV",
+        "GQ",
+        "GW",
+        "MO",
+        "MZ",
+        "PT",
+        "ST",
+        "TL"
+      ],
+      "national": true,
+      "name": "português",
+      "english": "Portuguese",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "es",
+      "territories": [
+        "AR",
+        "BO",
+        "CL",
+        "CO",
+        "CR",
+        "CU",
+        "DO",
+        "EA",
+        "EC",
+        "ES",
+        "GQ",
+        "GT",
+        "HN",
+        "IC",
+        "MX",
+        "NI",
+        "PA",
+        "PE",
+        "PR",
+        "PY",
+        "SV",
+        "US",
+        "UY",
+        "VE"
+      ],
+      "national": true,
+      "name": "español",
+      "english": "Spanish",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sm",
+      "territories": [
+        "AS",
+        "WS"
+      ],
+      "national": true,
+      "name": "Samoan",
+      "english": "Samoan",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "de",
+      "territories": [
+        "AT",
+        "BE",
+        "CH",
+        "DE",
+        "DK",
+        "LI",
+        "LU",
+        "PL"
+      ],
+      "national": true,
+      "name": "Deutsch",
+      "english": "German",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "hr",
+      "territories": [
+        "AT",
+        "BA",
+        "HR",
+        "RS"
+      ],
+      "national": true,
+      "name": "hrvatski",
+      "english": "Croatian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "hu",
+      "territories": [
+        "AT",
+        "HU",
+        "RS"
+      ],
+      "national": true,
+      "name": "magyar",
+      "english": "Hungarian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sl",
+      "territories": [
+        "AT",
+        "SI"
+      ],
+      "national": true,
+      "name": "slovenščina",
+      "english": "Slovenian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "nl",
+      "territories": [
+        "AW",
+        "BE",
+        "BQ",
+        "CW",
+        "NL",
+        "SR",
+        "SX"
+      ],
+      "national": true,
+      "name": "Nederlands",
+      "english": "Dutch",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "pap",
+      "territories": [
+        "AW",
+        "CW"
+      ],
+      "national": true,
+      "name": "Papiamento",
+      "english": "Papiamento",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sv",
+      "territories": [
+        "AX",
+        "FI",
+        "SE"
+      ],
+      "national": true,
+      "name": "svenska",
+      "english": "Swedish",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "az",
+      "territories": [
+        "AZ"
+      ],
+      "national": true,
+      "name": "azərbaycan",
+      "english": "Azerbaijani",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "az-Cyrl",
+      "territories": [
+        "AZ",
+        "RU"
+      ],
+      "national": true,
+      "name": "азәрбајҹан (Кирил)",
+      "english": "Azerbaijani (Cyrillic)",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "bs",
+      "territories": [
+        "BA"
+      ],
+      "national": true,
+      "name": "bosanski",
+      "english": "Bosnian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "bs-Cyrl",
+      "territories": [
+        "BA"
+      ],
+      "national": true,
+      "name": "босански (ћирилица)",
+      "english": "Bosnian (Cyrillic)",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sr",
+      "territories": [
+        "BA",
+        "RS",
+        "XK"
+      ],
+      "national": true,
+      "name": "српски",
+      "english": "Serbian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sr-Latn",
+      "territories": [
+        "BA",
+        "ME",
+        "RS",
+        "XK"
+      ],
+      "national": true,
+      "name": "srpski (latinica)",
+      "english": "Serbian (Latin)",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "bn",
+      "territories": [
+        "BD",
+        "IN"
+      ],
+      "national": true,
+      "name": "বাংলা",
+      "english": "Bangla",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "fr",
+      "territories": [
+        "BE",
+        "BF",
+        "BI",
+        "BJ",
+        "BL",
+        "CA",
+        "CD",
+        "CF",
+        "CG",
+        "CH",
+        "CI",
+        "CM",
+        "DJ",
+        "DZ",
+        "FR",
+        "GA",
+        "GF",
+        "GN",
+        "GP",
+        "GQ",
+        "HT",
+        "IT",
+        "KM",
+        "LU",
+        "MA",
+        "MC",
+        "MF",
+        "MG",
+        "ML",
+        "MQ",
+        "MU",
+        "NC",
+        "NE",
+        "PF",
+        "PM",
+        "RE",
+        "RW",
+        "SC",
+        "SN",
+        "TD",
+        "TG",
+        "TN",
+        "VU",
+        "WF",
+        "YT"
+      ],
+      "national": true,
+      "name": "français",
+      "english": "French",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "bg",
+      "territories": [
+        "BG"
+      ],
+      "national": true,
+      "name": "български",
+      "english": "Bulgarian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "rn",
+      "territories": [
+        "BI"
+      ],
+      "national": true,
+      "name": "Ikirundi",
+      "english": "Rundi",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ms",
+      "territories": [
+        "BN",
+        "MY",
+        "SG"
+      ],
+      "national": true,
+      "name": "Melayu",
+      "english": "Malay",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ms-Arab",
+      "territories": [
+        "BN"
+      ],
+      "national": true,
+      "name": "Melayu (Arab)",
+      "english": "Malay (Arabic)",
+      "dir": "rtl",
+      "status": "pending"
+    },
+    {
+      "code": "ay",
+      "territories": [
+        "BO"
+      ],
+      "national": true,
+      "name": "Aymara",
+      "english": "Aymara",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "qu",
+      "territories": [
+        "BO",
+        "EC",
+        "PE"
+      ],
+      "national": true,
+      "name": "Runasimi",
+      "english": "Quechua",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "vec",
+      "territories": [
+        "BR",
+        "HR",
+        "IT",
+        "SI"
+      ],
+      "national": false,
+      "name": "veneto",
+      "english": "Venetian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "dz",
+      "territories": [
+        "BT"
+      ],
+      "national": true,
+      "name": "རྫོང་ཁ",
+      "english": "Dzongkha",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "tn",
+      "territories": [
+        "BW",
+        "ZA"
+      ],
+      "national": true,
+      "name": "Setswana",
+      "english": "Tswana",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "be",
+      "territories": [
+        "BY"
+      ],
+      "national": true,
+      "name": "беларуская",
+      "english": "Belarusian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ru",
+      "territories": [
+        "BY",
+        "KG",
+        "KZ",
+        "RU",
+        "UA"
+      ],
+      "national": true,
+      "name": "русский",
+      "english": "Russian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "chp",
+      "territories": [
+        "CA"
+      ],
+      "national": false,
+      "name": "Chipewyan",
+      "english": "Chipewyan",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "crk",
+      "territories": [
+        "CA"
+      ],
+      "national": false,
+      "name": "Plains Cree",
+      "english": "Plains Cree",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "den",
+      "territories": [
+        "CA"
+      ],
+      "national": false,
+      "name": "Slave",
+      "english": "Slave",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "dgr",
+      "territories": [
+        "CA"
+      ],
+      "national": false,
+      "name": "Dogrib",
+      "english": "Dogrib",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "gwi",
+      "territories": [
+        "CA"
+      ],
+      "national": false,
+      "name": "Gwichʼin",
+      "english": "Gwichʼin",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "iu",
+      "territories": [
+        "CA"
+      ],
+      "national": false,
+      "name": "Inuktitut",
+      "english": "Inuktitut",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "iu-Latn",
+      "territories": [
+        "CA"
+      ],
+      "national": false,
+      "name": "Inuktitut (Latin)",
+      "english": "Inuktitut (Latin)",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "kg",
+      "territories": [
+        "CD"
+      ],
+      "national": false,
+      "name": "Kongo",
+      "english": "Kongo",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ln",
+      "territories": [
+        "CD"
+      ],
+      "national": false,
+      "name": "lingála",
+      "english": "Lingala",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "lua",
+      "territories": [
+        "CD"
+      ],
+      "national": false,
+      "name": "Luba-Lulua",
+      "english": "Luba-Lulua",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sw",
+      "territories": [
+        "CD",
+        "KE",
+        "TZ",
+        "UG"
+      ],
+      "national": true,
+      "name": "Kiswahili",
+      "english": "Swahili",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sg",
+      "territories": [
+        "CF"
+      ],
+      "national": true,
+      "name": "Sängö",
+      "english": "Sango",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "gsw",
+      "territories": [
+        "CH",
+        "LI"
+      ],
+      "national": true,
+      "name": "Schwiizertüütsch",
+      "english": "Swiss German",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "it",
+      "territories": [
+        "CH",
+        "HR",
+        "IT",
+        "SM",
+        "VA"
+      ],
+      "national": true,
+      "name": "italiano",
+      "english": "Italian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "rm",
+      "territories": [
+        "CH"
+      ],
+      "national": false,
+      "name": "rumantsch",
+      "english": "Romansh",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "bo",
+      "territories": [
+        "CN"
+      ],
+      "national": false,
+      "name": "བོད་སྐད་",
+      "english": "Tibetan",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ko",
+      "territories": [
+        "CN",
+        "KP",
+        "KR"
+      ],
+      "national": true,
+      "name": "한국어",
+      "english": "Korean",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "mn-Mong",
+      "territories": [
+        "CN"
+      ],
+      "national": false,
+      "name": "монгол (монгол бичиг)",
+      "english": "Mongolian (Mongolian)",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ug",
+      "territories": [
+        "CN"
+      ],
+      "national": false,
+      "name": "ئۇيغۇرچە",
+      "english": "Uyghur",
+      "dir": "rtl",
+      "status": "pending"
+    },
+    {
+      "code": "za",
+      "territories": [
+        "CN"
+      ],
+      "national": false,
+      "name": "Vahcuengh",
+      "english": "Zhuang",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "zh-CN",
+      "territories": [
+        "CN",
+        "SG"
+      ],
+      "national": true,
+      "name": "简体中文",
+      "english": "Chinese",
+      "dir": "ltr",
+      "status": "ready"
+    },
+    {
+      "code": "el",
+      "territories": [
+        "CY",
+        "GR"
+      ],
+      "national": true,
+      "name": "Ελληνικά",
+      "english": "Greek",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "tr",
+      "territories": [
+        "CY",
+        "TR"
+      ],
+      "national": true,
+      "name": "Türkçe",
+      "english": "Turkish",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "cs",
+      "territories": [
+        "CZ"
+      ],
+      "national": true,
+      "name": "čeština",
+      "english": "Czech",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "frr",
+      "territories": [
+        "DE"
+      ],
+      "national": false,
+      "name": "Northern Frisian",
+      "english": "Northern Frisian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "da",
+      "territories": [
+        "DK"
+      ],
+      "national": true,
+      "name": "dansk",
+      "english": "Danish",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "kl",
+      "territories": [
+        "DK",
+        "GL"
+      ],
+      "national": true,
+      "name": "kalaallisut",
+      "english": "Kalaallisut",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "et",
+      "territories": [
+        "EE"
+      ],
+      "national": true,
+      "name": "eesti",
+      "english": "Estonian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ti",
+      "territories": [
+        "ER"
+      ],
+      "national": true,
+      "name": "ትግርኛ",
+      "english": "Tigrinya",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ast",
+      "territories": [
+        "ES"
+      ],
+      "national": false,
+      "name": "asturianu",
+      "english": "Asturian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "eu",
+      "territories": [
+        "ES"
+      ],
+      "national": false,
+      "name": "euskara",
+      "english": "Basque",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "gl",
+      "territories": [
+        "ES"
+      ],
+      "national": false,
+      "name": "galego",
+      "english": "Galician",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "oc",
+      "territories": [
+        "ES"
+      ],
+      "national": false,
+      "name": "occitan",
+      "english": "Occitan",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "am",
+      "territories": [
+        "ET"
+      ],
+      "national": true,
+      "name": "አማርኛ",
+      "english": "Amharic",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "fi",
+      "territories": [
+        "FI",
+        "SE"
+      ],
+      "national": true,
+      "name": "suomi",
+      "english": "Finnish",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sms",
+      "territories": [
+        "FI"
+      ],
+      "national": false,
+      "name": "Skolt Sami",
+      "english": "Skolt Sami",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "fj",
+      "territories": [
+        "FJ"
+      ],
+      "national": true,
+      "name": "Fijian",
+      "english": "Fijian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "hif",
+      "territories": [
+        "FJ"
+      ],
+      "national": true,
+      "name": "Fiji Hindi",
+      "english": "Fiji Hindi",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "fo",
+      "territories": [
+        "FO"
+      ],
+      "national": true,
+      "name": "føroyskt",
+      "english": "Faroese",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "cy",
+      "territories": [
+        "GB"
+      ],
+      "national": false,
+      "name": "Cymraeg",
+      "english": "Welsh",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ga",
+      "territories": [
+        "GB",
+        "IE"
+      ],
+      "national": true,
+      "name": "Gaeilge",
+      "english": "Irish",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "gd",
+      "territories": [
+        "GB"
+      ],
+      "national": false,
+      "name": "Gàidhlig",
+      "english": "Scottish Gaelic",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ab",
+      "territories": [
+        "GE"
+      ],
+      "national": false,
+      "name": "Abkhazian",
+      "english": "Abkhazian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ka",
+      "territories": [
+        "GE"
+      ],
+      "national": true,
+      "name": "ქართული",
+      "english": "Georgian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "os",
+      "territories": [
+        "GE"
+      ],
+      "national": false,
+      "name": "ирон",
+      "english": "Ossetic",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ak",
+      "territories": [
+        "GH"
+      ],
+      "national": false,
+      "name": "Akan",
+      "english": "Akan",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ee",
+      "territories": [
+        "GH"
+      ],
+      "national": false,
+      "name": "eʋegbe",
+      "english": "Ewe",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "gaa",
+      "territories": [
+        "GH"
+      ],
+      "national": false,
+      "name": "Gã",
+      "english": "Ga",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "caa",
+      "territories": [
+        "GT"
+      ],
+      "national": false,
+      "name": "caa",
+      "english": "caa",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "cak",
+      "territories": [
+        "GT"
+      ],
+      "national": false,
+      "name": "cak",
+      "english": "cak",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ixl",
+      "territories": [
+        "GT"
+      ],
+      "national": false,
+      "name": "ixl",
+      "english": "ixl",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "quc",
+      "territories": [
+        "GT"
+      ],
+      "national": false,
+      "name": "Kʼicheʼ",
+      "english": "Kʼicheʼ",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "quv",
+      "territories": [
+        "GT"
+      ],
+      "national": false,
+      "name": "quv",
+      "english": "quv",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "usp",
+      "territories": [
+        "GT"
+      ],
+      "national": false,
+      "name": "usp",
+      "english": "usp",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "xin",
+      "territories": [
+        "GT"
+      ],
+      "national": false,
+      "name": "xin",
+      "english": "xin",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ch",
+      "territories": [
+        "GU"
+      ],
+      "national": true,
+      "name": "Chamorro",
+      "english": "Chamorro",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "zh-TW",
+      "territories": [
+        "HK",
+        "MO",
+        "TW"
+      ],
+      "national": true,
+      "name": "繁體中文",
+      "english": "Traditional Chinese",
+      "dir": "ltr",
+      "status": "ready"
+    },
+    {
+      "code": "ht",
+      "territories": [
+        "HT"
+      ],
+      "national": true,
+      "name": "Haitian Creole",
+      "english": "Haitian Creole",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "id",
+      "territories": [
+        "ID"
+      ],
+      "national": true,
+      "name": "Indonesia",
+      "english": "Indonesian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "he",
+      "territories": [
+        "IL"
+      ],
+      "national": true,
+      "name": "עברית",
+      "english": "Hebrew",
+      "dir": "rtl",
+      "status": "pending"
+    },
+    {
+      "code": "gv",
+      "territories": [
+        "IM"
+      ],
+      "national": true,
+      "name": "Gaelg",
+      "english": "Manx",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "as",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "অসমীয়া",
+      "english": "Assamese",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "gu",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "ગુજરાતી",
+      "english": "Gujarati",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "hi",
+      "territories": [
+        "IN"
+      ],
+      "national": true,
+      "name": "हिन्दी",
+      "english": "Hindi",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "kha",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "Khasi",
+      "english": "Khasi",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "kn",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "ಕನ್ನಡ",
+      "english": "Kannada",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "kok",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "कोंकणी",
+      "english": "Konkani",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ks",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "کٲشُر",
+      "english": "Kashmiri",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "mai",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "मैथिली",
+      "english": "Maithili",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ml",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "മലയാളം",
+      "english": "Malayalam",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "mr",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "मराठी",
+      "english": "Marathi",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ne",
+      "territories": [
+        "IN",
+        "NP"
+      ],
+      "national": true,
+      "name": "नेपाली",
+      "english": "Nepali",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "or",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "ଓଡ଼ିଆ",
+      "english": "Odia",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "pa",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "ਪੰਜਾਬੀ",
+      "english": "Punjabi",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sa",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "संस्कृत भाषा",
+      "english": "Sanskrit",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sat",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "ᱥᱟᱱᱛᱟᱲᱤ",
+      "english": "Santali",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sd",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "سنڌي",
+      "english": "Sindhi",
+      "dir": "rtl",
+      "status": "pending"
+    },
+    {
+      "code": "sd-Deva",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "सिन्धी (देवनागिरी)",
+      "english": "Sindhi (Devanagari)",
+      "dir": "rtl",
+      "status": "pending"
+    },
+    {
+      "code": "ta",
+      "territories": [
+        "IN",
+        "LK",
+        "SG"
+      ],
+      "national": true,
+      "name": "தமிழ்",
+      "english": "Tamil",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "te",
+      "territories": [
+        "IN"
+      ],
+      "national": false,
+      "name": "తెలుగు",
+      "english": "Telugu",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ur",
+      "territories": [
+        "IN",
+        "PK"
+      ],
+      "national": true,
+      "name": "اردو",
+      "english": "Urdu",
+      "dir": "rtl",
+      "status": "pending"
+    },
+    {
+      "code": "az-Arab",
+      "territories": [
+        "IQ"
+      ],
+      "national": false,
+      "name": "cənubi azərbaycan",
+      "english": "Azerbaijani (Arabic)",
+      "dir": "rtl",
+      "status": "pending"
+    },
+    {
+      "code": "ckb",
+      "territories": [
+        "IQ"
+      ],
+      "national": false,
+      "name": "کوردیی ناوەندی",
+      "english": "Central Kurdish",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "is",
+      "territories": [
+        "IS"
+      ],
+      "national": true,
+      "name": "íslenska",
+      "english": "Icelandic",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ja",
+      "territories": [
+        "JP"
+      ],
+      "national": true,
+      "name": "日本語",
+      "english": "Japanese",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ky",
+      "territories": [
+        "KG"
+      ],
+      "national": true,
+      "name": "кыргызча",
+      "english": "Kyrgyz",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "km",
+      "territories": [
+        "KH"
+      ],
+      "national": true,
+      "name": "ខ្មែរ",
+      "english": "Khmer",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "gil",
+      "territories": [
+        "KI"
+      ],
+      "national": true,
+      "name": "Te taetae ni Kiribati",
+      "english": "Gilbertese",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "wni",
+      "territories": [
+        "KM"
+      ],
+      "national": true,
+      "name": "Shindzwani",
+      "english": "wni",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "zdj",
+      "territories": [
+        "KM"
+      ],
+      "national": true,
+      "name": "Shingazidja",
+      "english": "zdj",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "kk",
+      "territories": [
+        "KZ"
+      ],
+      "national": true,
+      "name": "қазақ тілі",
+      "english": "Kazakh",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "lo",
+      "territories": [
+        "LA"
+      ],
+      "national": true,
+      "name": "ລາວ",
+      "english": "Lao",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "si",
+      "territories": [
+        "LK"
+      ],
+      "national": true,
+      "name": "සිංහල",
+      "english": "Sinhala",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "st",
+      "territories": [
+        "LS",
+        "ZA"
+      ],
+      "national": true,
+      "name": "Sesotho",
+      "english": "Southern Sotho",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "lt",
+      "territories": [
+        "LT",
+        "PL"
+      ],
+      "national": true,
+      "name": "lietuvių",
+      "english": "Lithuanian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "lb",
+      "territories": [
+        "LU"
+      ],
+      "national": true,
+      "name": "Lëtzebuergesch",
+      "english": "Luxembourgish",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "lv",
+      "territories": [
+        "LV"
+      ],
+      "national": true,
+      "name": "latviešu",
+      "english": "Latvian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "tzm",
+      "territories": [
+        "MA"
+      ],
+      "national": true,
+      "name": "Tamaziɣt n laṭlaṣ",
+      "english": "Central Atlas Tamazight",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ro",
+      "territories": [
+        "MD",
+        "RO",
+        "RS"
+      ],
+      "national": true,
+      "name": "română",
+      "english": "Romanian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "mg",
+      "territories": [
+        "MG"
+      ],
+      "national": true,
+      "name": "Malagasy",
+      "english": "Malagasy",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "mh",
+      "territories": [
+        "MH"
+      ],
+      "national": true,
+      "name": "Kajin M̧ajeļ",
+      "english": "Marshallese",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "mk",
+      "territories": [
+        "MK"
+      ],
+      "national": true,
+      "name": "македонски",
+      "english": "Macedonian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "my",
+      "territories": [
+        "MM"
+      ],
+      "national": true,
+      "name": "မြန်မာ",
+      "english": "Burmese",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "mn",
+      "territories": [
+        "MN"
+      ],
+      "national": true,
+      "name": "монгол",
+      "english": "Mongolian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "yue",
+      "territories": [
+        "MO"
+      ],
+      "national": true,
+      "name": "粵語",
+      "english": "Cantonese",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "mt",
+      "territories": [
+        "MT"
+      ],
+      "national": true,
+      "name": "Malti",
+      "english": "Maltese",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "dv",
+      "territories": [
+        "MV"
+      ],
+      "national": true,
+      "name": "Divehi",
+      "english": "Divehi",
+      "dir": "rtl",
+      "status": "pending"
+    },
+    {
+      "code": "ny",
+      "territories": [
+        "MW"
+      ],
+      "national": true,
+      "name": "Nyanja",
+      "english": "Nyanja",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "yo",
+      "territories": [
+        "NG"
+      ],
+      "national": true,
+      "name": "Èdè Yorùbá",
+      "english": "Yoruba",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "fy",
+      "territories": [
+        "NL"
+      ],
+      "national": false,
+      "name": "Frysk",
+      "english": "Western Frisian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "nb",
+      "territories": [
+        "NO",
+        "SJ"
+      ],
+      "national": true,
+      "name": "norsk bokmål",
+      "english": "Norwegian Bokmål",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "nn",
+      "territories": [
+        "NO"
+      ],
+      "national": true,
+      "name": "norsk nynorsk",
+      "english": "Norwegian Nynorsk",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "no",
+      "territories": [
+        "NO"
+      ],
+      "national": true,
+      "name": "norsk",
+      "english": "Norwegian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "se",
+      "territories": [
+        "NO"
+      ],
+      "national": false,
+      "name": "davvisámegiella",
+      "english": "Northern Sami",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "na",
+      "territories": [
+        "NR"
+      ],
+      "national": true,
+      "name": "Dorerin Naoero",
+      "english": "Nauru",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "niu",
+      "territories": [
+        "NU"
+      ],
+      "national": true,
+      "name": "Niuean",
+      "english": "Niuean",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "mi",
+      "territories": [
+        "NZ"
+      ],
+      "national": true,
+      "name": "Māori",
+      "english": "Māori",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ty",
+      "territories": [
+        "PF"
+      ],
+      "national": true,
+      "name": "Tahitian",
+      "english": "Tahitian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ho",
+      "territories": [
+        "PG"
+      ],
+      "national": true,
+      "name": "Hiri Motu",
+      "english": "Hiri Motu",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "tpi",
+      "territories": [
+        "PG"
+      ],
+      "national": true,
+      "name": "Tok Pisin",
+      "english": "Tok Pisin",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ceb",
+      "territories": [
+        "PH"
+      ],
+      "national": false,
+      "name": "Cebuano",
+      "english": "Cebuano",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "fil",
+      "territories": [
+        "PH"
+      ],
+      "national": true,
+      "name": "Filipino",
+      "english": "Filipino",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "hil",
+      "territories": [
+        "PH"
+      ],
+      "national": false,
+      "name": "Hiligaynon",
+      "english": "Hiligaynon",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ilo",
+      "territories": [
+        "PH"
+      ],
+      "national": false,
+      "name": "Iloko",
+      "english": "Iloko",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "mdh",
+      "territories": [
+        "PH"
+      ],
+      "national": false,
+      "name": "mdh",
+      "english": "mdh",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "pag",
+      "territories": [
+        "PH"
+      ],
+      "national": false,
+      "name": "Pangasinan",
+      "english": "Pangasinan",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "tsg",
+      "territories": [
+        "PH"
+      ],
+      "national": false,
+      "name": "tsg",
+      "english": "tsg",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "war",
+      "territories": [
+        "PH"
+      ],
+      "national": false,
+      "name": "Waray",
+      "english": "Waray",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "csb",
+      "territories": [
+        "PL"
+      ],
+      "national": false,
+      "name": "Kashubian",
+      "english": "Kashubian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "pl",
+      "territories": [
+        "PL"
+      ],
+      "national": true,
+      "name": "polski",
+      "english": "Polish",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "pau",
+      "territories": [
+        "PW"
+      ],
+      "national": true,
+      "name": "a tekoi er a Belau",
+      "english": "Palauan",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "gn",
+      "territories": [
+        "PY"
+      ],
+      "national": true,
+      "name": "Guarani",
+      "english": "Guarani",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sk",
+      "territories": [
+        "RS",
+        "SK"
+      ],
+      "national": true,
+      "name": "slovenčina",
+      "english": "Slovak",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "uk",
+      "territories": [
+        "RS",
+        "UA"
+      ],
+      "national": true,
+      "name": "українська",
+      "english": "Ukrainian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ady",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Adyghe",
+      "english": "Adyghe",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "av",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Avaric",
+      "english": "Avaric",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ba",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Bashkir",
+      "english": "Bashkir",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "bua",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Buriat",
+      "english": "Buriat",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ce",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "нохчийн",
+      "english": "Chechen",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "inh",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Ingush",
+      "english": "Ingush",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "kbd",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Kabardian",
+      "english": "Kabardian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "koi",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Komi-Permyak",
+      "english": "Komi-Permyak",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "krc",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Karachay-Balkar",
+      "english": "Karachay-Balkar",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "kum",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Kumyk",
+      "english": "Kumyk",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "kv",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Komi",
+      "english": "Komi",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "lbe",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "lbe",
+      "english": "lbe",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "lez",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Lezghian",
+      "english": "Lezghian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "mdf",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Moksha",
+      "english": "Moksha",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "myv",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Erzya",
+      "english": "Erzya",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sah",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "саха тыла",
+      "english": "Yakut",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "tt",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "татар",
+      "english": "Tatar",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "tyv",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Tuvinian",
+      "english": "Tuvinian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "udm",
+      "territories": [
+        "RU"
+      ],
+      "national": false,
+      "name": "Udmurt",
+      "english": "Udmurt",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "rw",
+      "territories": [
+        "RW"
+      ],
+      "national": true,
+      "name": "Ikinyarwanda",
+      "english": "Kinyarwanda",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "bjt",
+      "territories": [
+        "SN"
+      ],
+      "national": false,
+      "name": "bjt",
+      "english": "bjt",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "bsc",
+      "territories": [
+        "SN"
+      ],
+      "national": false,
+      "name": "bsc",
+      "english": "bsc",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "dyo",
+      "territories": [
+        "SN"
+      ],
+      "national": false,
+      "name": "joola",
+      "english": "Jola-Fonyi",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ff",
+      "territories": [
+        "SN"
+      ],
+      "national": false,
+      "name": "Pulaar",
+      "english": "Fula",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "knf",
+      "territories": [
+        "SN"
+      ],
+      "national": false,
+      "name": "knf",
+      "english": "knf",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "mey-Latn",
+      "territories": [
+        "SN"
+      ],
+      "national": false,
+      "name": "mey (Latin)",
+      "english": "mey (Latin)",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "mfv",
+      "territories": [
+        "SN"
+      ],
+      "national": false,
+      "name": "mfv",
+      "english": "mfv",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sav",
+      "territories": [
+        "SN"
+      ],
+      "national": false,
+      "name": "sav",
+      "english": "sav",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "snf",
+      "territories": [
+        "SN"
+      ],
+      "national": false,
+      "name": "snf",
+      "english": "snf",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "srr",
+      "territories": [
+        "SN"
+      ],
+      "national": false,
+      "name": "Serer",
+      "english": "Serer",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "tnr",
+      "territories": [
+        "SN"
+      ],
+      "national": false,
+      "name": "tnr",
+      "english": "tnr",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "wo",
+      "territories": [
+        "SN"
+      ],
+      "national": true,
+      "name": "Wolof",
+      "english": "Wolof",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "so",
+      "territories": [
+        "SO"
+      ],
+      "national": true,
+      "name": "Soomaali",
+      "english": "Somali",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ss",
+      "territories": [
+        "SZ",
+        "ZA"
+      ],
+      "national": true,
+      "name": "Swati",
+      "english": "Swati",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "th",
+      "territories": [
+        "TH"
+      ],
+      "national": true,
+      "name": "ไทย",
+      "english": "Thai",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "tg",
+      "territories": [
+        "TJ"
+      ],
+      "national": true,
+      "name": "тоҷикӣ",
+      "english": "Tajik",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "tkl",
+      "territories": [
+        "TK"
+      ],
+      "national": true,
+      "name": "Faka-Tokelau",
+      "english": "Tokelau",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "tet",
+      "territories": [
+        "TL"
+      ],
+      "national": true,
+      "name": "Tetum",
+      "english": "Tetum",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "to",
+      "territories": [
+        "TO"
+      ],
+      "national": true,
+      "name": "lea fakatonga",
+      "english": "Tongan",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "tvl",
+      "territories": [
+        "TV"
+      ],
+      "national": true,
+      "name": "Te Ggana Tuuvalu",
+      "english": "Tuvalu",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "hak-Hant",
+      "territories": [
+        "TW"
+      ],
+      "national": true,
+      "name": "客語",
+      "english": "Hakka Chinese (Traditional)",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "nan-Hant",
+      "territories": [
+        "TW"
+      ],
+      "national": true,
+      "name": "臺語",
+      "english": "Min Nan Chinese (Traditional)",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "haw",
+      "territories": [
+        "US"
+      ],
+      "national": false,
+      "name": "ʻŌlelo Hawaiʻi",
+      "english": "Hawaiian",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "uz",
+      "territories": [
+        "UZ"
+      ],
+      "national": true,
+      "name": "o‘zbek",
+      "english": "Uzbek",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "uz-Cyrl",
+      "territories": [
+        "UZ"
+      ],
+      "national": true,
+      "name": "ўзбекча (Кирил)",
+      "english": "Uzbek (Cyrillic)",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "vi",
+      "territories": [
+        "VN"
+      ],
+      "national": true,
+      "name": "Tiếng Việt",
+      "english": "Vietnamese",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "bi",
+      "territories": [
+        "VU"
+      ],
+      "national": true,
+      "name": "Bislama",
+      "english": "Bislama",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "af",
+      "territories": [
+        "ZA"
+      ],
+      "national": false,
+      "name": "Afrikaans",
+      "english": "Afrikaans",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "nr",
+      "territories": [
+        "ZA"
+      ],
+      "national": false,
+      "name": "South Ndebele",
+      "english": "South Ndebele",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "nso",
+      "territories": [
+        "ZA"
+      ],
+      "national": false,
+      "name": "Sesotho sa Leboa",
+      "english": "Northern Sotho",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ts",
+      "territories": [
+        "ZA"
+      ],
+      "national": false,
+      "name": "Tsonga",
+      "english": "Tsonga",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "ve",
+      "territories": [
+        "ZA"
+      ],
+      "national": false,
+      "name": "Venda",
+      "english": "Venda",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "xh",
+      "territories": [
+        "ZA"
+      ],
+      "national": false,
+      "name": "IsiXhosa",
+      "english": "Xhosa",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "zu",
+      "territories": [
+        "ZA"
+      ],
+      "national": false,
+      "name": "isiZulu",
+      "english": "Zulu",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "nd",
+      "territories": [
+        "ZW"
+      ],
+      "national": true,
+      "name": "isiNdebele",
+      "english": "North Ndebele",
+      "dir": "ltr",
+      "status": "pending"
+    },
+    {
+      "code": "sn",
+      "territories": [
+        "ZW"
+      ],
+      "national": true,
+      "name": "chiShona",
+      "english": "Shona",
+      "dir": "ltr",
+      "status": "pending"
+    }
+  ],
+  "sourceUrl": "https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/territoryInfo.json",
+  "publicationPolicy": "Only complete, edited catalogues are selectable; all other entries await translation."
+}

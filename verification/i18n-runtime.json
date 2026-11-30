@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "All three HTML pages expose the same picker and only edited languages are selectable",
+    "Saved choice, query override, load failure and cross-tab changes preserve correct state",
+    "Landing page copy and attributes translate without replacing image assets",
+    "Book chapters localize before pagination; all 52 card images and original Chinese text survive",
+    "All countries, cities, card stories, campaigns and portraits translate one record at a time",
+    "Map previews and canvas accessibility labels use the active language"
+  ],
+  "residual": [],
+  "limits": "DOM integration with real data; viewport geometry and cartography rasterization stubbed. No browser visual claim."
+}

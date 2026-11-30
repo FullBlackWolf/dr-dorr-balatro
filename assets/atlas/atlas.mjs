@@ -1,13 +1,17 @@
-import {createAtlasPagination} from './pagination.mjs?v=1';
+import {createAtlasPagination} from './pagination.mjs?v=2';
 import {countries,regions,countryById} from './kingdoms.mjs';
 import {campaigns,campaignById,illustrations,portraits,costumePlate,routeStyles} from './campaigns.mjs';
 import {cards} from './cards-data.mjs';
 import {cardNarratives} from './card-narratives.mjs';
-import {findCountry,renderAtlas,renderStrategy,mapWidth,mapHeight,countriesOffLand,modernPalette,loadAtlasMiniatures,renderSpeciesDetail} from './cartography.mjs?v=5';
+import {findCountry,renderAtlas,renderStrategy,mapWidth,mapHeight,countriesOffLand,modernPalette,loadAtlasMiniatures,renderSpeciesDetail} from './cartography.mjs?v=6';
 import {cities,urbanSources} from './cities.mjs';
 import {eras,eraById,eraForCampaign,groupFor} from './eras.mjs';
 import {courtProfiles} from './court-portraits.mjs';
 
+await (globalThis.DorrI18n?.ready??Promise.resolve());
+const localize=node=>globalThis.DorrI18n?.translateTree(node),format=(text,data)=>globalThis.DorrI18n?.format(text,data)??text.replace(/\{(\w+)\}/g,(_,key)=>data[key]);
+const tr=value=>globalThis.DorrI18n?.t(value)??String(value);
+const searchWords=values=>values.flatMap(value=>[String(value),tr(value)]).join(' ').toLocaleLowerCase();
 const byId = id=>document.getElementById(id);
 const bookMode=new URLSearchParams(location.search).get('from')==='book';
 let bookSection=sectionForHash(location.hash.slice(1));
@@ -66,11 +70,11 @@ function chooseCountry(country,fromList=false){
  selected.country=country;
  redraw();
  const historic=groupFor(selected.era,country);
- preview.innerHTML=`<div class="map-species"><canvas width="144" height="168" role="img" aria-label="${escape(country.species+'立绘')}"></canvas><div><p><strong>${escape(country.name)}</strong>${escape(country.species)} · ${escape(regions[country.region].name)}</p>
+ preview.innerHTML=`<div class="map-species"><canvas width="144" height="168" role="img" aria-label="${escape(format('{species}立绘',{species:tr(country.species)}))}"></canvas><div><p><strong>${escape(country.name)}</strong>${escape(tr(country.species))} · ${escape(regions[country.region].name)}</p>
    <p>首府 ${escape(country.seat)} · 港埠与关隘 ${escape(country.port)}</p>
    ${historic?`<p>本年代归属 ${escape(historic.label)}</p>`:''}
    <p class="preview-links"><a href="#${countryAnchor(country)}">读该国完整档案</a><a href="#${cityAnchor(country)}">查看首府与城市配图</a></p></div></div>`;
- renderSpeciesDetail(preview.querySelector('canvas'),country.id);
+ localize(preview);renderSpeciesDetail(preview.querySelector('canvas'),country.id);
  if(fromList){
   if(scrollBox.clientWidth<620&&selected.zoom<2.25)zoomTo(2.25);
   focusMap(country.x,country.y);
@@ -109,20 +113,20 @@ function zoomTo(factor) {
 function drawCountries(){
  if(!activeList('countries',countryEntries))return;
  const q=countrySearch.value.trim().toLowerCase();
- const items=countries.filter(country=>(!region.value||country.region===region.value)&&(!q||Object.values(country).join(' ').toLowerCase().includes(q)));
+ const items=countries.filter(country=>(!region.value||country.region===region.value)&&(!q||searchWords(Object.values(country)).includes(q)));
  pagination.show('countries',items,{container:countryEntries,size:bookMode?1:8,render:countryMarkup,label:sectionTitles.countries});
- byId('country-count').textContent=items.length+' 国'+(items.length!==countries.length?'／共 '+countries.length+' 国':'');byId('no-countries').hidden=items.length>0;
+ byId('country-count').textContent=format(items.length!==countries.length?'{count} 国／共 {total} 国':'{count} 国',{count:items.length,total:countries.length});byId('no-countries').hidden=items.length>0;
 }
 function drawCards(){
  if(!activeList('cards',cardEntries))return;
  const q=cardSearch.value.trim().toLowerCase().replace(/\s+/g,'');
- const items=cards.filter(card=>{const campaign=campaignById.get(card.campaign),narrative=cardNarratives.get(card.id);const words=[card.label,card.symbol,card.tarot,card.species,card.caption,narrative.title,...narrative.paragraphs,campaign.title,...card.places.map(id=>countryById.get(id).name)];return (!suit.value||suit.value===card.suit)&&(!storyKind.value||storyKind.value===narrative.kind)&&(!q||words.join(' ').toLowerCase().replace(/\s+/g,'').includes(q));});
+ const items=cards.filter(card=>{const campaign=campaignById.get(card.campaign),narrative=cardNarratives.get(card.id);const words=[card.label,card.symbol,card.tarot,card.species,card.caption,narrative.title,...narrative.paragraphs,campaign.title,...card.places.map(id=>countryById.get(id).name)];return (!suit.value||suit.value===card.suit)&&(!storyKind.value||storyKind.value===narrative.kind)&&(!q||searchWords(words).replace(/\s+/g,'').includes(q));});
  pagination.show('cards',items,{container:cardEntries,size:bookMode?1:4,render:cardMarkup,label:sectionTitles.cards});byId('no-cards').hidden=items.length>0;
 }
 function drawCities(){
  if(!activeList('cities',cityEntries))return;
- const q=citySearch.value.trim().toLowerCase();const items=countries.filter(country=>{const city=cities.get(country.id);return !q||[country.name,country.species,country.seat,country.port,...Object.values(city)].join(' ').toLowerCase().includes(q);});
- pagination.show('cities',items,{container:cityEntries,size:bookMode?1:4,render:cityMarkup,label:sectionTitles.cities});byId('no-cities').hidden=items.length>0;byId('city-count').textContent=items.length+' 座'+(items.length!==cities.size?'／共 '+cities.size+' 座':'');
+ const q=citySearch.value.trim().toLowerCase();const items=countries.filter(country=>{const city=cities.get(country.id);return !q||searchWords([country.name,country.species,country.seat,country.port,...Object.values(city)]).includes(q);});
+ pagination.show('cities',items,{container:cityEntries,size:bookMode?1:4,render:cityMarkup,label:sectionTitles.cities});byId('no-cities').hidden=items.length>0;byId('city-count').textContent=format(items.length!==cities.size?'{count} 座／共 {total} 座':'{count} 座',{count:items.length,total:cities.size});
 }
 function drawCampaignCanvases(){for(const canvas of byId('campaign-list').querySelectorAll('canvas[id^="strategy-"]')){const id=canvas.id.slice(9),campaign=campaignById.get(id);renderStrategy(canvas,campaign);document.querySelector('[data-strategy-download="'+id+'"]').href=canvas.toDataURL('image/png');}}
 function drawCampaigns(){const container=byId('campaign-list');if(!activeList('campaigns',container))return;pagination.show('campaigns',campaigns,{container,size:bookMode?1:2,render:campaignMarkup,label:sectionTitles.campaigns,afterRender:()=>{ensureMiniatures().then(drawCampaignCanvases);}});}
@@ -138,7 +142,7 @@ function openHash(){
  const hash=location.hash.slice(1);
  if(bookMode){bookSection=sectionForHash(hash);showBookSection();drawCountries();drawCities();drawCards();drawCampaigns();drawPortraits();if(bookSection==='map'){ensureMiniatures().then(()=>{redraw();if(selected.country)chooseCountry(selected.country);});sendBookPage({section:'map',page:0,total:1,items:1,title:sectionTitles.map});}}
  ensureHashPage(hash);
- const target=byId(hash);
+ const target=byId(hash);localize(document.body);
  if(target?.classList.contains('court-portrait')){
   byId('identity-clues').open=true;
   requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
@@ -157,7 +161,7 @@ const labels=[['首府','seat'],['港口与关隘','port'],['地形与物产','r
 function countryMarkup(country){
  const references=cards.filter(card=>card.places.includes(country.id));
  const related=references.map(card=>`<a href="#${cardAnchor(card)}">${card.label}</a>`).join('');
- return `<details class="country" id="${countryAnchor(country)}" style="--region:${regions[country.region].color}"><summary><strong>${escape(country.name)}</strong><span>${escape(country.species)}</span></summary>
+ return `<details class="country" id="${countryAnchor(country)}" style="--region:${regions[country.region].color}"><summary><strong>${escape(country.name)}</strong><span>${escape(tr(country.species))}</span></summary>
  <div class="country-body"><dl>${labels.map(([label,value])=>`<dt>${label}</dt><dd>${escape(country[value])}</dd>`).join('')}</dl>
  <div class="country-actions"><button type="button" class="btn" data-country-pin="${country.id}">在地图定位</button><a href="#${cityAnchor(country)}">首府与城市配图</a></div>${related?`<div class="country-card-links"><span>关联卡面</span>${related}</div>`:''}</div></details>`;
 }
@@ -169,9 +173,9 @@ function cityMarkup(country){
  const [influence,reference]=urbanSources[city.source];
  const image=`assets/atlas/cities/${country.id}.jpg`;
  return `<details class="city country" id="${cityAnchor(country)}" style="--region:${regions[country.region].color}">
-  <summary class="city-topline"><img src="${image}" width="70" height="48" alt="" loading="lazy"><span class="city-name"><strong>${escape(country.seat)}</strong><small>${escape(country.species)} · ${escape(country.name)}</small></span></summary>
-  <div class="city-layout"><figure class="city-plate"><a href="${image}"><img src="${image}" width="420" height="420" loading="lazy" alt="${escape(country.seat+'的'+city.layout+'城景')}"></a>
-  <figcaption>${escape(country.seat)} · ${escape(city.layout)}城景</figcaption></figure>
+  <summary class="city-topline"><img src="${image}" width="70" height="48" alt="" loading="lazy"><span class="city-name"><strong>${escape(country.seat)}</strong><small>${escape(tr(country.species))} · ${escape(country.name)}</small></span></summary>
+  <div class="city-layout"><figure class="city-plate"><a href="${image}"><img src="${image}" width="420" height="420" loading="lazy" alt="${escape(format('{city}的{layout}城景',{city:tr(country.seat),layout:tr(city.layout)}))}"></a>
+  <figcaption>${escape(format('{city} · {layout}城景',{city:tr(country.seat),layout:tr(city.layout)}))}</figcaption></figure>
   <div class="city-detail"><dl>${cityFields.map(([label,value])=>`<dt>${label}</dt><dd>${escape(city[value])}</dd>`).join('')}<dt>对外交通</dt><dd>${escape(country.port)}</dd></dl>
   <p class="city-reference">建筑参考 <a href="${escape(reference)}">${escape(influence)}</a></p>
   <div class="country-actions"><a href="#${countryAnchor(country)}">返回王国档案</a><button type="button" class="btn" data-country-pin="${country.id}">在地图定位</button></div></div></div>
@@ -181,8 +185,8 @@ function courtMarkup(profile){
  const card=cardById.get(profile.card);
  const country=countryById.get(profile.origin);
  const image='assets/atlas/portraits/'+profile.id+'.jpg';
- return `<figure class="court-portrait" id="court-${profile.id}"><a href="${image}" aria-label="查看${escape(profile.name)}的完整立绘"><img src="${image}" width="1024" height="1536" loading="lazy" alt="${escape(profile.name+'，'+profile.species+'全身立绘')}"></a>
- <figcaption><strong>${escape(profile.name)}</strong><p>${escape(profile.species)} · <a href="#${cityAnchor(country)}">${escape(profile.where)}</a></p><p>${escape(profile.allegiance)}</p><p>${escape(profile.description)}</p><a href="#${cardAnchor(card)}">${escape(card.label)} · 读传记</a></figcaption></figure>`;
+ return `<figure class="court-portrait" id="court-${profile.id}"><a href="${image}" aria-label="${escape(format('查看{name}的完整立绘',{name:tr(profile.name)}))}"><img src="${image}" width="1024" height="1536" loading="lazy" alt="${escape(format('{name}，{species}全身立绘',{name:tr(profile.name),species:tr(profile.species)}))}"></a>
+ <figcaption><strong>${escape(profile.name)}</strong><p>${escape(tr(profile.species))} · <a href="#${cityAnchor(country)}">${escape(profile.where)}</a></p><p>${escape(profile.allegiance)}</p><p>${escape(profile.description)}</p><a href="#${cardAnchor(card)}">${escape(card.label)} · 读传记</a></figcaption></figure>`;
 }
 
 for(const era of eras)eraControl.add(new Option(era.label,era.id));
@@ -197,7 +201,7 @@ function campaignMarkup(campaign){
  <div><p>${escape(campaign.scene)}</p><ol>${campaign.shifts.map(([title,body])=>`<li><strong>${escape(title)}</strong>　${escape(body)}</li>`).join('')}</ol>
  <button type="button" class="btn" data-campaign-layer="${campaign.id}">把路线叠在全图上</button></div>
  <figure class="strategy">
- <canvas id="strategy-${campaign.id}" width="770" height="450" role="img" aria-label="${escape(campaign.title+'路线图。'+campaign.routes.map(([name])=>name).join('，'))}"></canvas>
+ <canvas id="strategy-${campaign.id}" width="770" height="450" role="img" aria-label="${escape(format('{title}路线图。{routes}',{title:tr(campaign.title),routes:campaign.routes.map(([name])=>tr(name)).join('; ')}))}"></canvas>
  <figcaption>${campaign.routes.map(route=>`<span>${lineTag(route)}${escape(route[0])}</span>`).join('')}<a class="strategy-download" data-strategy-download="${campaign.id}" href="#${eventAnchor(campaign)}" download="${campaign.id}.png">下载路线图</a></figcaption>
  </figure></div>
  ${art?`<figure class="story-art"><a href="assets/atlas/${campaign.art}.jpg"><img src="assets/atlas/${campaign.art}.jpg" alt="${escape(art.alt)}" width="1536" height="1024" loading="lazy"></a><figcaption>${escape(art.caption)}</figcaption></figure>`:''}
@@ -227,7 +231,7 @@ map.addEventListener('click',event=>{
  const x=(event.clientX-rect.left)*mapWidth/rect.width,y=(event.clientY-rect.top)*mapHeight/rect.height;
  const profile=selected.peoples&&selected.era.id==='modern'&&courtProfiles.find(({point})=>Math.hypot(x-point[0],y-point[1])<13);
  if(profile){
-  preview.innerHTML=`<p><strong>${escape(profile.name)}</strong>${escape(profile.species)}</p><p>${escape(profile.where)} · ${escape(profile.allegiance)}</p><p class="preview-links"><a href="#court-${profile.id}">查看全身立绘</a></p>`;
+  preview.innerHTML=`<p><strong>${escape(profile.name)}</strong>${escape(tr(profile.species))}</p><p>${escape(profile.where)} · ${escape(profile.allegiance)}</p><p class="preview-links"><a href="#court-${profile.id}">查看全身立绘</a></p>`;
   return;
  }
  const country=findCountry(x,y);

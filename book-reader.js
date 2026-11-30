@@ -1,4 +1,6 @@
 import {paperGeometry,paperEase} from './paper-geometry.mjs?v=1';
+await (window.DorrI18n?.ready??Promise.resolve());
+const tr=value=>window.DorrI18n?.t(value)??String(value),localize=node=>window.DorrI18n?.translateTree(node),localizedFormat=(value,data)=>window.DorrI18n?.format(value,data)??value.replace(/\{(\w+)\}/g,(_,key)=>data[key]);
 const originalMain=document.querySelector('body>main');
 const originals={header:document.querySelector('body>header'),main:originalMain,footer:document.querySelector('body>footer')};
 const entries=[];const byId=new Map();const cardLookup=new Map();
@@ -27,10 +29,10 @@ let tocPageIndex=0,tocPageSize=10;
 const tocPager=document.createElement('div');tocPager.className='reader-toc-pagination';tocPager.innerHTML='<button type="button" data-toc-prev aria-label="目录上一页">← 目录</button><output aria-live="polite"></output><button type="button" data-toc-next aria-label="目录下一页">目录 →</button>';toc.after(tocPager);
 function renderToc(){
  toc.replaceChildren();toc.dataset.entryTotal=String(entries.length);const visible=entries.slice(tocPageIndex*tocPageSize,(tocPageIndex+1)*tocPageSize);
- for(const [key,label] of groups){const items=visible.filter(entry=>entry.group===key);if(!items.length)continue;const group=document.createElement('section');group.className='reader-toc-group';const heading=document.createElement('h2');heading.textContent=label;group.append(heading);
-  for(const entry of items){const button=document.createElement('button');button.type='button';button.dataset.entry=entry.id;const name=document.createElement('span');name.textContent=entry.title;const index=document.createElement('small');index.textContent=String(entry.order+1).padStart(2,'0');button.append(name,index);if(current?.id===entry.id)button.setAttribute('aria-current','page');button.addEventListener('click',()=>turn(()=>openEntry(entry.id,0,true),1));group.append(button);}toc.append(group);
+ for(const [key,label] of groups){const items=visible.filter(entry=>entry.group===key);if(!items.length)continue;const group=document.createElement('section');group.className='reader-toc-group';const heading=document.createElement('h2');heading.textContent=tr(label);group.append(heading);
+  for(const entry of items){const button=document.createElement('button');button.type='button';button.dataset.entry=entry.id;const name=document.createElement('span');name.textContent=tr(entry.title);const index=document.createElement('small');index.textContent=String(entry.order+1).padStart(2,'0');button.append(name,index);if(current?.id===entry.id)button.setAttribute('aria-current','page');button.addEventListener('click',()=>turn(()=>openEntry(entry.id,0,true),1));group.append(button);}toc.append(group);
  }
- const pages=Math.ceil(entries.length/tocPageSize);tocPager.querySelector('[data-toc-prev]').disabled=tocPageIndex===0;tocPager.querySelector('[data-toc-next]').disabled=tocPageIndex===pages-1;tocPager.querySelector('output').textContent=`目录 ${tocPageIndex+1} / ${pages} 页`;
+ const pages=Math.ceil(entries.length/tocPageSize);tocPager.querySelector('[data-toc-prev]').disabled=tocPageIndex===0;tocPager.querySelector('[data-toc-next]').disabled=tocPageIndex===pages-1;tocPager.querySelector('output').textContent=localizedFormat('目录 {page} / {total} 页',{page:tocPageIndex+1,total:pages});
 }
 function resizeToc(){if(!toc.clientHeight)return;const size=Math.max(4,Math.min(10,Math.floor((toc.clientHeight-55)/42)));if(size!==tocPageSize){const first=tocPageIndex*tocPageSize;tocPageSize=size;tocPageIndex=Math.min(Math.floor(first/size),Math.ceil(entries.length/size)-1);renderToc();}}
 tocPager.querySelector('[data-toc-prev]').addEventListener('click',()=>{if(tocPageIndex>0){tocPageIndex--;renderToc();}});
@@ -48,29 +50,29 @@ function tableRecords(root){
  }
 }
 function showFrontispiece(){
- current=null;flow=null;pageIndex=0;pageCount=1;book.classList.remove('is-reading');title.textContent='卷首';viewport.replaceChildren();
+ current=null;flow=null;pageIndex=0;pageCount=1;book.classList.remove('is-reading');title.textContent=tr('卷首');viewport.replaceChildren();
  const front=document.createElement('div');front.className='reader-frontispiece';front.innerHTML='<span class="reader-seal" aria-hidden="true"></span><h2>冰与火之兽<br>四大家族编年史</h2><div class="reader-four" aria-hidden="true"></div><p>从目录选择家族或章节，<br>翻开这一页。</p>';
  for(const suit of ['diamonds','spades','clubs','hearts']){const img=document.createElement('img');img.src='assets/beasts/'+suit+'_A.jpg';img.alt='';img.width=460;img.height=618;front.querySelector('.reader-four').append(img);}
- viewport.append(front);resizeToc();renderToc();toc.querySelectorAll('[aria-current]').forEach(b=>b.removeAttribute('aria-current'));updateControls();
+ localize(front);viewport.append(front);resizeToc();renderToc();toc.querySelectorAll('[aria-current]').forEach(b=>b.removeAttribute('aria-current'));updateControls();
 }
 function makeCards(){
  viewport.replaceChildren();flow=null;const spread=document.createElement('div');spread.className='reader-card-spread';spread.style.setProperty('--cards-per-page',cardsPerPage);if(cardsPerPage===1)spread.classList.add('single');
- current.figures.slice(pageIndex*cardsPerPage,(pageIndex+1)*cardsPerPage).forEach(source=>{const figure=cleanClone(source);figure.className='reader-card';spread.append(figure);});viewport.append(spread);
+ current.figures.slice(pageIndex*cardsPerPage,(pageIndex+1)*cardsPerPage).forEach(source=>{const figure=cleanClone(source);figure.className='reader-card';spread.append(figure);});localize(spread);viewport.append(spread);
 }
 function makeArt(){
  viewport.replaceChildren();flow=null;const figure=cleanClone(current.figures[pageIndex]);figure.className='reader-art-page';
  // Existing galleries sometimes use a zoom button rather than an image link.
  const button=figure.querySelector('button[data-image]');if(button){const anchor=document.createElement('a');anchor.href=button.dataset.image;while(button.firstChild)anchor.append(button.firstChild);button.replaceWith(anchor);}
- viewport.append(figure);
+ localize(figure);viewport.append(figure);
 }
 function makeAtlas(){
- viewport.replaceChildren();flow=null;const page=document.createElement('div');page.className='reader-map-page';const link=document.createElement('a');link.href='atlas.html#'+current.target;link.target='_blank';link.rel='noopener';link.textContent='展开独立图志 ↗';
- const frame=document.createElement('iframe');frame.title=current.title;frame.src='atlas.html?from=book#'+current.target;
+ viewport.replaceChildren();flow=null;const page=document.createElement('div');page.className='reader-map-page';const link=document.createElement('a');link.href='atlas.html#'+current.target;link.target='_blank';link.rel='noopener';link.textContent=tr('展开独立图志')+' ↗';
+ const frame=document.createElement('iframe');frame.title=tr(current.title);frame.src='atlas.html?from=book&lang='+encodeURIComponent(window.DorrI18n?.locale||'zh-CN')+'#'+current.target;
  frame.addEventListener('load',()=>{try{for(const anchor of frame.contentDocument.querySelectorAll('a[href]')){const url=new URL(anchor.href,location.href);if(url.origin===location.origin&&(/\/(?:cards|index)\.html$/.test(url.pathname)||url.pathname==='/'))anchor.target='_top';else if(/\.(?:png|jpe?g|webp)$/i.test(url.pathname)&&!anchor.hasAttribute('download')){anchor.target='_blank';anchor.rel='noopener';}}}catch{}});
  page.append(link,frame);viewport.append(page);
 }
 function makeText(){
- viewport.replaceChildren();flow=document.createElement('div');flow.className='reader-flow';for(const child of current.source.childNodes)flow.append(cleanClone(child));tableRecords(flow);viewport.append(flow);
+ viewport.replaceChildren();flow=document.createElement('div');flow.className='reader-flow';for(const child of current.source.childNodes)flow.append(cleanClone(child));tableRecords(flow);localize(flow);viewport.append(flow);
 }
 function resizePages(){
  resizeToc();if(!current)return;
@@ -84,11 +86,11 @@ function resizePages(){
 }
 function updateControls(){
  previous.disabled=!current;next.disabled=!!current&&current.order===entries.length-1&&pageIndex===pageCount-1;
- folio.textContent=current?`${pageIndex+1} / ${pageCount} 页`:'卷 首';
+ folio.textContent=current?localizedFormat('{page} / {total} 页',{page:pageIndex+1,total:pageCount}):tr('卷首');
  if(current){const state={bookEntry:current.id,bookPage:pageIndex};if(location.hash.slice(1)===current.id)history.replaceState(state,'');}
 }
 function openEntry(id,page=0,push=false,last=false){
- const entry=byId.get(id);if(!entry)return;current=entry;pageIndex=Math.max(0,page);pageCount=1;book.classList.add('is-reading');title.textContent=entry.title;tocPageIndex=Math.floor(entry.order/tocPageSize);renderToc();pendingAtlasPage=entry.kind==='atlas'?(last?-1:page):null;
+ const entry=byId.get(id);if(!entry)return;current=entry;pageIndex=Math.max(0,page);pageCount=1;book.classList.add('is-reading');title.textContent=tr(entry.title);tocPageIndex=Math.floor(entry.order/tocPageSize);renderToc();pendingAtlasPage=entry.kind==='atlas'?(last?-1:page):null;
  if(entry.kind==='text')makeText();else if(entry.kind==='cards'){cardsPerPage=viewport.clientWidth<340||viewport.clientHeight<330?1:2;pageCount=Math.ceil(entry.figures.length/cardsPerPage);pageIndex=Math.min(pageIndex,pageCount-1);makeCards();}else if(entry.kind==='art'){pageCount=entry.figures.length;pageIndex=Math.min(pageIndex,pageCount-1);makeArt();}else makeAtlas();
  if(entry.kind==='text')resizePages();if(last){pageIndex=pageCount-1;if(entry.kind==='text')resizePages();else if(entry.kind==='cards')makeCards();else if(entry.kind==='art')makeArt();}
  if(push){history.pushState({bookEntry:id,bookPage:pageIndex},'','#'+id);title.tabIndex=-1;title.focus({preventScroll:true});}updateControls();
@@ -179,7 +181,7 @@ function route(){
  if(byId.has(hash)){openEntry(hash,history.state?.bookPage||0);return;}
  if(hash==='map'){openEntry('kingdom-atlas');return;}
  if(hash==='cards'){openEntry('atlas-stories');return;}
- if(/^(country-|city-|event-|atlas-card-)/.test(hash)){openEntry('kingdom-atlas');const frame=viewport.querySelector('iframe');if(frame)frame.src='atlas.html?from=book#'+hash;return;}
+ if(/^(country-|city-|event-|atlas-card-)/.test(hash)){openEntry('kingdom-atlas');const frame=viewport.querySelector('iframe');if(frame)frame.src='atlas.html?from=book&lang='+encodeURIComponent(window.DorrI18n?.locale||'zh-CN')+'#'+hash;return;}
  showFrontispiece();
 }
 const zoom=document.createElement('dialog');zoom.className='reader-zoom';zoom.setAttribute('aria-label','卡面与插画放大查看');const close=document.createElement('button');close.type='button';close.textContent='关闭 ×';const zoomImage=document.createElement('img');zoom.append(close,zoomImage);close.addEventListener('click',()=>zoom.close());zoom.addEventListener('click',event=>{if(event.target===zoom)zoom.close();});
@@ -189,7 +191,7 @@ window.addEventListener('message',event=>{
  const frame=viewport.querySelector('iframe'),data=event.data;
  if(!current||current.kind!=='atlas'||!frame||event.source!==frame.contentWindow||event.origin!==location.origin||data?.type!=='atlas:page'||!Number.isInteger(data.total)||!Number.isInteger(data.page)||data.total<1||data.total>10000)return;
  const entryId=({map:'kingdom-atlas',cards:'atlas-stories'})[data.section]??data.section;
- if(byId.has(entryId)&&byId.get(entryId).kind==='atlas'){if(current.id!==entryId)history.pushState({bookEntry:entryId,bookPage:data.page},'','#'+entryId);current=byId.get(entryId);title.textContent=current.title;tocPageIndex=Math.floor(current.order/tocPageSize);renderToc();}
+ if(byId.has(entryId)&&byId.get(entryId).kind==='atlas'){if(current.id!==entryId)history.pushState({bookEntry:entryId,bookPage:data.page},'','#'+entryId);current=byId.get(entryId);title.textContent=tr(current.title);tocPageIndex=Math.floor(current.order/tocPageSize);renderToc();}
  pageCount=data.total;pageIndex=Math.max(0,Math.min(data.page,data.total-1));
  if(pendingAtlasPage!==null){const requested=pendingAtlasPage===-1?pageCount-1:Math.min(pendingAtlasPage,pageCount-1);pendingAtlasPage=null;if(requested!==pageIndex){pageIndex=requested;frame.contentWindow.postMessage({type:'book:set-page',page:requested},location.origin);}}
  updateControls();
@@ -198,7 +200,7 @@ window.addEventListener('popstate',route);window.addEventListener('hashchange',r
 window.addEventListener('keydown',event=>{if(zoom.open||event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.target.closest('input,textarea,select,[contenteditable=true]'))return;if(event.key==='ArrowRight'){event.preventDefault();advance(1);}else if(event.key==='ArrowLeft'){event.preventDefault();advance(-1);}else if(event.key==='Escape'){event.preventDefault();goToc();}});
 try{
  if(entries.filter(e=>e.kind==='cards').reduce((n,e)=>n+e.figures.length,0)!==52)throw Error('Incomplete card catalog');
- document.body.append(shell,zoom);document.body.classList.add('book-reader-on');document.title='四大家族编年史 · 冰与火之兽';route();
+ localize(shell);localize(zoom);document.body.append(shell,zoom);document.body.classList.add('book-reader-on');document.title=tr('四大家族编年史')+' · '+tr('冰与火之兽');route();
  new ResizeObserver(()=>{if(reflowQueued)return;reflowQueued=true;requestAnimationFrame(()=>{reflowQueued=false;resizePages();});}).observe(viewport);
  document.fonts?.ready.then(resizePages);
 }catch(error){shell.remove();zoom.remove();document.body.classList.remove('book-reader-on');console.error('Reader unavailable; the complete original gallery remains available.',error);}

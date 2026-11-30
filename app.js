@@ -10,7 +10,7 @@ fetch('release.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
 
 const modHeartEndpoint='https://dorr-hearts-counter.snowfox-8392.chatgpt.site/api/balatro-hearts';
 const homeHeartEndpoint='https://countapi.mileshilliard.com/api/v1/get/fullblackwolf_dr_dorr_home_love_20261128_9b8e21';
-const formatHearts=new Intl.NumberFormat('zh-CN');
+const formatHearts={format:value=>new Intl.NumberFormat(window.DorrI18n?.locale||'zh-CN').format(value)};
 const validHeartCount=value=>Number.isSafeInteger(value)&&value>=0;
 
 // A separate cloud counter for this release page. A retry keeps the same ID.
