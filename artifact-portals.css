@@ -1,0 +1,12 @@
+.beasts-actions:has(.artifact-link){gap:30px 48px;justify-content:center;align-items:center;padding-top:8px}
+.artifact-link{position:relative;display:flex;flex-direction:column;align-items:center;flex:0 0 236px;width:236px;min-height:316px;margin:4px 0 12px;text-align:center;text-decoration:none;color:#e6c792;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.artifact-picture{display:block;width:256px;max-width:calc(100% + 20px);height:244px;transition:transform .3s ease,filter .3s ease;filter:drop-shadow(2px 8px 7px #10080566)}
+.artifact-picture img{display:block;width:100%;height:100%;object-fit:contain}
+.artifact-name{display:block;margin-top:12px;font:700 22px/1.5 var(--serif,"Songti SC",SimSun,serif);letter-spacing:1px;color:#e6c792;text-shadow:0 1px 2px #170d08}
+.artifact-hint{display:block;margin-top:7px;font:12px/1.5 var(--serif,serif);letter-spacing:2px;color:#c3a67e}
+.artifact-link:hover .artifact-picture{transform:translateY(-7px) rotate(-2deg);filter:drop-shadow(5px 13px 8px #10080588)}
+.artifact-pack:hover .artifact-picture{transform:translateY(-7px) rotate(2deg)}
+.artifact-link:hover .artifact-name{color:#f4dcac}
+.artifact-link:focus-visible{outline:3px solid #f0d396;outline-offset:10px}
+@media(max-width:600px){.beasts-actions:has(.artifact-link){gap:28px 20px}.beasts-actions:has(.artifact-link)>.chronicle-book{margin:4px calc((100% - 236px)/2) 15px}.artifact-link{flex-basis:236px}}
+@media(prefers-reduced-motion:reduce){.artifact-picture{transition:none}.artifact-link:hover .artifact-picture{transform:none}}
