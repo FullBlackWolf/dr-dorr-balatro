@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-30",
+  "changes": [
+    "Non-Chinese cover uses the complete localized book title",
+    "Reduced Latin letter spacing and balanced titles",
+    "Three-column portal layout with two-column and single-column fallbacks",
+    "Original Chinese styling, prose and image assets retained"
+  ],
+  "checks": [
+    "Original HTML bodies unchanged",
+    "Global language and pagination DOM regression checks passed",
+    "Full English book title verified"
+  ],
+  "visualReview": "Native browser preview unavailable after the selected preview window was closed; pixel rendering not claimed."
+}

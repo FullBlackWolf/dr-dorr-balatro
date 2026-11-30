@@ -62,7 +62,7 @@
   readyResolve();
  }
  function boot(){
-  ready.then(()=>{translateTree(document.body);document.title=t(document.title);for(const meta of document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]'))meta.content=t(meta.content);makePicker();
+  ready.then(()=>{translateTree(document.body);if(!locale.startsWith('zh'))for(const title of document.querySelectorAll('.chronicle-book .book-title'))title.textContent=t('四大家族编年史');document.title=t(document.title);for(const meta of document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]'))meta.content=t(meta.content);makePicker();
    observer=new MutationObserver(records=>{for(const record of records){if(record.type==='characterData')textNode(record.target);else if(record.type==='attributes')attributes(record.target);else for(const node of record.addedNodes)translateTree(node);}if(!trigger?.isConnected)makePicker();});observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['alt','title','aria-label','placeholder']});
   });
  }
