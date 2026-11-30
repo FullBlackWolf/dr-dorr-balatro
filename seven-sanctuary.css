@@ -1,0 +1,43 @@
+/* The Seven are reflected in the intelligent animal figures of the sanctuary. */
+.density #download{position:relative;isolation:isolate;width:min(1440px,calc(100% - 72px));margin:48px auto;padding:clamp(30px,4.5vw,64px);gap:40px 48px;border:1px solid #b5945e;border-radius:4px;background:radial-gradient(ellipse at 50% 0,#fff7df99,transparent 65%),linear-gradient(115deg,#b7c6ca1f,transparent 30%,#d9b77c16 55%,#8d9eb21a),url('assets/contract-parchment.svg'),#eadcbe;box-shadow:inset 0 0 0 6px #aa8a4c10,0 12px 30px #57351c1c}
+#download:before{content:"";position:absolute;inset:12px;z-index:-1;border:1px solid #b79b6966;pointer-events:none}
+#download .seven-sanctuary{position:relative;isolation:isolate;grid-column:1 / -1;overflow:hidden;min-height:385px;padding:45px 42px;border:1px solid #ab874e;border-radius:160px 160px 3px 3px;background:#30251c;box-shadow:0 5px 18px #5a42272b,inset 0 0 0 7px #d6b7791a}
+#download .seven-sanctuary>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+#download .seven-sanctuary:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#221c17ef,#221c17bd 36%,#221c1733 72%),linear-gradient(0deg,#292019aa,transparent 60%)}
+#download .seven-sanctuary:after{content:"";position:absolute;inset:9px;border:1px solid #d4b57b6b;border-radius:150px 150px 0 0;pointer-events:none}
+#download .seven-sanctuary-copy{position:relative;max-width:650px;padding-top:30px}
+#download .seven-sanctuary .eyebrow{font-size:12px;letter-spacing:.18em;color:#e4c584}
+#download .seven-sanctuary h2{font:700 clamp(31px,3vw,44px)/1.55 var(--serif);color:#f4dfb3;text-shadow:0 2px 5px #1a120c;margin:0 0 22px}
+#download .seven-sanctuary-copy>p:last-child{max-width:440px;font:15px/1.9 var(--serif);color:#e2cdae}
+#download .download-intro>.eyebrow{color:#946b3c;letter-spacing:.14em;font-size:12px}
+#download .download-intro>h2{font-family:var(--serif);color:#63492e}
+#download .download-intro>p,#download .install-steps span{color:#735e46}
+#download .install-steps li{border-color:#b69a6b66}
+#download .install-steps strong{font-family:var(--serif);color:#5a4129}
+#download .install-steps li:before{background:#bca16a29;color:#805a2c;border-color:#af9259}
+#download .text-link{color:#8d4b31}
+#download .installer-shot{border:1px solid #b39b6b;border-radius:2px;background:#eee3c8;box-shadow:0 4px 12px #72553120}
+#download .installer-shot figcaption{color:#756146}
+#download .installer-shot figcaption strong{font-family:var(--serif);color:#674a2c}
+#download .download-card{position:relative;isolation:isolate;overflow:hidden;padding:40px 30px 32px;border:1px solid #ae8c54;border-radius:100px 100px 4px 4px;background:radial-gradient(ellipse at 50% 0,#d4b16c40,transparent 57%),linear-gradient(130deg,#2f393f,#262b31 50%,#39322b);color:#eddfc2;box-shadow:inset 0 0 0 6px #d7bc7910,0 9px 22px #68502e30}
+#download .download-card:before{content:"";display:block;width:110px;height:110px;margin:0 auto 28px;background:url('assets/sevenfold-crystal.svg') center/contain no-repeat;filter:drop-shadow(0 0 17px #d6bc6c33)}
+#download .download-card h3{font-family:var(--serif);color:#f3ddb0}
+#download .download-card .download-top{color:#c4b99f;font-size:11px}
+#download .download-card .badge{color:#e5cf9f;border-color:#a9936377;background:#b8a17212}
+#download .download-description,#download .package-list,#download .download-note p{color:#d4c6aa}
+#download .package-list li:before{color:#e7c37e}
+#download .download-card>.button{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;min-height:74px;margin-top:27px;padding:17px 18px;background:linear-gradient(110deg,#c49c5f,#f2db9e 48%,#c4a575);border:1px solid #e0c38e;border-radius:2px;color:#3c2c1b;font-family:var(--serif);font-size:20px;line-height:1.6;text-align:center;box-shadow:inset 0 0 0 3px #76501e26,0 0 22px #d2b77918;transition:box-shadow .25s,background .25s}
+#download .download-card>.button:hover{background:linear-gradient(110deg,#dfb97b,#fff0c8 48%,#dfc795);box-shadow:0 0 28px #e3c58d3b}
+#download .download-card #installer-size{font-family:var(--font,system-ui);font-size:13px;white-space:nowrap;color:#674c2b}
+#download .download-links{border-color:#99875e66}
+#download .download-links a{color:#e7d5ad;text-underline-offset:5px}
+#download .download-note{border-color:#99875e66}
+#download .download-note strong{color:#e2c793}
+#download .download-love{border-color:#99875e66}
+#download :focus-visible{outline:3px solid #bc8b45;outline-offset:4px}
+.hero .actions>a.seven-prayer-link{color:#392b1e;background:linear-gradient(110deg,#c49c5f,#f5dfa5 50%,#c9aa74);border:1px solid #c4a06a;box-shadow:inset 0 0 0 2px #7e592a26,0 4px 14px #160c0926;font-family:var(--serif)}
+.hero .actions>a.seven-prayer-link:before{content:"";width:24px;height:28px;flex:0 0 24px;background:url('assets/sevenfold-crystal.svg') center/contain no-repeat}
+.hero .actions>a.seven-prayer-link:hover{background:#fae8bd;box-shadow:0 0 24px #d7b97b33}
+@media(max-width:900px){.density #download{width:calc(100% - 40px);padding:35px 29px;gap:30px}#download .seven-sanctuary{min-height:360px;padding:32px 27px;border-radius:100px 100px 3px 3px}#download .seven-sanctuary:after{border-radius:92px 92px 0 0}#download .seven-sanctuary h2{font-size:34px}#download .download-card{padding:33px 24px}}
+@media(max-width:600px){.density #download{width:calc(100% - 24px);margin-block:26px;padding:25px 20px;gap:30px}#download .seven-sanctuary{min-height:360px;padding:32px 22px;border-radius:75px 75px 3px 3px}#download .seven-sanctuary:after{border-radius:68px 68px 0 0}#download .seven-sanctuary-copy{padding-top:18px}#download .seven-sanctuary h2{font-size:27px;line-height:1.6}#download .seven-sanctuary>img{object-position:60% center}#download .seven-sanctuary:before{background:linear-gradient(90deg,#221c17eb,#221c1788),linear-gradient(0deg,#292019dd,transparent)}#download .seven-sanctuary-copy>p:last-child{font-size:13px}#download .download-card{padding:32px 21px}#download .download-card>.button{font-size:18px}#download .download-links{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#download .download-card>.button{transition:none}}

@@ -1,0 +1,16 @@
+/* A handled alliance record, sealed by the bear house and marked by its co-signers. */
+#chronicle>.section,.beasts-gallery .world-record{background-image:url('assets/handled-pawprints.svg'),radial-gradient(ellipse at 0 0,#a6682c27,transparent 42%),radial-gradient(ellipse at 100% 100%,#85501f26,transparent 40%),url('assets/contract-parchment.svg');background-size:100% auto,auto,auto,300px 300px;background-position:center top,center,center,center;background-repeat:no-repeat,no-repeat,no-repeat,repeat;background-color:#eddbb7}
+#chronicle>.section:before,.beasts-gallery .world-record:before{background-image:url('assets/family-paw-signing.svg');background-size:min(62%,480px) auto;background-position:left 28px bottom 24px}
+#chronicle>.section:after,.beasts-gallery .world-record:after{background-image:url('assets/bear-alliance-seal.svg');width:112px;height:126px;transform:rotate(-9deg)}
+#chronicle .section-heading{position:relative;border-bottom:3px double #957346}
+#chronicle .section-heading:after{content:"";position:absolute;right:0;top:-12px;width:90px;height:90px;background:url('assets/bear-alliance-seal.svg') center/contain no-repeat;opacity:.14;transform:rotate(17deg);pointer-events:none}
+#chronicle .beasts-chapters{gap:24px 30px}
+#chronicle .beasts-chapters article{position:relative;isolation:isolate;padding:23px 24px 18px;border:1px solid #ab8b5e80;border-left:4px solid #a87c36;background:#fff3d233;box-shadow:3px 4px 0 -1px #d2b88777,4px 5px 0 -1px #a8895366}
+#chronicle .beasts-chapters article:nth-child(2){border-left-color:#6d7980}
+#chronicle .beasts-chapters article:nth-child(3){border-left-color:#9e5139}
+#chronicle .beasts-chapters article:nth-child(4){border-left-color:#6e7248}
+#chronicle .beasts-chapters article:after{content:"";position:absolute;right:8px;bottom:4px;width:115px;height:88px;z-index:-1;background:url('assets/handled-pawprints.svg') right top/250px auto no-repeat;opacity:.6;pointer-events:none}
+#chronicle .beasts-chapters h3{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #b2946255}
+#chronicle .beasts-alliance{padding:13px 13px 19px;border:1px solid #a88657;background:#f6e8c9;box-shadow:3px 4px 0 -1px #c7ac79,0 5px 12px #66431f22;transform:rotate(-.5deg)}
+#chronicle .beasts-alliance figcaption{padding:7px 10px 0;font-family:var(--serif)}
+@media(max-width:650px){#chronicle .beasts-chapters article{padding:21px 17px 16px}#chronicle>.section:before,.beasts-gallery .world-record:before{background-size:58% auto;background-position:left 12px bottom 27px}#chronicle>.section:after,.beasts-gallery .world-record:after{width:80px;height:104px;right:15px;bottom:19px}#chronicle .section-heading:after{width:64px;height:64px;top:-18px;right:-5px}}

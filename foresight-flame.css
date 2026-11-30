@@ -1,0 +1,33 @@
+/* Visions in the fire: a warm, dark sanctuary around the working HUD previews. */
+#foresight{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 85% 8%,#9a391f46,transparent 45%),radial-gradient(ellipse at 5% 80%,#7b281c38,transparent 50%),#180d0b;border-block:1px solid #b96a3d88;color:#f4dfc3;box-shadow:inset 0 1px #f0a45429,inset 0 -1px #f0a45429}
+#foresight:before{content:"";position:absolute;inset:0 0 -80px;z-index:-1;background:url('assets/prophecy-embers.svg') repeat;background-size:480px 520px;opacity:.36;pointer-events:none;animation:prophecy-embers 16s linear infinite}
+#foresight:after{content:"";position:absolute;inset:auto 0 0;height:110px;z-index:-1;background:radial-gradient(ellipse at 50% 130%,#f582244a,transparent 70%);pointer-events:none}
+#foresight>.section{position:relative;padding-block:50px 78px}
+#foresight .section-heading{position:relative;isolation:isolate;display:block;overflow:hidden;min-height:390px;margin-bottom:38px;padding:40px clamp(24px,4vw,58px);border:1px solid #b56b3b77;border-radius:3px;background:#1b100c;box-shadow:0 15px 35px #08040366,inset 0 0 0 5px #ac623115}
+#foresight .prophecy-vision{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#foresight .prophecy-vision img{width:100%;height:100%;object-fit:cover;object-position:center 39%;opacity:.82}
+#foresight .prophecy-vision:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1b100c 0%,#1b100cf5 28%,#1b100cb8 49%,#1b100c15 83%),linear-gradient(0deg,#1b100c77,transparent 45%)}
+#foresight .section-heading>div:not(.prophecy-vision){position:relative;max-width:780px}
+#foresight .eyebrow{margin-bottom:24px;color:#e8a268;letter-spacing:.16em;font-size:12px}
+.density #foresight .section-heading h2{max-width:760px;margin:0;font-family:var(--serif);font-size:clamp(34px,3.8vw,57px);line-height:1.43;letter-spacing:.025em;color:#f6e1be;text-shadow:0 2px 7px #130704,0 0 32px #db6b2433}
+#foresight .prophecy-title-line{display:block}
+#foresight .prophecy-fireword{color:#ffc67c;text-shadow:0 0 18px #e7784566,0 1px #a1361d}
+#foresight .section-heading>p{position:relative;margin:24px 0 0;padding:12px 0 0;border-top:1px solid #cd88554d;max-width:400px;color:#d7b595;font-size:14px;line-height:1.9;letter-spacing:.04em}
+#foresight .feature-copy{position:relative;padding:10px 24px 14px;border:1px solid #a45d354d;border-top:3px double #bd7d4b88;background:linear-gradient(135deg,#56281b33,#26120d77);box-shadow:inset 0 0 30px #bd6f1910}
+#foresight .feature-list li{position:relative;border-color:#a8693d55}
+#foresight .feature-list li:before{color:#ed9454}
+#foresight .feature-list strong{color:#f5c48a;font-family:var(--serif);letter-spacing:.04em}
+#foresight .feature-list li span,#foresight .muted{color:#d8bda0}
+#foresight .feature-copy>.muted{font-size:13px;line-height:1.9}
+#foresight .screenshot-card{border:1px solid #b16e3f88;border-radius:3px;background:linear-gradient(145deg,#412119,#24120f);box-shadow:0 7px 18px #07040355,inset 0 0 0 1px #f0b66a0d;transition:border-color .25s,box-shadow .25s}
+#foresight .screenshot-card:hover{border-color:#ec9d5c;box-shadow:0 0 23px #d45e2224,0 7px 18px #07040366}
+#foresight .screenshot-card img{border-bottom:1px solid #a6673c66}
+#foresight .screenshot-card figcaption{color:#d7b79a}
+#foresight .screenshot-card figcaption strong{font-family:var(--serif);color:#f1c188}
+#foresight .image-zoom{color:#ffe2b2;background:#32150fdd}
+#foresight kbd{color:#ffdb9c;border-color:#ad6c3b;background:#4c2618;box-shadow:0 2px 0 #110905}
+#foresight :focus-visible{outline:3px solid #ffbd75;outline-offset:4px}
+@keyframes prophecy-embers{from{transform:translateY(0)}to{transform:translateY(-80px)}}
+@media(max-width:800px){#foresight .section-heading{min-height:360px;padding:30px 25px}#foresight .prophecy-vision img{object-position:65% center;opacity:.58}#foresight .prophecy-vision:after{background:linear-gradient(90deg,#1b100cf2,#1b100cbf 50%,#1b100c44),linear-gradient(0deg,#1b100c77,transparent)}.density #foresight .section-heading h2{font-size:clamp(28px,4.7vw,42px)}#foresight .section-heading>p{font-size:13px;max-width:280px}#foresight .feature-copy{padding-inline:18px}}
+@media(max-width:450px){#foresight .section-heading{padding:27px 19px;min-height:340px}.density #foresight .section-heading h2{font-size:28px;line-height:1.55;letter-spacing:0}#foresight .eyebrow{font-size:10px;letter-spacing:.08em}#foresight .section-heading>p{max-width:210px}#foresight .prophecy-vision img{object-position:70% center;opacity:.5}}
+@media(prefers-reduced-motion:reduce){#foresight:before{animation:none}#foresight .screenshot-card{transition:none}}
