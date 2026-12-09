@@ -1,16 +1,28 @@
 {
   "name": "dr.Dorr的小丑牌整合",
   "site_title": "dr.Dorr的体验增强包",
-  "version": "2026.11.30",
-  "installer_bytes": 48717824,
-  "installer_sha256": "aeb63a6153297fe22e2881c713f025171049b8f9def3639e875925ef512d5f36",
+  "version": "2026.12.09",
+  "installer_bytes": 68827648,
+  "installer_sha256": "ea2c1c95fc743f5a35b26add6a71c1593714919e2332641dda48095b0699c84a",
   "public_excludes": [
     "TagManager"
   ],
   "ordinary_card_faces": 52,
   "joker_card_faces": 150,
+  "functional_tarot_faces": 22,
+  "historical_omens": 12,
+  "reliquary_boosters": 32,
+  "city_permits": 32,
+  "species_deck_backs": 15,
+  "secret_covenant_animation": true,
   "epic_music_tracks": 5,
   "game_ui": "BeastsEpicInterface 1.0.0",
+  "mysteries_pack": "BeastsThothOmens 1.0.0",
   "verified_gameplay": false,
-  "verified_ui_runtime": true
+  "verified_ui_runtime": true,
+  "verified_native_cosmetic_centers": 113,
+  "verified_contract_runtime": true,
+  "natural_colours": true,
+  "card_edition_effects_preserved": true,
+  "verified_saved_run_back_cards": 57
 }

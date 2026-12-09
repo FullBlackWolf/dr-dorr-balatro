@@ -40,3 +40,13 @@ BeastsEpicInterface 1.0.0：参考用户创作的《蔷薇战争 · 如上如下
 新曲旋律、节奏与声部另行谱写，可编辑MIDI保存在制作项目中；未直接复用参考游戏音频或电影主题曲。
 采样音源：GeneralUser GS 2.0.3, S. Christian Collins；FluidSynth 2.6.3渲染，FFmpeg编码。
 音源许可随新增Mod的SOUND-LICENSE.txt保留，音色库与制作工具不打入游戏包。
+
+2026.12.09 新增内容
+BeastsThothOmens 1.0.0：dr.Dorr 的冰与火之兽设定；Codex内置ImageGen逐张制作并审查。
+22张功能塔罗采用透特大阿卡纳的名称、编号与牌义对应，未复制原套牌成画。
+12张历史星兆、32种木制圣遗物匣、32座已发布城邦的入城凭证、15种种族牌背及圆桌密契动画。
+城邦、物产、信仰及历史依据：https://furryscience.net/dr-dorr-balatro/cards.html#kingdom-atlas
+牌背使用原生坐标图集，保留旧存档位置；木匣与凭证不使用原版镭射闪膜。
+柔和色彩模式仅在主题启用、CRT为0时跳过最终全屏滤镜，保留卡牌本身的版本着色器。
+契约字体：Cormorant Garamond Medium Italic，Christian Thalmann / Cormorant Project Authors。
+SIL Open Font License及FONTLOG随组件保留。https://github.com/CatharsisFonts/Cormorant
